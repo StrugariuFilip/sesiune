@@ -155,3 +155,7 @@ button:hover { background: var(--marker); }
 
 /* scheme decupate din PDF: au fond alb și în tema întunecată */
 .schema { display: block; max-width: 100%; height: auto; margin: 1rem 0; padding: .5rem; box-sizing: border-box; background: #fff; }
+
+/* mai multe relații într-un chenar: trec pe rândul următor, nu ies din el */
+.formula.sir { display: flex; flex-wrap: wrap; justify-content: safe center; align-items: center; gap: .6rem 1.4rem; }
+.formula.sir math { margin: 0; }
