@@ -1,0 +1,33 @@
+ULT SAPT
+
+RC - 12.01.2027 TFinal + Subnetare
+FIZ LAB - 14.01.2027 TLAB
+POO - 15.01.2027 TLAB2
+
+
+EXAMS
+
+POO - 21.01.2027 // Joi S1 
+TS - 25.01.2027 // Luni S2
+DEEA1 - 29.01.2027 // Vineri S2
+RC - 02.02.2027 // Marti S3
+SOC - 05.02.2027 // Vineri S3
+FIZ2 - 07.02.2027 // Duminica S3
+
+
+ÎNVĂȚARE PRIN MUNCĂ II UNGUREAN Ioan PÎNZARIU Marian Nicolae TERENTI Mihail 15.01.2027 16.00 C307
+PROGRAMARE ORIENTATĂ PE OBIECTE PRODAN Remus Cătălin BILIUS Laura Bianca 21.01.2027 9.00 C204, C207
+TEORIA SISTEMELOR TURCU Corneliu Octavian BUZDUGA Corneliu 25.01.2027 15.00 C101
+DISPOZITIVE ELECTRONICE ȘI ELECTRONICĂ ANALOGICĂ I GRAUR Adrian POHOAŢĂ Sorin 29.01.2027 9.00 Amf. RR
+REȚELE DE CALCULATOARE POTORAC Dan Alin BEGUNI Cătălin 02.02.2027 12.00 Amf. DH
+STRUCTURA ȘI ORGANIZAREA CALCULATOARELOR ZAGAN Ionel CIOBANU Elena Eugenia 05.02.2027 9.00 D205
+FIZICĂ II ROTARU Aurelian SOROCEANU Ion 07.02.2027 09.00-18.00 Amf. NB
+
+Soc https://claude.ai/artifact/GjSBc1FbGT89Y7FXm8EWwo
+
+Fiz2 https://claude.ai/artifact/TpmWohMN9Hq1GBnD9jvUfM
+
+RC	https://claude.ai/artifact/3Szm24yusvUXNF77aeSpka lab
+	https://claude.ai/artifact/HnsbfupJDpfqP86t11f1Yg Exam
+
+TS https://boghianpavel.github.io/grile-ts/

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC, partea scrisă</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fisa="soc">
+<main class="fisa">
+<h1>SOC, partea scrisă</h1>
+<p>Ai de scris 2 subiecte în 30 de minute, vineri 5 februarie 2027, ora 9.00, în D205. Partea scrisă face 40% din notă, restul de 60% e pe Moodle (<a href="grile.html?g=soc">grile SOC</a>). Mai jos sunt cele 16 teme din notițele de la prof, scrise ca răspunsuri de pus pe foaie. Sursa: <a href="../SOC_partea_scrisa.pdf">SOC_partea_scrisa.pdf</a>, iar paginile de la fiecare temă sunt cele din cursul PDF de anul acesta.</p>
+
+<h3>Ce a picat pe 23.01.2026</h3>
+<ol>
+<li>Cele 8 idei mari și arhitecturile RISC și CISC din perspectiva formatului instrucțiunilor: temele <a href="#idei">1</a> și <a href="#risc-cisc">3</a>.</li>
+<li>Proiectarea sistemului de memorie (cache, memorie virtuală, translatarea adreselor cu TLB): temele <a href="#ierarhia">10</a>, <a href="#cache">11</a>, <a href="#optimizari-cache">12</a> și <a href="#memoria-virtuala">13</a>.</li>
+</ol>
+<p>Prioritare în notițe: <a href="#mips32">5</a>, <a href="#pipeline">6</a>, <a href="#calea-de-date">7</a>, <a href="#hazard-date">8</a>, <a href="#ierarhia">10</a>, <a href="#tomasulo">15</a> și <a href="#flynn">16</a>.</p>
+
+<section id="idei"><h2>Cele 8 idei mari din arhitectura calculatoarelor</h2>
+<p>Capitolul 1, Introducere. Curs: cap. 1, p. 55–72. <b>A picat în ian. 2026.</b></p>
+<ol>
+<li><b>Legea lui Moore.</b> Numărul de tranzistori de pe un circuit integrat se dublează la aproximativ 2 ani (Gordon Moore, cofondator Intel). Proiectantul gândește pentru tehnologia de la finalul proiectului, nu pentru cea de la început.</li>
+<li><b>Abstractizarea pentru simplificarea proiectării.</b> Sistemul se descrie pe niveluri. Detaliile nivelurilor inferioare sunt ascunse, iar nivelul superior vede un model simplu: limbaj C → asamblare → cod mașină → hardware.</li>
+<li><b>Creșterea vitezei pentru cazurile comune.</b> Optimizarea cazului frecvent aduce mai mult decât optimizarea cazurilor rare. Cazurile comune se află prin măsurători.</li>
+<li><b>Performanță prin paralelism.</b> Mai multe operații se execută simultan (ex.: multicore, SIMD).</li>
+<li><b>Performanță prin pipeline.</b> Formă particulară de paralelism, ca o bandă de asamblare: execuțiile instrucțiunilor se suprapun, fiecare fiind în alt etaj.</li>
+<li><b>Performanță prin predicție.</b> În medie e mai rapid să ghicești și să începi lucrul decât să aștepți, dacă revenirea din greșeală nu e scumpă și predicția e destul de bună (ex.: predicția salturilor).</li>
+<li><b>Ierarhia memoriei.</b> Memoria mică, rapidă și scumpă stă în vârf, cea mare, lentă și ieftină la bază. Programul are iluzia unei memorii mari și rapide.</li>
+<li><b>Fiabilitate prin redundanță.</b> Componente suplimentare preiau rolul celor defecte sau detectează defectul (ex.: RAID pentru discuri, ECC pentru memorie, centre de date redundante; 2 din 3 sunt de acord).</li>
+</ol>
+<details><summary>Scrie din memorie numele celor 8 idei, în ordine.</summary><p>Legea lui Moore, abstractizarea, cazurile comune, paralelismul, pipeline-ul, predicția, ierarhia memoriei, fiabilitatea prin redundanță.</p></details>
+<details><summary>În ce condiții merită predicția?</summary><p>Când revenirea din greșeală nu e scumpă și predicția e destul de bună.</p></details>
+<details><summary>Dă trei exemple de redundanță.</summary><p>RAID pentru discuri, ECC pentru memorie, centre de date redundante.</p></details>
+</section>
+
+<section id="componente"><h2>Componentele unui calculator și ale CPU</h2>
+<p>Capitolul 1, Introducere. Curs: cap. 1, p. 21–26, 86–87.</p>
+<p>Un <b>sistem de calcul</b> este compus din:</p>
+<ul>
+<li>unitatea centrală de prelucrare (CPU/UCP);</li>
+<li>memoria principală;</li>
+<li>modulele de intrare/ieșire;</li>
+<li>interconexiunile (magistralele) dintre ele.</li>
+</ul>
+<p><b>CPU</b> conține:</p>
+<ul>
+<li><b>registrele</b>: memorie internă foarte rapidă;</li>
+<li><b>unitatea aritmetică și logică</b> (ALU): execută operațiile;</li>
+<li><b>unitatea de control</b>: comandă calea de date, memoria și I/O după instrucțiunile programului;</li>
+<li>interconexiunile interne.</li>
+</ul>
+<p>Registrele, ALU și multiplexoarele formează <b>calea de date</b>. Memoria <b>cache</b> este o memorie SRAM mică și rapidă, pentru acces imediat la date.</p>
+<div class="lat"><table>
+<tr><th>Arhitectura</th><th>Organizarea (microarhitectura)</th></tr>
+<tr><td>definește ce vede programatorul: setul și formatul instrucțiunilor, tipurile de date, modurile de adresare, organizarea memoriei și condițiile de excepție</td><td>arată cum sunt realizate și interconectate componentele hardware pentru a implementa arhitectura</td></tr>
+</table></div>
+<details><summary>Ce formează calea de date?</summary><p>Registrele, ALU și multiplexoarele.</p></details>
+<details><summary>Care e diferența dintre arhitectură și organizare?</summary><p>Arhitectura definește ce vede programatorul. Organizarea arată cum sunt realizate și interconectate componentele hardware care implementează arhitectura.</p></details>
+</section>
+
+<section id="risc-cisc"><h2>Arhitecturile RISC și CISC</h2>
+<p>Capitolul 1, Introducere. Curs: cap. 1, p. 112–115; cap. 2, p. 101, 121–122, 129. <b>A picat în ian. 2026.</b></p>
+<p>Din punctul de vedere al <b>formatului (lungimii) instrucțiunilor</b> există două tipuri de arhitecturi ale setului de instrucțiuni (ISA).</p>
+<div class="retine"><p><b>RISC</b> (Reduced Instruction Set Computer) are instrucțiuni de <b>lungime fixă</b>, puține formate și instrucțiuni simple. <b>CISC</b> (Complex Instruction Set Computer) are instrucțiuni de <b>lungime variabilă</b>, multe și complexe.</p></div>
+<div class="lat"><table>
+<tr><th></th><th>RISC</th><th>CISC</th></tr>
+<tr><th>Lungimea instrucțiunii</th><td>fixă (MIPS32: 32 de biți; formate R, I, J)</td><td>variabilă (IA-32: 1–15 octeți, cu prefixe și postfixe)</td></tr>
+<tr><th>Operanzi</th><td>în registre; memoria se accesează doar prin load/store</td><td>în registre și în memorie</td></tr>
+<tr><th>Unitatea de control</th><td>simplă, de regulă cablată</td><td>complexă, tipic cu microprogram</td></tr>
+<tr><th>Pipeline</th><td>ușor de realizat</td><td>greu; instrucțiunile se translatează în micro-operații</td></tr>
+<tr><th>Exemple</th><td>MIPS, ARM, RISC-V</td><td>Intel x86 (Core i7), 8080, 8051, Motorola 6800</td></tr>
+<tr><th>Avantaje</th><td>decodificare simplă și rapidă, proiectare simplificată, pipeline eficient, multe registre pentru compilator, consum mai mic</td><td>cod compact, o instrucțiune face mai multe operații, compatibilitate cu programele vechi</td></tr>
+<tr><th>Dezavantaje</th><td>programul are mai multe instrucțiuni și ocupă mai multă memorie; depinde mult de compilator</td><td>unitate de control complexă, decodificare lentă, implementare grea; instrucțiunile complexe pot încetini și instrucțiunile simple</td></tr>
+</table></div>
+<h3>Performanțe</h3>
+<div class="formula"><math display="block"><mtext>Timp CPU</mtext><mo>=</mo><mtext>nr. instrucțiuni</mtext><mo>×</mo><mi>CPI</mi><mo>×</mo><mtext>durata ciclului</mtext></math></div>
+<p>RISC execută mai multe instrucțiuni, dar cu CPI mic (ideal 1 în pipeline) și ciclu scurt. CISC execută mai puține, dar cu CPI mai mare. Procesoarele x86 moderne ajung la performanțe comparabile cu RISC deoarece traduc intern instrucțiunile în micro-operații simple, iar compilatoarele evită instrucțiunile complexe.</p>
+<details><summary>Compară lungimea instrucțiunii la MIPS32 și la IA-32.</summary><p>MIPS32: fixă, 32 de biți, cu formatele R, I și J. IA-32: variabilă, 1–15 octeți, cu prefixe și postfixe.</p></details>
+<details><summary>De ce ajung procesoarele x86 moderne la performanțe comparabile cu RISC?</summary><p>Traduc intern instrucțiunile în micro-operații simple, iar compilatoarele evită instrucțiunile complexe.</p></details>
+<details><summary>Cine execută mai multe instrucțiuni și de ce nu e neapărat mai lent?</summary><p>RISC. Are CPI mic (ideal 1 în pipeline) și ciclu scurt, iar timpul CPU este produsul celor trei factori.</p></details>
+</section>
+
+<section id="amdahl"><h2>Performanța și legea lui Amdahl</h2>
+<p>Capitolul 1, Introducere. Curs: cap. 1, p. 138–148, 162–163.</p>
+<p><b>Performanța</b> = 1 / timpul de execuție. „X este de n ori mai rapid ca Y” înseamnă T<sub>Y</sub> / T<sub>X</sub> = n.</p>
+<p><b>Timpul de răspuns</b> este durata unei sarcini. <b>Fluxul</b> (throughput) este munca totală pe unitatea de timp.</p>
+<div class="formula"><math display="block"><mtext>Timp CPU</mtext><mo>=</mo><mi>IC</mi><mo>×</mo><mi>CPI</mi><mo>×</mo><msub><mi>T</mi><mtext>ciclu</mtext></msub><mo>=</mo><mfrac><mrow><mi>IC</mi><mo>×</mo><mi>CPI</mi></mrow><msub><mi>f</mi><mtext>ceas</mtext></msub></mfrac></math></div>
+<div class="formula"><math display="block"><mi>MIPS</mi><mo>=</mo><mfrac><msub><mi>f</mi><mtext>ceas</mtext></msub><mrow><mi>CPI</mi><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow></mfrac></math></div>
+<p>IC (numărul de instrucțiuni) depinde de algoritm, limbaj, compilator și ISA. CPI depinde de compilator, ISA și hardware.</p>
+<div class="greseala"><p><b>Greșeală frecventă.</b> Să compari procesoare după MIPS. Nu este o metrică bună: nu ține cont de diferențele dintre ISA și de complexitatea instrucțiunilor.</p></div>
+<h3>Legea lui Amdahl</h3>
+<p>Îmbunătățirea unui singur aspect nu aduce o creștere proporțională a performanței globale, deoarece câștigul este limitat de partea neafectată.</p>
+<div class="formula"><math display="block"><msub><mi>T</mi><mtext>nou</mtext></msub><mo>=</mo><mfrac><msub><mi>T</mi><mtext>afectat</mtext></msub><mtext>factorul de îmbunătățire</mtext></mfrac><mo>+</mo><msub><mi>T</mi><mtext>neafectat</mtext></msub></math></div>
+<p><b>Exemplu.</b> Un program rulează 100 s, din care 80 s înmulțiri. Pentru o viteză de 5 ori mai mare ar trebui să ruleze în 20 s:</p>
+<div class="formula"><math display="block"><mn>20</mn><mo>=</mo><mfrac><mn>80</mn><mi>n</mi></mfrac><mo>+</mo><mn>20</mn><mspace width="1em"/><mo>⇒</mo><mspace width="1em"/><mfrac><mn>80</mn><mi>n</mi></mfrac><mo>=</mo><mn>0</mn><mtext>, imposibil</mtext></math></div>
+<p>Corolar: se accelerează cazurile comune.</p>
+<details><summary>De ce nu poate rula programul din exemplu de 5 ori mai repede?</summary><p>Partea neafectată durează deja 20 s, exact timpul cerut. Ar trebui ca 80/n să fie 0, ceea ce e imposibil.</p></details>
+<details><summary>De ce factori depind IC și CPI?</summary><p>IC: de algoritm, limbaj, compilator și ISA. CPI: de compilator, ISA și hardware.</p></details>
+</section>
+
+<section id="mips32"><h2>ISA de tip RISC: MIPS32</h2>
+<p>Capitolul 2, Setul de instrucțiuni. Curs: cap. 2, p. 7–19, 26–45, 71. <b>Prioritar în notițe.</b></p>
+<p><b>ISA</b> (Instruction Set Architecture) este interfața dintre hardware și software: definește instrucțiunile, formatul lor, registrele, tipurile de date și modurile de adresare, așa cum le vede programatorul.</p>
+<p><b>MIPS32</b> este un ISA RISC: 32 de registre a câte 32 de biți, instrucțiuni pe 32 de biți, arhitectură load/store, memorie adresabilă pe octet, cuvinte aliniate la multiplu de 4, big-endian.</p>
+<h3>Principii de proiectare</h3>
+<ol>
+<li>Simplitatea favorizează regularitatea.</li>
+<li>Mai mic este mai rapid.</li>
+<li>Cazurile comune trebuie să fie rapide.</li>
+<li>O proiectare bună cere compromisuri bune.</li>
+</ol>
+<h3>Registre</h3>
+<div class="lat"><table>
+<tr><th>Registru</th><th>Rol</th></tr>
+<tr><td><code>$zero</code></td><td>constanta 0</td></tr>
+<tr><td><code>$v0–$v1</code></td><td>rezultate</td></tr>
+<tr><td><code>$a0–$a3</code></td><td>argumente</td></tr>
+<tr><td><code>$t0–$t9</code></td><td>temporare</td></tr>
+<tr><td><code>$s0–$s7</code></td><td>salvate</td></tr>
+<tr><td><code>$sp</code></td><td>stivă</td></tr>
+<tr><td><code>$ra</code></td><td>adresa de revenire</td></tr>
+</table></div>
+<h3>Formatele instrucțiunilor (de desenat)</h3>
+<div class="lat"><svg viewBox="0 0 846 160" width="860" style="min-width:640px" role="img" aria-label="Formatele R, I și J, fiecare pe 32 de biți. R: op 6, rs 5, rt 5, rd 5, shamt 5, funct 6. I: op 6, rs 5, rt 5, constantă sau adresă 16. J: op 6, adresă 26." fill="currentColor" stroke-width="1.4"><defs><marker id="vf" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="currentColor"/></marker><marker id="vr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--rosu)"/></marker></defs>
+<text x="18" y="30" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">R</text><rect x="40" y="4" width="150" height="42" fill="none" stroke="currentColor"/><text x="115.0" y="22" font-size="14" text-anchor="middle" font-weight="700">op</text><text x="115.0" y="39" font-size="12" text-anchor="middle">6 biți</text><rect x="190" y="4" width="125" height="42" fill="none" stroke="currentColor"/><text x="252.5" y="22" font-size="14" text-anchor="middle" font-weight="700">rs</text><text x="252.5" y="39" font-size="12" text-anchor="middle">5 biți</text><rect x="315" y="4" width="125" height="42" fill="none" stroke="currentColor"/><text x="377.5" y="22" font-size="14" text-anchor="middle" font-weight="700">rt</text><text x="377.5" y="39" font-size="12" text-anchor="middle">5 biți</text><rect x="440" y="4" width="125" height="42" fill="none" stroke="currentColor"/><text x="502.5" y="22" font-size="14" text-anchor="middle" font-weight="700">rd</text><text x="502.5" y="39" font-size="12" text-anchor="middle">5 biți</text><rect x="565" y="4" width="125" height="42" fill="none" stroke="currentColor"/><text x="627.5" y="22" font-size="14" text-anchor="middle" font-weight="700">shamt</text><text x="627.5" y="39" font-size="12" text-anchor="middle">5 biți</text><rect x="690" y="4" width="150" height="42" fill="none" stroke="currentColor"/><text x="765.0" y="22" font-size="14" text-anchor="middle" font-weight="700">funct</text><text x="765.0" y="39" font-size="12" text-anchor="middle">6 biți</text>
+<text x="18" y="84" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">I</text><rect x="40" y="58" width="150" height="42" fill="none" stroke="currentColor"/><text x="115.0" y="76" font-size="14" text-anchor="middle" font-weight="700">op</text><text x="115.0" y="93" font-size="12" text-anchor="middle">6 biți</text><rect x="190" y="58" width="125" height="42" fill="none" stroke="currentColor"/><text x="252.5" y="76" font-size="14" text-anchor="middle" font-weight="700">rs</text><text x="252.5" y="93" font-size="12" text-anchor="middle">5 biți</text><rect x="315" y="58" width="125" height="42" fill="none" stroke="currentColor"/><text x="377.5" y="76" font-size="14" text-anchor="middle" font-weight="700">rt</text><text x="377.5" y="93" font-size="12" text-anchor="middle">5 biți</text><rect x="440" y="58" width="400" height="42" fill="none" stroke="currentColor"/><text x="640.0" y="76" font-size="14" text-anchor="middle" font-weight="700">constantă / adresă</text><text x="640.0" y="93" font-size="12" text-anchor="middle">16 biți</text>
+<text x="18" y="138" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">J</text><rect x="40" y="112" width="150" height="42" fill="none" stroke="currentColor"/><text x="115.0" y="130" font-size="14" text-anchor="middle" font-weight="700">op</text><text x="115.0" y="147" font-size="12" text-anchor="middle">6 biți</text><rect x="190" y="112" width="650" height="42" fill="none" stroke="currentColor"/><text x="515.0" y="130" font-size="14" text-anchor="middle" font-weight="700">adresă</text><text x="515.0" y="147" font-size="12" text-anchor="middle">26 biți</text>
+</svg></div>
+<ul>
+<li><b>op</b>: codul operației;</li>
+<li><b>rs, rt</b>: registre sursă;</li>
+<li><b>rd</b>: registru destinație;</li>
+<li><b>shamt</b>: numărul de poziții de deplasare;</li>
+<li><b>funct</b>: extinde opcode-ul.</li>
+</ul>
+<div class="greseala"><p><b>Greșeală frecventă.</b> Să cauți rd la formatul I. Acolo destinația este rt.</p></div>
+<p><b>Exemplu de codificare:</b> <code>add $t0, $s1, $s2</code></p>
+<div class="lat"><table>
+<tr><th>op</th><th>rs</th><th>rt</th><th>rd</th><th>shamt</th><th>funct</th><th>În hexa</th></tr>
+<tr><td>0</td><td>17</td><td>18</td><td>8</td><td>0</td><td>32</td><td><code>0x02324020</code></td></tr>
+</table></div>
+<h3>Moduri de adresare</h3>
+<div class="lat"><table>
+<tr><th>Mod de adresare</th><th>Unde este operandul / adresa</th><th>Exemple</th></tr>
+<tr><td>1. Imediată</td><td>constanta este în instrucțiune</td><td><code>addi $s3, $s3, 4</code></td></tr>
+<tr><td>2. Prin registru</td><td>operandul este într-un registru</td><td><code>add $t0, $s1, $s2</code></td></tr>
+<tr><td>3. Cu bază (indexată)</td><td>adresa = registru de bază + offset</td><td><code>lw $t0, 32($s3)</code></td></tr>
+<tr><td>4. Relativă la PC</td><td>adresa = (PC + 4) + offset × 4</td><td><code>beq $s0, $s1, L1</code></td></tr>
+<tr><td>5. Pseudo-directă</td><td>4 biți din PC : adresa de 26 biți × 4</td><td><code>j L1</code>, <code>jal f</code></td></tr>
+</table></div>
+<h3>Tipuri de instrucțiuni</h3>
+<ul>
+<li>aritmetice: <code>add, sub, addi</code>;</li>
+<li>logice și deplasări: <code>and, or, nor, sll, srl</code>;</li>
+<li>transfer cu memoria: <code>lw, sw, lb, sb</code>;</li>
+<li>salt condiționat: <code>beq, bne</code>, cu <code>slt</code> pentru comparații;</li>
+<li>salt necondiționat: <code>j, jal, jr</code>.</li>
+</ul>
+<p><b>Exemplu.</b> <code>A[12] = h + A[8]</code>, cu h în <code>$s2</code> și baza lui A în <code>$s3</code>. Offsetul este indicele × 4 octeți.</p>
+<pre><code>lw  $t0, 32($s3)     # 8 × 4 = 32
+add $t0, $s2, $t0
+sw  $t0, 48($s3)     # 12 × 4 = 48</code></pre>
+<details><summary>Desenează formatele R, I și J cu numărul de biți.</summary><p>R: op 6, rs 5, rt 5, rd 5, shamt 5, funct 6. I: op 6, rs 5, rt 5, constantă sau adresă 16. J: op 6, adresă 26.</p></details>
+<details><summary>Enumeră cele 5 moduri de adresare.</summary><p>Imediată, prin registru, cu bază (indexată), relativă la PC, pseudo-directă.</p></details>
+<details><summary>De ce apare 48 în <code>sw $t0, 48($s3)</code>?</summary><p>Offsetul este indicele × 4 octeți, iar indicele este 12.</p></details>
+</section>
+
+<section id="pipeline"><h2>Pipeline în 5 etaje</h2>
+<p>Capitolul 3, Procesorul. Curs: cap. 3, p. 37–45. <b>Prioritar în notițe.</b></p>
+<p><b>Pipelining</b> este tehnica prin care execuțiile mai multor instrucțiuni se suprapun: instrucțiunea este împărțită în pași, fiecare pas se execută într-un etaj, iar la fiecare ciclu de ceas poate începe o instrucțiune nouă. MIPS32 are <b>5 etaje</b>:</p>
+<ol>
+<li><b>IF</b> (Instruction Fetch): PC adresează memoria de instrucțiuni, se extrage instrucțiunea, PC devine PC + 4.</li>
+<li><b>ID</b> (Instruction Decode): se decodifică instrucțiunea și se citesc registrele.</li>
+<li><b>EX</b> (Execute): ALU execută operația sau calculează adresa de memorie.</li>
+<li><b>MEM</b> (Memory): se accesează memoria de date (doar load/store).</li>
+<li><b>WB</b> (Write Back): se scrie rezultatul în registru.</li>
+</ol>
+<p>Între etaje sunt <b>registrele pipeline</b> IF/ID, ID/EX, EX/MEM, MEM/WB, care păstrează informația produsă în ciclul precedent.</p>
+<h3>Calea de date în pipeline (de desenat)</h3>
+<div class="lat"><svg viewBox="70 62 764 362" width="860" style="min-width:760px" role="img" aria-label="Calea de date MIPS32 în pipeline: PC și memoria de instrucțiuni în IF, registrele, extensia de semn și unitatea de control în ID, două multiplexoare și ALU în EX, memoria de date în MEM, multiplexorul de scriere în WB, cu registrele IF/ID, ID/EX, EX/MEM, MEM/WB între etaje, unitatea de detecție a hazardului sus și unitatea de redirecționare jos." fill="currentColor" stroke-width="1.4">
+<text x="168" y="80" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">IF</text>
+<text x="355" y="80" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">ID</text>
+<text x="527" y="80" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">EX</text>
+<text x="678" y="80" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">MEM</text>
+<text x="798" y="80" font-size="16" text-anchor="middle" font-weight="700" fill="var(--rosu)">WB</text>
+<rect x="254" y="134" width="14" height="225" fill="var(--linie)" stroke="currentColor"/><text x="261" y="129" font-size="12" text-anchor="middle" font-weight="700">IF/ID</text>
+<rect x="446" y="134" width="14" height="225" fill="var(--linie)" stroke="currentColor"/><text x="453" y="129" font-size="12" text-anchor="middle" font-weight="700">ID/EX</text>
+<rect x="608" y="134" width="14" height="225" fill="var(--linie)" stroke="currentColor"/><text x="615" y="129" font-size="12" text-anchor="middle" font-weight="700">EX/MEM</text>
+<rect x="744" y="134" width="14" height="225" fill="var(--linie)" stroke="currentColor"/><text x="751" y="129" font-size="12" text-anchor="middle" font-weight="700">MEM/WB</text>
+<rect x="77" y="221" width="29" height="55" rx="2" fill="none" stroke="currentColor"/><text x="91.5" y="253.1" font-size="13" text-anchor="middle">PC</text>
+<rect x="152" y="157" width="44" height="27" rx="2" fill="none" stroke="currentColor"/><text x="174.0" y="175.1" font-size="13" text-anchor="middle">+4</text>
+<rect x="137" y="211" width="90" height="75" rx="2" fill="none" stroke="currentColor"/><text x="182.0" y="245.6" font-size="13" text-anchor="middle">Memorie</text><text x="182.0" y="260.6" font-size="13" text-anchor="middle">instrucțiuni</text>
+<rect x="310" y="207" width="109" height="83" rx="2" fill="none" stroke="currentColor"/><text x="364.5" y="238.1" font-size="13" text-anchor="middle">Registre</text><text x="364.5" y="253.1" font-size="13" text-anchor="middle">(citire rs, rt;</text><text x="364.5" y="268.1" font-size="13" text-anchor="middle">scriere rd)</text>
+<rect x="319" y="142" width="96" height="29" rx="14" fill="none" stroke="currentColor"/><text x="367.0" y="161.1" font-size="13" text-anchor="middle">Control</text>
+<rect x="300" y="94" width="133" height="25" rx="2" fill="none" stroke="var(--rosu)"/><text x="366.5" y="111.0" font-size="13" text-anchor="middle">Detecție hazard</text>
+<rect x="319" y="311" width="92" height="27" rx="2" fill="none" stroke="currentColor"/><text x="365.0" y="328.7" font-size="12" text-anchor="middle">Extensie semn</text>
+<rect x="479" y="209" width="21" height="44" rx="2" fill="none" stroke="currentColor"/><text x="489.5" y="222.8" font-size="11" text-anchor="middle">M</text><text x="489.5" y="234.8" font-size="11" text-anchor="middle">u</text><text x="489.5" y="246.8" font-size="11" text-anchor="middle">x</text>
+<rect x="479" y="263" width="21" height="44" rx="2" fill="none" stroke="currentColor"/><text x="489.5" y="276.9" font-size="11" text-anchor="middle">M</text><text x="489.5" y="288.9" font-size="11" text-anchor="middle">u</text><text x="489.5" y="300.9" font-size="11" text-anchor="middle">x</text>
+<path d="M523 213L575 236V282L523 305V271L533 259L523 248z" fill="none" stroke="currentColor"/>
+<text x="555" y="264" font-size="13" text-anchor="middle">ALU</text>
+<rect x="640" y="217" width="81" height="81" rx="2" fill="none" stroke="currentColor"/><text x="680.5" y="254.6" font-size="13" text-anchor="middle">Memorie</text><text x="680.5" y="269.6" font-size="13" text-anchor="middle">date</text>
+<rect x="779" y="236" width="21" height="61" rx="2" fill="none" stroke="currentColor"/><text x="789.5" y="258.4" font-size="11" text-anchor="middle">M</text><text x="789.5" y="270.4" font-size="11" text-anchor="middle">u</text><text x="789.5" y="282.4" font-size="11" text-anchor="middle">x</text>
+<rect x="473" y="365" width="125" height="27" rx="2" fill="none" stroke="var(--rosu)"/><text x="535.5" y="383.1" font-size="13" text-anchor="middle">Redirecționare</text>
+<path d="M106 249H137" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M121 249V170H152" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M196 170H214V113H90V221" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M227 249H254" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M268 157H319" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M415 157H446" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M268 232H310" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M268 325H319" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M411 325H446" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M419 230H446" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M419 270H446" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M460 230H479" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M460 274H479" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M460 325H469V297H479" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M500 231H523" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M500 285H523" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M575 258H608" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M622 258H640" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M629 258V315H744" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M721 258H744" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M758 258H779" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M758 286H779" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M800 266H825V415H283V280H310" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M300 100H100V221" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M300 113H240V153H254" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M366 119V142" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M460 153H473V107H433" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M513 365V326H490V307" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M490 263V253" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M608 345H558V365" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M751 359V379H598" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<text x="479" y="122" font-size="12" text-anchor="start" fill="var(--rosu)">MemRead</text>
+<text x="558" y="408" font-size="12" text-anchor="middle">scrierea rezultatului în registre (WB)</text>
+</svg></div>
+<p>Calea de date MIPS32 în pipeline, cu unitatea de control, detecția hazardului și redirecționarea. Schema e simplificată, fără sumatorul pentru salturi.</p>
+<h3>Avantajul</h3>
+<div class="formula"><math display="block"><mtext>timpul dintre instrucțiuni</mtext><mo>=</mo><mfrac><mtext>timpul fără pipeline</mtext><mtext>numărul de etaje</mtext></mfrac></math></div>
+<p>Formula e valabilă dacă etajele sunt echilibrate. Dacă nu sunt, câștigul e mai mic (ex. din curs: ciclu de 800 ps fără pipeline, 200 ps cu pipeline).</p>
+<div class="greseala"><p><b>Greșeală frecventă.</b> Să scrii că pipeline-ul scurtează o instrucțiune. Creșterea vine din <b>flux</b>; <b>latența</b> unei instrucțiuni nu scade.</p></div>
+<h3>De ce MIPS ISA e potrivit pentru pipeline</h3>
+<ul>
+<li>toate instrucțiunile au 32 de biți: extragere și decodificare într-un ciclu;</li>
+<li>formate puține și regulate: decodificarea și citirea registrelor într-un pas;</li>
+<li>doar load/store accesează memoria: adresa în EX, accesul în MEM;</li>
+<li>operanzii sunt aliniați: un singur ciclu de acces.</li>
+</ul>
+<h3>Caracteristici</h3>
+<ul>
+<li>execută în paralel mai multe instrucțiuni, fiecare cu aceeași latență;</li>
+<li>este supus hazardurilor (structural, de date, de control);</li>
+<li>proiectarea ISA influențează complexitatea implementării.</li>
+</ul>
+<details><summary>Ce face fiecare etaj?</summary><p>IF extrage instrucțiunea și face PC + 4. ID decodifică și citește registrele. EX execută operația sau calculează adresa. MEM accesează memoria de date, doar la load/store. WB scrie rezultatul în registru.</p></details>
+<details><summary>Ce rol au registrele pipeline și cum se numesc?</summary><p>Păstrează informația produsă în ciclul precedent: IF/ID, ID/EX, EX/MEM, MEM/WB.</p></details>
+<details><summary>Spune patru motive pentru care MIPS se potrivește cu pipeline-ul.</summary><p>Toate instrucțiunile au 32 de biți, formatele sunt puține și regulate, doar load/store accesează memoria, operanzii sunt aliniați.</p></details>
+</section>
+
+<section id="calea-de-date"><h2>Calea de date și unitatea de control</h2>
+<p>Capitolul 3, Procesorul. Curs: cap. 3, p. 8–12, 18–33, 43–44, 60–61. <b>Prioritar în notițe.</b></p>
+<p><b>Calea de date (datapath)</b> cuprinde elementele care memorează și prelucrează date și adrese în CPU: PC, memoria de instrucțiuni, fișierul de registre, ALU, sumatoarele, extensia de semn, multiplexoarele, memoria de date. Multiplexoarele se pun acolo unde există surse alternative de date. Desenul e la <a href="#pipeline">Pipeline în 5 etaje</a>.</p>
+<p><b>Unitatea de control (UC)</b> generează semnalele care comandă calea de date. Componentele ei:</p>
+<ul>
+<li><b>generatorul de stări de timp</b>;</li>
+<li><b>decodificatorul de instrucțiuni</b>;</li>
+<li><b>logica combinațională</b>.</li>
+</ul>
+<p>Semnalele depind de opcode-ul instrucțiunii, de semnale din calea de date (ex. Zero), de semnale externe (reset, interrupt) și de pasul curent. În pipeline, semnalele se generează în ID și se transmit prin registrele pipeline până în etajul unde sunt folosite.</p>
+<div class="lat"><table>
+<tr><th></th><th>RegDst</th><th>ALUSrc</th><th>MemtoReg</th><th>RegWrite</th><th>MemRead</th><th>MemWrite</th><th>Branch</th><th>ALUOp</th></tr>
+<tr><th>R-type</th><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>10</td></tr>
+<tr><th>lw</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>00</td></tr>
+<tr><th>sw</th><td>X</td><td>1</td><td>X</td><td>0</td><td>0</td><td>1</td><td>0</td><td>00</td></tr>
+<tr><th>beq</th><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td><td>0</td><td>1</td><td>01</td></tr>
+</table></div>
+<ul>
+<li><b>RegDst</b> alege registrul destinație: rd sau rt.</li>
+<li><b>ALUSrc</b> alege al doilea operand ALU: registru sau constantă.</li>
+<li><b>MemtoReg</b> alege ce se scrie în registru: din memorie sau de la ALU.</li>
+</ul>
+<p>Fără pipeline, ciclul este dat de calea critică, instrucțiunea <code>lw</code>.</p>
+<details><summary>Din ce este formată unitatea de control?</summary><p>Generatorul de stări de timp, decodificatorul de instrucțiuni și logica combinațională.</p></details>
+<details><summary>Scrie semnalele de control pentru <code>lw</code>.</summary><p>RegDst 0, ALUSrc 1, MemtoReg 1, RegWrite 1, MemRead 1, MemWrite 0, Branch 0, ALUOp 00.</p></details>
+<details><summary>Unde se generează semnalele în pipeline?</summary><p>În ID. Se transmit prin registrele pipeline până în etajul unde sunt folosite.</p></details>
+</section>
+
+<section id="hazard-date"><h2>Hazardul de date. Detecția și redirecționarea (forwarding)</h2>
+<p>Capitolul 3, Procesorul. Curs: cap. 3, p. 62–83. <b>Prioritar în notițe.</b></p>
+<p><b>Hazardul</b> este situația care împiedică pornirea următoarei instrucțiuni în ciclul următor. Tipuri:</p>
+<ul>
+<li><b>structural</b>: resursa cerută este ocupată; se rezolvă cu memorii separate pentru instrucțiuni și date;</li>
+<li><b>de date</b>: instrucțiunea are nevoie de un rezultat încă nescris;</li>
+<li><b>de control</b>: decizia depinde de un salt nerezolvat.</li>
+</ul>
+<p><b>Exemplu de hazard de date.</b> <code>sub</code> citește <code>$s0</code> înainte ca <code>add</code> să îl scrie în WB:</p>
+<pre><code>add $s0, $t0, $t1
+sub $t2, $s0, $t3</code></pre>
+<h3>Redirecționarea</h3>
+<p>Folosește rezultatul imediat ce a fost calculat, direct din registrele pipeline, fără să aștepte scrierea în registru. Necesită conexiuni suplimentare și multiplexoare la intrările ALU, comandate de <b>unitatea de redirecționare</b>:</p>
+<div class="lat"><table>
+<tr><th>Hazard</th><th>Condiție (pentru Rs; identic pentru Rt cu ForwardB)</th><th>Comandă</th></tr>
+<tr><td>EX</td><td>EX/MEM.RegWrite și EX/MEM.Rd ≠ 0 și EX/MEM.Rd = ID/EX.Rs</td><td>ForwardA = 10</td></tr>
+<tr><td>MEM</td><td>MEM/WB.RegWrite și MEM/WB.Rd ≠ 0 și MEM/WB.Rd = ID/EX.Rs și <b>nu</b> există hazard EX pentru același registru</td><td>ForwardA = 01</td></tr>
+</table></div>
+<p>Ultima condiție rezolvă <b>dublul hazard</b>: se ia valoarea cea mai recentă.</p>
+<pre><code>add $1,$1,$2
+add $1,$1,$3
+add $1,$1,$4</code></pre>
+<h3>Hazardul load-use</h3>
+<div class="greseala"><p><b>Greșeală frecventă.</b> Să spui că redirecționarea rezolvă orice hazard de date. Load-use nu se poate elimina doar așa: data unui <code>lw</code> apare abia la finalul etajului MEM.</p></div>
+<p><b>Unitatea de detecție a hazardului</b>, în ID, verifică:</p>
+<div class="formula">ID/EX.MemRead și (ID/EX.Rt = IF/ID.Rs sau ID/EX.Rt = IF/ID.Rt)</div>
+<p>Dacă e adevărat, introduce o <b>încetinire (stall) de 1 ciclu</b>: pune semnalele de control din ID/EX pe 0 (nop) și blochează PC și IF/ID.</p>
+<div class="lat"><table>
+<tr><th>Ciclul</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td><code>lw $s0, 20($t1)</code></td><td>IF</td><td>ID</td><td>EX</td><td>MEM</td><td>WB</td><td></td><td></td></tr>
+<tr><td><code>sub $t2, $s0, $t3</code></td><td></td><td>IF</td><td>ID</td><td><b>stall</b></td><td>EX</td><td>MEM</td><td>WB</td></tr>
+</table></div>
+<p>Compilatorul poate evita încetinirea <b>reordonând codul</b>, astfel încât rezultatul unui load să nu fie folosit de instrucțiunea imediat următoare (exemplul din curs: de la 13 la 11 cicli).</p>
+<details><summary>Scrie condiția de hazard EX pentru Rs și comanda ei.</summary><p>EX/MEM.RegWrite și EX/MEM.Rd ≠ 0 și EX/MEM.Rd = ID/EX.Rs. Comanda: ForwardA = 10.</p></details>
+<details><summary>De ce nu ajunge redirecționarea la load-use și ce se face?</summary><p>Data unui <code>lw</code> apare abia la finalul etajului MEM. Se introduce un stall de 1 ciclu: semnalele de control din ID/EX devin 0 (nop), iar PC și IF/ID se blochează.</p></details>
+<details><summary>Ce rezolvă condiția „nu există hazard EX pentru același registru”?</summary><p>Dublul hazard: se ia valoarea cea mai recentă.</p></details>
+</section>
+
+<section id="hazard-control"><h2>Hazardul de control, predicția salturilor, excepții</h2>
+<p>Capitolul 3, Procesorul. Curs: cap. 3, p. 84–109; cap. 5, p. 30–41.</p>
+<p><b>Hazardul de control</b>: instrucțiunea următoare depinde de rezultatul unui salt, cunoscut târziu în pipeline. Soluții:</p>
+<ul>
+<li>așteptare (stall);</li>
+<li>mutarea comparatorului și a sumatorului pentru adresă în ID (penalizare de 1 ciclu);</li>
+<li>sloturi de întârziere (delay slots);</li>
+<li>predicție. La predicție greșită, instrucțiunile extrase se anulează (flush).</li>
+</ul>
+<h3>Predicția salturilor</h3>
+<p><b>Predicția statică</b>: aceeași decizie de fiecare dată, după comportamentul tipic (ex.: „saltul nu se face”; salturile înapoi, din bucle, se fac).</p>
+<p><b>Predicția dinamică</b>: hardware-ul memorează istoricul fiecărui salt într-un <b>branch history table</b>, indexat cu biții inferiori ai adresei saltului, și presupune că tendința continuă. La greșeală golește pipeline-ul și actualizează istoricul.</p>
+<ul>
+<li>Predictorul de <b>1 bit</b> greșește de două ori la fiecare buclă interioară.</li>
+<li>Cel de <b>2 biți</b> schimbă predicția doar după două greșeli succesive.</li>
+<li><b>Branch Target Buffer</b> păstrează adresele țintă.</li>
+</ul>
+<div class="lat"><svg viewBox="160 78 514 162" width="600" style="min-width:480px" role="img" aria-label="Automatul predictorului pe 2 biți. 11 prezice T puternic, 10 prezice T slab, 01 prezice NT slab, 00 prezice NT puternic. Un salt efectuat duce spre 11, unul neefectuat duce spre 00, câte o stare pe rând." fill="currentColor" stroke-width="1.4">
+<ellipse cx="291" cy="112" rx="73" ry="27" stroke="currentColor" fill="var(--linie)" fill-opacity=".6"/><text x="291" y="112" font-size="13" text-anchor="middle" font-weight="700">11, prezice T</text><text x="291" y="127" font-size="12" text-anchor="middle">(puternic)</text>
+<ellipse cx="597" cy="112" rx="73" ry="27" stroke="currentColor" fill="var(--linie)" fill-opacity=".6"/><text x="597" y="112" font-size="13" text-anchor="middle" font-weight="700">10, prezice T</text><text x="597" y="127" font-size="12" text-anchor="middle">(slab)</text>
+<ellipse cx="291" cy="206" rx="73" ry="27" stroke="currentColor" fill="none"/><text x="291" y="206" font-size="13" text-anchor="middle" font-weight="700">00, prezice NT</text><text x="291" y="221" font-size="12" text-anchor="middle">(puternic)</text>
+<ellipse cx="597" cy="206" rx="73" ry="27" stroke="currentColor" fill="none"/><text x="597" y="206" font-size="13" text-anchor="middle" font-weight="700">01, prezice NT</text><text x="597" y="221" font-size="12" text-anchor="middle">(slab)</text>
+<path d="M362 104H526" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="444" y="98" font-size="13" text-anchor="middle">NT</text>
+<path d="M525 120H363" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="444" y="135" font-size="13" text-anchor="middle">T</text>
+<path d="M607 139V179" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="629" y="164" font-size="13" text-anchor="middle">NT</text>
+<path d="M584 179V139" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="568" y="164" font-size="13" text-anchor="middle">T</text>
+<path d="M525 198H363" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="444" y="192" font-size="13" text-anchor="middle">NT</text>
+<path d="M362 214H526" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="444" y="229" font-size="13" text-anchor="middle">T</text>
+<path d="M222 102C178 88 178 136 222 122" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="178" y="117" font-size="13" text-anchor="middle">T</text>
+<path d="M222 196C178 182 178 230 222 216" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="174" y="211" font-size="13" text-anchor="middle">NT</text>
+</svg></div>
+<p>Predictorul pe 2 biți (T = salt efectuat, NT = neefectuat).</p>
+<h3>Excepții și întreruperi</h3>
+<p><b>Excepția</b> este un eveniment neașteptat generat în CPU (opcode nedefinit, overflow, syscall) care schimbă fluxul de control. <b>Întreruperea</b> vine de la un controler I/O extern.</p>
+<p>În MIPS le gestionează coprocesorul CP0:</p>
+<ol>
+<li>salvează PC-ul în <b>EPC</b>;</li>
+<li>salvează cauza în registrul <b>Cause</b>;</li>
+<li>sare la handler-ul de la <code>0x8000 0180</code> (la excepțiile vectorizate, adresa depinde de cauză).</li>
+</ol>
+<p>În pipeline, la un overflow în EX: instrucțiunile anterioare se termină, instrucțiunea vinovată și cele de după ea se anulează, se setează Cause și EPC. La <b>excepții multiple</b> se tratează cea a instrucțiunii celei mai avansate în pipeline (excepții precise).</p>
+<details><summary>Care sunt cele patru soluții la hazardul de control?</summary><p>Așteptare (stall), mutarea comparatorului și a sumatorului pentru adresă în ID, sloturi de întârziere, predicție.</p></details>
+<details><summary>Ești în starea 11 și urmează două salturi neefectuate. Unde ajungi și ce prezici?</summary><p>11 → 10 → 01. În 01 prezici NT: predicția s-a schimbat după două greșeli succesive.</p></details>
+<details><summary>Ce salvează CP0 la o excepție și unde sare?</summary><p>PC-ul în EPC și cauza în Cause, apoi sare la handler-ul de la 0x8000 0180.</p></details>
+</section>
+
+<section id="ierarhia"><h2>Ierarhia memoriei (piramida)</h2>
+<p>Capitolul 4, Sistemul de memorie. Curs: cap. 4, p. 6–20. <b>Prioritar în notițe.</b> Intră și în subiectul 2 din ian. 2026.</p>
+<p>Programatorii vor memorie nelimitată și rapidă, dar memoria rapidă este scumpă pe bit. Soluția este <b>organizarea ierarhică</b>: tot spațiul de adrese este în memoria mare și lentă, iar nivelurile de deasupra, tot mai mici și mai rapide, conțin fiecare un subset al nivelului de dedesubt.</p>
+<div class="lat"><svg viewBox="108 626 712 282" width="860" style="min-width:640px" role="img" aria-label="Piramida memoriei, de sus în jos: CPU, L1, cache L2 și L3, memoria principală RAM, SSD sau Flash, disc HDD cu memoria virtuală. Sus e rapidă, scumpă pe bit și mică, jos e lentă, ieftină pe bit și mare." fill="currentColor" stroke-width="1.4">
+<path d="M419 634H447L477 672H389z" fill="var(--linie)" fill-opacity="1.00" stroke="currentColor"/><text x="433" y="658" font-size="13" text-anchor="middle" font-weight="700">CPU</text><text x="744" y="651" font-size="13" text-anchor="middle" font-weight="700">~1000 B</text><text x="744" y="666" font-size="12" text-anchor="middle">300 ps</text>
+<path d="M387 675H479L509 713H357z" fill="var(--linie)" fill-opacity="0.86" stroke="currentColor"/><text x="433" y="699" font-size="13" text-anchor="middle" font-weight="700">L1</text><text x="744" y="692" font-size="13" text-anchor="middle" font-weight="700">64 KB</text><text x="744" y="707" font-size="12" text-anchor="middle">1 ns</text>
+<path d="M355 716H511L541 754H325z" fill="var(--linie)" fill-opacity="0.72" stroke="currentColor"/><text x="433" y="740" font-size="13" text-anchor="middle" font-weight="700">Cache L2, L3</text><text x="744" y="733" font-size="13" text-anchor="middle" font-weight="700">256 KB / 2–4 MB</text><text x="744" y="748" font-size="12" text-anchor="middle">3–10 ns / 10–20 ns</text>
+<path d="M322 757H544L573 795H293z" fill="var(--linie)" fill-opacity="0.58" stroke="currentColor"/><text x="433" y="781" font-size="13" text-anchor="middle" font-weight="700">Memoria principală (RAM)</text><text x="744" y="774" font-size="13" text-anchor="middle" font-weight="700">4–16 GB</text><text x="744" y="789" font-size="12" text-anchor="middle">50–100 ns</text>
+<path d="M290 798H576L605 836H261z" fill="var(--linie)" fill-opacity="0.44" stroke="currentColor"/><text x="433" y="822" font-size="13" text-anchor="middle" font-weight="700">SSD / Flash</text><text x="744" y="815" font-size="13" text-anchor="middle" font-weight="700">mare</text><text x="744" y="830" font-size="12" text-anchor="middle">25–50 µs</text>
+<path d="M258 839H608L638 877H228z" fill="var(--linie)" fill-opacity="0.30" stroke="currentColor"/><text x="433" y="863" font-size="13" text-anchor="middle" font-weight="700">Disc (HDD), memoria virtuală</text><text x="744" y="856" font-size="13" text-anchor="middle" font-weight="700">4–16 TB</text><text x="744" y="871" font-size="12" text-anchor="middle">5–10 ms</text>
+<path d="M123 880V642" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="137" y="657" font-size="13" text-anchor="start" font-weight="700">rapidă</text>
+<text x="137" y="673" font-size="13" text-anchor="start">scumpă pe bit</text>
+<text x="137" y="689" font-size="13" text-anchor="start">mică</text>
+<text x="115" y="901" font-size="13" text-anchor="start" font-weight="700">lentă, ieftină pe bit, mare</text>
+<text x="744" y="901" font-size="12" text-anchor="middle">capacitate / timp de acces</text>
+</svg></div>
+<p>Piramida memoriei. Valorile din dreapta sunt cele orientative din curs.</p>
+<h3>Principiul localității</h3>
+<p>Datorită lui funcționează ierarhia.</p>
+<ul>
+<li><b>Temporală</b>: ce a fost accesat recent va fi probabil accesat din nou (instrucțiunile din bucle).</li>
+<li><b>Spațială</b>: datele apropiate de cele accesate vor fi probabil accesate în curând (tablouri, instrucțiuni secvențiale).</li>
+</ul>
+<h3>SRAM și DRAM</h3>
+<div class="lat"><table>
+<tr><th></th><th>SRAM</th><th>DRAM</th></tr>
+<tr><th>Celula</th><td>6 tranzistoare (latch)</td><td>condensator + tranzistor</td></tr>
+<tr><th>Caracteristici</th><td>rapidă, fără reîmprospătare, scumpă, densitate mică</td><td>mai lentă, cere reîmprospătare periodică, ieftină, densitate mare</td></tr>
+<tr><th>Utilizare</th><td>cache, registre</td><td>memoria principală</td></tr>
+</table></div>
+<p>Ambele sunt <b>volatile</b> (pierd informația la căderea alimentării). Discul și memoria Flash sunt nevolatile.</p>
+<h3>Hit, miss, AMAT</h3>
+<p><b>Hit</b>: data este în nivelul superior. <b>Miss</b>: trebuie adusă din nivelul inferior, ca bloc întreg. Miss rate = 1 − hit rate.</p>
+<p>Cauzele lipsurilor:</p>
+<ul>
+<li><b>obligatorii</b>: prima referință la bloc;</li>
+<li><b>de capacitate</b>: blocul a fost scos și e cerut din nou;</li>
+<li><b>de conflict</b>: mai multe blocuri se mapează pe același loc.</li>
+</ul>
+<div class="formula"><math display="block"><mi>AMAT</mi><mo>=</mo><mtext>Hit time</mtext><mo>+</mo><mtext>Miss rate</mtext><mo>×</mo><mtext>Miss penalty</mtext></math></div>
+<div class="formula"><math display="block"><mtext>Exemplu: </mtext><mn>1</mn><mo>+</mo><mn>0,05</mn><mo>×</mo><mn>20</mn><mo>=</mo><mn>2</mn><mtext> cicli</mtext></math></div>
+<details><summary>Definește localitatea temporală și pe cea spațială, cu câte un exemplu.</summary><p>Temporală: ce a fost accesat recent va fi probabil accesat din nou, ca instrucțiunile din bucle. Spațială: datele apropiate de cele accesate vor fi probabil accesate în curând, ca tablourile.</p></details>
+<details><summary>Din ce e făcută o celulă SRAM și una DRAM? Unde se folosesc?</summary><p>SRAM: 6 tranzistoare (latch), pentru cache și registre. DRAM: condensator + tranzistor, pentru memoria principală.</p></details>
+<details><summary>Hit time 1 ciclu, miss rate 5%, miss penalty 20 de cicli. Cât e AMAT?</summary><p>1 + 0,05 × 20 = 2 cicli.</p></details>
+</section>
+
+<section id="cache"><h2>Memoria cache și maparea ei</h2>
+<p>Capitolul 4, Sistemul de memorie. Curs: cap. 4, p. 22–34, 40–52. <b>A picat în ian. 2026.</b></p>
+<p><b>Memoria cache</b> este nivelul ierarhiei cel mai apropiat de CPU: o memorie SRAM mică și rapidă cu copii ale blocurilor folosite recent. Fiecare linie are:</p>
+<ul>
+<li><b>bit de validare</b>: V = 1 dacă data e prezentă;</li>
+<li><b>etichetă (tag)</b>: biții superiori ai adresei, care identifică blocul;</li>
+<li><b>datele</b>.</li>
+</ul>
+<h3>Cele trei tipuri de mapare (de desenat)</h3>
+<p><b>Funcția de mapare</b> stabilește unde poate fi plasat un bloc din memoria principală. Desenul arată unde poate ajunge blocul 12 într-un cache cu 8 linii.</p>
+<div class="lat"><svg viewBox="68 342 772 146" width="860" style="min-width:720px" role="img" aria-label="Blocul 12 într-un cache cu 8 linii. Mapare directă: doar linia 4. Asociativă pe seturi cu 2 căi: oricare din cele două linii ale setului S0. Full asociativă: oricare din cele 8 linii." fill="currentColor" stroke-width="1.4">
+<text x="179" y="358" font-size="14" text-anchor="middle" font-weight="700">Mapare directă</text>
+<text x="454" y="358" font-size="14" text-anchor="middle" font-weight="700">Asociativă pe seturi (2 căi)</text>
+<text x="729" y="358" font-size="14" text-anchor="middle" font-weight="700">Full asociativă</text>
+<rect x="75" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="101" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="127" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="153" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="179" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="205" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="231" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="257" y="388" width="26" height="56" stroke="currentColor" fill="none"/><text x="88.0" y="382" font-size="12" text-anchor="middle">0</text><text x="114.0" y="382" font-size="12" text-anchor="middle">1</text><text x="140.0" y="382" font-size="12" text-anchor="middle">2</text><text x="166.0" y="382" font-size="12" text-anchor="middle">3</text><text x="192.0" y="382" font-size="12" text-anchor="middle">4</text><text x="218.0" y="382" font-size="12" text-anchor="middle">5</text><text x="244.0" y="382" font-size="12" text-anchor="middle">6</text><text x="270.0" y="382" font-size="12" text-anchor="middle">7</text>
+<rect x="350" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="376" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="402" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="428" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="454" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="480" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="506" y="388" width="26" height="56" stroke="currentColor" fill="none"/><rect x="532" y="388" width="26" height="56" stroke="currentColor" fill="none"/><text x="376.0" y="382" font-size="12" text-anchor="middle">S0</text><text x="428.0" y="382" font-size="12" text-anchor="middle">S1</text><text x="480.0" y="382" font-size="12" text-anchor="middle">S2</text><text x="532.0" y="382" font-size="12" text-anchor="middle">S3</text>
+<path d="M350 388V444" stroke="currentColor" stroke-width="4"/><path d="M402 388V444" stroke="currentColor" stroke-width="4"/><path d="M454 388V444" stroke="currentColor" stroke-width="4"/><path d="M506 388V444" stroke="currentColor" stroke-width="4"/><path d="M558 388V444" stroke="currentColor" stroke-width="4"/>
+<rect x="625" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="651" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="677" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="703" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="729" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="755" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="781" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><rect x="807" y="388" width="26" height="56" stroke="currentColor" fill="var(--rosu)"/><text x="638.0" y="382" font-size="12" text-anchor="middle">0</text><text x="664.0" y="382" font-size="12" text-anchor="middle">1</text><text x="690.0" y="382" font-size="12" text-anchor="middle">2</text><text x="716.0" y="382" font-size="12" text-anchor="middle">3</text><text x="742.0" y="382" font-size="12" text-anchor="middle">4</text><text x="768.0" y="382" font-size="12" text-anchor="middle">5</text><text x="794.0" y="382" font-size="12" text-anchor="middle">6</text><text x="820.0" y="382" font-size="12" text-anchor="middle">7</text>
+<text x="179" y="464" font-size="13" text-anchor="middle">12 mod 8 = 4: o singură linie</text>
+<text x="179" y="481" font-size="12" text-anchor="middle">1 comparator</text>
+<text x="454" y="464" font-size="13" text-anchor="middle">12 mod 4 = 0: oricare linie din S0</text>
+<text x="454" y="481" font-size="12" text-anchor="middle">n comparatoare (n = nr. de căi)</text>
+<text x="729" y="464" font-size="13" text-anchor="middle">oriunde în cache</text>
+<text x="729" y="481" font-size="12" text-anchor="middle">un comparator pentru fiecare linie</text>
+</svg></div>
+<ul>
+<li><b>Directă</b>: fiecare bloc are o singură linie posibilă. Simplă și rapidă, dar două blocuri cu același index și tag diferit nu pot fi simultan în cache (conflicte).</li>
+<li><b>Asociativă pe seturi (n căi)</b>: cache-ul e împărțit în seturi de câte n linii, iar în set blocul stă în oricare linie. Tag-urile din set se compară în paralel. Este compromisul dintre celelalte două.</li>
+<li><b>Full asociativă</b>: blocul poate sta oriunde; se compară simultan toate tag-urile. Fără conflicte, dar circuitele sunt complexe și scumpe.</li>
+</ul>
+<div class="retine"><p>Directă: linia = (adresa blocului) mod (nr. de linii).<br>Pe seturi: setul = (adresa blocului) mod (nr. de seturi).</p></div>
+<h3>Câmpurile adresei</h3>
+<p>Exemplul din curs: adresă de 16 biți, 128 de linii, 32 de cuvinte pe bloc.</p>
+<div class="lat"><table>
+<tr><th>Mapare</th><th>Tag</th><th>Index</th><th>Cuvânt</th></tr>
+<tr><td>Directă</td><td>4</td><td>7 (bloc)</td><td>5</td></tr>
+<tr><td>Asociativă pe seturi, 4 căi (32 de seturi)</td><td>6</td><td>5 (set)</td><td>5</td></tr>
+<tr><td>Full asociativă</td><td>11</td><td>nu are</td><td>5</td></tr>
+</table></div>
+<h3>Exemplu cu lipsuri</h3>
+<p>Cache cu 4 linii, accese la blocurile 0, 8, 0, 6, 8: directă, 5 lipsuri; asociativă pe 2 căi, 4 lipsuri; full asociativă, 3 lipsuri. Creșterea asociativității scade rata de lipsuri, cu câștig tot mai mic.</p>
+<details><summary>Exemplul pas cu pas (adăugat, nu e în PDF)</summary>
+<p>Înlocuire LRU. Între paranteze e linia sau setul.</p>
+<div class="lat"><table>
+<tr><th>Acces</th><th>Directă</th><th>2 căi (2 seturi)</th><th>Full asociativă</th></tr>
+<tr><td>0</td><td><b>miss</b> (linia 0)</td><td><b>miss</b> (S0)</td><td><b>miss</b></td></tr>
+<tr><td>8</td><td><b>miss</b> (linia 0)</td><td><b>miss</b> (S0)</td><td><b>miss</b></td></tr>
+<tr><td>0</td><td><b>miss</b> (linia 0)</td><td>hit (S0)</td><td>hit</td></tr>
+<tr><td>6</td><td><b>miss</b> (linia 2)</td><td><b>miss</b> (S0)</td><td><b>miss</b></td></tr>
+<tr><td>8</td><td><b>miss</b> (linia 0)</td><td><b>miss</b> (S0)</td><td>hit</td></tr>
+</table></div></details>
+<h3>Politica de înlocuire</h3>
+<p>La maparea directă nu există alegere. La cele asociative se preferă o linie nevalidă, apoi:</p>
+<ul>
+<li><b>LRU</b>: cea nefolosită de cel mai mult timp; simplu la 2 căi, greu peste 4;</li>
+<li><b>random</b>: aproape la fel de bun la asociativitate mare;</li>
+<li>FIFO sau LFU.</li>
+</ul>
+<h3>Politica de scriere</h3>
+<div class="lat"><table>
+<tr><th></th><th>Write-through</th><th>Write-back</th></tr>
+<tr><th>Unde se scrie</th><td>și în cache, și în nivelul inferior</td><td>doar în cache; blocul modificat (<b>dirty</b>) ajunge în nivelul inferior când este înlocuit</td></tr>
+<tr><th>Avantaj</th><td>simplu și consistent</td><td>mai puține scrieri</td></tr>
+<tr><th>Dezavantaj</th><td>lent, de aceea se folosește un buffer de scriere</td><td>mai complex</td></tr>
+</table></div>
+<details><summary>Unde poate sta blocul 12 într-un cache cu 8 linii, la fiecare mapare?</summary><p>Directă: 12 mod 8 = 4, doar linia 4. Pe 2 căi: 12 mod 4 = 0, oricare linie din S0. Full asociativă: oriunde.</p></details>
+<details><summary>Câte comparatoare cere fiecare mapare?</summary><p>Directă: 1. Asociativă pe seturi: n, câte căi are. Full asociativă: unul pentru fiecare linie.</p></details>
+<details><summary>Când ajunge un bloc dirty în nivelul inferior?</summary><p>La write-back, când blocul este înlocuit.</p></details>
+</section>
+
+<section id="optimizari-cache"><h2>Cele 6 optimizări de bază ale cache-ului</h2>
+<p>Capitolul 4, Sistemul de memorie. Curs: cap. 4, p. 124. Intră și în subiectul 2 din ian. 2026.</p>
+<div class="lat"><table>
+<tr><th>Optimizare</th><th>Efect bun</th><th>Cost</th></tr>
+<tr><td>1. Blocuri mai mari</td><td>scad lipsurile obligatorii</td><td>cresc lipsurile de capacitate și conflict, crește penalitatea</td></tr>
+<tr><td>2. Cache mai mare</td><td>scade rata de lipsuri</td><td>crește hit time și consumul</td></tr>
+<tr><td>3. Asociativitate mai mare</td><td>scad lipsurile de conflict</td><td>crește hit time și consumul</td></tr>
+<tr><td>4. Mai multe niveluri de cache</td><td>scade timpul total de acces la memorie</td><td>hardware suplimentar</td></tr>
+<tr><td>5. Prioritate pentru lipsurile de citire față de scrieri</td><td>scade penalitatea</td><td>verificarea bufferului de scriere</td></tr>
+<tr><td>6. Evitarea translatării adresei la indexarea cache-ului</td><td>scade hit time (se indexează cu offsetul din pagină)</td><td>limitează dimensiunea cache-ului</td></tr>
+</table></div>
+<details><summary>Ce câștigi și ce pierzi cu blocuri mai mari?</summary><p>Scad lipsurile obligatorii, dar cresc cele de capacitate și conflict și crește penalitatea.</p></details>
+<details><summary>Care două optimizări au același cost?</summary><p>Cache-ul mai mare și asociativitatea mai mare: crește hit time și consumul.</p></details>
+</section>
+
+<section id="memoria-virtuala"><h2>Memoria virtuală și translatarea adreselor cu TLB</h2>
+<p>Capitolul 4, Sistemul de memorie. Curs: cap. 4, p. 76–97, 114–120. <b>A picat în ian. 2026.</b></p>
+<p><b>Memoria virtuală</b> folosește memoria principală ca un „cache” pentru disc. Este gestionată în comun de hardware și de sistemul de operare. Fiecare program are propriul spațiu de adrese virtuale, iar CPU și SO translatează adresele virtuale în adrese fizice. Blocul se numește <b>pagină</b> (tipic 4 KB), iar lipsa ei din memorie, <b>page fault</b>.</p>
+<h3>Roluri</h3>
+<ul>
+<li><b>translatarea</b>: programul vede o memorie continuă, chiar dacă cea fizică e fragmentată; în RAM stă doar partea necesară;</li>
+<li><b>protecția</b>: procesele sunt izolate între ele și față de kernel; paginile pot fi doar pentru citire;</li>
+<li><b>partajarea</b>: aceeași pagină fizică poate fi mapată la mai mulți utilizatori.</li>
+</ul>
+<h3>Tabela de pagini</h3>
+<p>Stă în memoria principală și este indexată cu numărul paginii virtuale. O intrare (<b>PTE</b>) conține numărul paginii fizice și biții:</p>
+<ul>
+<li>valid: pagina e în RAM;</li>
+<li>protecție;</li>
+<li>referință: pentru LRU;</li>
+<li>dirty: pagina a fost modificată.</li>
+</ul>
+<p>Offsetul nu se translatează. Plasarea este complet asociativă, înlocuirea aproximează LRU, scrierea este mereu <b>write-back</b>. Scheme de translatare: paginare (blocuri fixe), segmentare (blocuri variabile), segmentare + paginare.</p>
+<h3>De ce TLB</h3>
+<p>Tabela fiind în memorie, fiecare load/store ar costa două accese. Accesele la tabelă au localitate bună, deci ultimele translatări se păstrează într-un cache rapid din procesor, <b>TLB</b> (Translation Look-aside Buffer).</p>
+<div class="lat"><table>
+<tr><th>Tip</th><th>Intrări</th><th>Hit</th><th>Miss</th><th>Rată de lipsuri</th></tr>
+<tr><td>full asociativ</td><td>tipic 16–512</td><td>0,5–1 ciclu</td><td>10–100 cicli</td><td>0,01–1%</td></tr>
+</table></div>
+<h3>Translatarea cu TLB (de desenat)</h3>
+<div class="lat"><svg viewBox="80 856 760 314" width="860" style="min-width:760px" role="img" aria-label="Adresa virtuală are numărul paginii virtuale, 20 de biți, și offsetul, 12 biți. Numărul paginii se caută în TLB. La TLB hit, numărul paginii fizice și offsetul formează adresa fizică, cu care se accesează cache-ul, apoi, la miss, memoria principală. La TLB miss se citește tabela de pagini: dacă pagina e în RAM, PTE se încarcă în TLB și se reia accesul, iar dacă V este 0 apare page fault și sistemul de operare aduce pagina de pe disc." fill="currentColor" stroke-width="1.4">
+<text x="235" y="873" font-size="13" text-anchor="middle" font-weight="700">Adresa virtuală (de la CPU)</text>
+<rect x="90" y="880" width="177" height="29" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="178.5" y="899.0" font-size="13" text-anchor="middle">Nr. pagină virtuală (20 b)</text>
+<rect x="267" y="880" width="114" height="29" rx="2" fill="none" stroke="currentColor"/><text x="324.0" y="899.0" font-size="13" text-anchor="middle">Offset (12 b)</text>
+<text x="140" y="951" font-size="13" text-anchor="start" font-weight="700" fill="var(--rosu)">TLB (cache full asociativ de PTE)</text>
+<rect x="90" y="957" width="35" height="31" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="107.5" y="977.0" font-size="13" text-anchor="middle">V</text>
+<rect x="125" y="957" width="35" height="31" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="142.5" y="977.0" font-size="13" text-anchor="middle">D</text>
+<rect x="160" y="957" width="97" height="31" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="208.5" y="977.0" font-size="13" text-anchor="middle">Tag</text>
+<rect x="257" y="957" width="124" height="31" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="319.0" y="977.0" font-size="13" text-anchor="middle">Nr. pagină fizică</text>
+<text x="90" y="1013" font-size="12" text-anchor="start">V = valid</text>
+<text x="90" y="1029" font-size="12" text-anchor="start">D = dirty (modificată)</text>
+<rect x="536" y="947" width="135" height="50" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="603.5" y="969.0" font-size="13" text-anchor="middle">Tabela de pagini</text><text x="603.5" y="984.0" font-size="13" text-anchor="middle">(în mem. principală)</text>
+<rect x="721" y="943" width="113" height="58" rx="2" fill="none" stroke="currentColor"/><text x="777.5" y="961.5" font-size="13" text-anchor="middle">Page fault: SO</text><text x="777.5" y="976.5" font-size="13" text-anchor="middle">aduce pagina</text><text x="777.5" y="991.5" font-size="13" text-anchor="middle">de pe disc</text>
+<rect x="225" y="1055" width="156" height="29" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="303.0" y="1074.0" font-size="13" text-anchor="middle">Nr. pagină fizică</text>
+<rect x="381" y="1055" width="105" height="29" rx="2" fill="none" stroke="currentColor"/><text x="433.5" y="1074.0" font-size="13" text-anchor="middle">Offset</text>
+<text x="355" y="1103" font-size="13" text-anchor="middle" font-weight="700">Adresa fizică</text>
+<rect x="540" y="1049" width="96" height="41" rx="2" fill="none" stroke="currentColor"/><text x="588.0" y="1066.5" font-size="13" text-anchor="middle">Cache</text><text x="588.0" y="1081.5" font-size="13" text-anchor="middle">(tag, index)</text>
+<rect x="684" y="1051" width="90" height="37" rx="2" fill="none" stroke="currentColor"/><text x="729.0" y="1074.0" font-size="13" text-anchor="middle">Date → CPU</text>
+<rect x="527" y="1130" width="121" height="31" rx="2" fill="none" stroke="currentColor"/><text x="587.5" y="1149.7" font-size="12" text-anchor="middle">Memoria principală</text>
+<path d="M178 909V934H131V957" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M381 895H433V1055" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M381 973H536" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="487" y="966" font-size="13" text-anchor="middle" font-weight="700">TLB miss</text>
+<path d="M319 988V1055" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="328" y="1014" font-size="13" text-anchor="start" font-weight="700">TLB hit</text>
+<path d="M604 947V926H350V957" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<text x="446" y="920" font-size="12" text-anchor="start" fill="var(--rosu)">pagina e în RAM: PTE se încarcă în TLB, se reia accesul</text>
+<path d="M671 973H721" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="696" y="966" font-size="12" text-anchor="middle">V = 0</text>
+<path d="M486 1069H540" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M636 1069H684" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="659" y="1063" font-size="12" text-anchor="middle">hit</text>
+<path d="M588 1090V1130" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<text x="596" y="1112" font-size="12" text-anchor="start">miss</text>
+<path d="M648 1146H728V1088" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+</svg></div>
+<p>Translatarea adresei virtuale cu TLB, urmată de accesul la cache.</p>
+<ol>
+<li>CPU emite adresa virtuală; numărul paginii virtuale se caută în TLB.</li>
+<li><b>TLB hit</b>: numărul paginii fizice + offsetul formează adresa fizică, cu care se accesează cache-ul, apoi, la lipsă, memoria.</li>
+<li><b>TLB miss, pagina e în memorie</b>: PTE se încarcă din tabela de pagini în TLB (hardware sau software; la MIPS în software) și se reia accesul.</li>
+<li><b>Page fault</b>: SO găsește pagina pe disc, alege pagina de înlocuit (dacă e dirty, o scrie întâi pe disc), aduce pagina, actualizează tabela și reia instrucțiunea. Durează milioane de cicli.</li>
+</ol>
+<h3>Cele 4 întrebări ale proiectării sistemului de memorie</h3>
+<p>Proiectarea răspunde la aceleași 4 întrebări la orice nivel al ierarhiei:</p>
+<div class="lat"><table>
+<tr><th>Întrebarea</th><th>Memoria cache</th><th>Memoria virtuală</th></tr>
+<tr><td>1. Unde se plasează blocul?</td><td>după mapare: directă, asociativă pe seturi, full asociativă</td><td>oriunde în memoria principală (complet asociativ)</td></tr>
+<tr><td>2. Cum se găsește blocul?</td><td>index + compararea tag-urilor</td><td>tabela de pagini, accelerată de TLB</td></tr>
+<tr><td>3. Ce bloc se înlocuiește?</td><td>LRU sau random</td><td>aproximativ LRU (bitul de referință)</td></tr>
+<tr><td>4. Ce se întâmplă la scriere?</td><td>write-through sau write-back</td><td>întotdeauna write-back (bitul dirty)</td></tr>
+</table></div>
+<details><summary>De ce e nevoie de TLB?</summary><p>Tabela de pagini e în memorie, deci fiecare load/store ar costa două accese. TLB păstrează ultimele translatări, iar accesele la tabelă au localitate bună.</p></details>
+<details><summary>Ce diferență e între un TLB miss și un page fault?</summary><p>La TLB miss cu pagina în memorie, PTE se încarcă din tabela de pagini în TLB și se reia accesul. La page fault pagina nu e în memorie: SO o aduce de pe disc, ceea ce durează milioane de cicli.</p></details>
+<details><summary>Spune cele 4 întrebări și răspunsurile pentru memoria virtuală.</summary><p>Unde se plasează: oriunde în memoria principală. Cum se găsește: prin tabela de pagini, accelerată de TLB. Ce se înlocuiește: aproximativ LRU, cu bitul de referință. Scrierea: întotdeauna write-back, cu bitul dirty.</p></details>
+</section>
+
+<section id="masini-virtuale"><h2>Mașini virtuale</h2>
+<p>Capitolul 4, Sistemul de memorie. Curs: cap. 4, p. 146–152.</p>
+<p>O <b>mașină virtuală (VM)</b> este o copie izolată și eficientă a mașinii reale. Este realizată de <b>monitorul mașinii virtuale</b> (VMM sau <b>hypervisor</b>), care:</p>
+<ol>
+<li>oferă programelor un mediu practic identic cu mașina originală;</li>
+<li>produce, în cel mai rău caz, o mică pierdere de viteză;</li>
+<li>controlează în totalitate resursele sistemului.</li>
+</ol>
+<p>VMM rulează la un nivel de privilegiu mai mare decât VM-urile oaspete.</p>
+<p><b>Avantaje:</b></p>
+<ul>
+<li>separă SO de hardware;</li>
+<li>driverele se scriu o singură dată, pentru platformă;</li>
+<li>aplicațiile sunt încapsulate împreună cu SO-ul lor, deci configurare ușoară, izolare și securitate.</li>
+</ul>
+<p><b>Costul</b> depinde de încărcare:</p>
+<div class="lat"><table>
+<tr><th>Program</th><th>Supracontrol</th></tr>
+<tr><td>folosește intensiv CPU</td><td>aproape zero</td></tr>
+<tr><td>I/O intensiv</td><td>mare: multe apeluri sistem și instrucțiuni privilegiate</td></tr>
+<tr><td>oricum așteaptă I/O</td><td>costul virtualizării se simte puțin</td></tr>
+</table></div>
+<details><summary>Care sunt cele trei proprietăți ale VMM?</summary><p>Oferă un mediu practic identic cu mașina originală, produce cel mult o mică pierdere de viteză și controlează în totalitate resursele sistemului.</p></details>
+<details><summary>De ce costă mai mult virtualizarea programelor cu I/O intensiv?</summary><p>Fac multe apeluri sistem și instrucțiuni privilegiate, deci supracontrolul e mare.</p></details>
+</section>
+
+<section id="tomasulo"><h2>Algoritmul lui Tomasulo</h2>
+<p>Capitolul 5, Paralelism la nivelul instrucțiunilor. Curs: cap. 5, p. 64–74, 98–100. <b>Prioritar în notițe.</b></p>
+<p>Este un algoritm <b>hardware de planificare dinamică</b> (Robert Tomasulo, IBM 360/91, 1967): instrucțiunile se lansează în ordine, dar se execută și se termină <b>în afara ordinii</b>, imediat ce operanzii sunt disponibili.</p>
+<div class="retine"><p>Urmărește disponibilitatea operanzilor: evită hazardul <b>RAW</b>. Redenumește registrele în hardware: elimină hazardurile <b>WAR</b> și <b>WAW</b>.</p></div>
+<h3>Structura (de desenat)</h3>
+<div class="lat"><svg viewBox="78 68 762 302" width="860" style="min-width:760px" role="img" aria-label="Structura Tomasulo. Coada de instrucțiuni FIFO lansează spre bufferele load, stațiile de rezervare Add1 la Add3 și Mult1, Mult2 și bufferele store. Registrele FP cu câmpul Qi trimit operanzi stațiilor. Stațiile alimentează sumatoarele și multiplicatoarele FP, bufferele load și store lucrează cu memoria. Rezultatele ies pe Common Data Bus și ajung la stații, la bufferele store și la registre." fill="currentColor" stroke-width="1.4">
+<rect x="350" y="74" width="156" height="35" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="428.0" y="88.5" font-size="13" text-anchor="middle">Coada de instrucțiuni</text><text x="428.0" y="103.5" font-size="13" text-anchor="middle">(FIFO)</text>
+<rect x="590" y="74" width="156" height="35" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="668.0" y="88.5" font-size="13" text-anchor="middle">Registre FP</text><text x="668.0" y="103.5" font-size="13" text-anchor="middle">(cu câmpul Qi)</text>
+<rect x="100" y="165" width="125" height="46" rx="2" fill="none" stroke="currentColor"/><text x="162.5" y="185.1" font-size="13" text-anchor="middle">Buffere Load</text><text x="162.5" y="200.1" font-size="13" text-anchor="middle">(adrese)</text>
+<rect x="273" y="165" width="167" height="52" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="356.5" y="188.1" font-size="13" text-anchor="middle">Stații de rezervare</text><text x="356.5" y="203.1" font-size="13" text-anchor="middle">Add1, Add2, Add3</text>
+<rect x="481" y="165" width="157" height="52" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="559.5" y="188.1" font-size="13" text-anchor="middle">Stații de rezervare</text><text x="559.5" y="203.1" font-size="13" text-anchor="middle">Mult1, Mult2</text>
+<rect x="684" y="165" width="125" height="46" rx="2" fill="none" stroke="currentColor"/><text x="746.5" y="185.1" font-size="13" text-anchor="middle">Buffere Store</text><text x="746.5" y="200.1" font-size="13" text-anchor="middle">(adresă + dată)</text>
+<rect x="100" y="249" width="125" height="33" rx="2" fill="none" stroke="currentColor"/><text x="162.5" y="270.1" font-size="13" text-anchor="middle">Memorie</text>
+<rect x="294" y="249" width="125" height="33" rx="2" fill="none" stroke="currentColor"/><text x="356.5" y="270.1" font-size="13" text-anchor="middle">Sumatoare FP</text>
+<rect x="499" y="249" width="125" height="33" rx="2" fill="none" stroke="currentColor"/><text x="561.5" y="270.1" font-size="13" text-anchor="middle">Multiplicatoare FP</text>
+<rect x="83" y="328" width="742" height="12" fill="var(--rosu)"/>
+<path d="M413 109V134H162V165" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M356 134V165" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M444 109V134H736V165" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M558 134V165" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M642 109V144H402V165" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M652 109V149H610V165" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M162 211V249" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M356 217V249" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M561 217V249" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M142 282V328" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M356 282V328" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M561 282V328" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M746 211V232H798V298H204V282" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M283 328V217" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M490 328V217" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M694 328V211" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<path d="M821 328V91H746" fill="none" stroke="var(--rosu)" stroke-dasharray="5 3" marker-end="url(#vr)"/>
+<text x="256" y="126" font-size="13" text-anchor="middle" font-weight="700" fill="var(--rosu)">1. Issue</text>
+<text x="449" y="238" font-size="13" text-anchor="middle" font-weight="700" fill="var(--rosu)">2. Execute</text>
+<text x="454" y="361" font-size="13" text-anchor="middle" font-weight="700" fill="var(--rosu)">Common Data Bus (CDB). 3. Write result: rezultatul ajunge simultan la toți cei care îl așteaptă</text>
+</svg></div>
+<p>Stații de rezervare, unități funcționale și magistrala comună de date (CDB).</p>
+<p><b>Stația de rezervare (RS)</b> conține:</p>
+<div class="lat"><table>
+<tr><th>Câmp</th><th>Rol</th></tr>
+<tr><td>Op</td><td>operația</td></tr>
+<tr><td>Vj, Vk</td><td>valorile operanzilor</td></tr>
+<tr><td>Qj, Qk</td><td>stațiile care vor produce operanzii; 0 = operand disponibil</td></tr>
+<tr><td>A</td><td>adresa, la load/store</td></tr>
+<tr><td>Busy</td><td>stația este ocupată</td></tr>
+</table></div>
+<p>În fișierul de registre, câmpul <b>Qi</b> arată ce stație va scrie registrul.</p>
+<h3>Pașii</h3>
+<ol>
+<li><b>Issue (lansare)</b>: se ia următoarea instrucțiune din coada FIFO. Dacă există o RS liberă, se trimite acolo cu valorile disponibile sau cu numele stațiilor care le vor produce. Fără RS liberă apare un hazard structural și lansarea așteaptă.</li>
+<li><b>Execute</b>: RS urmărește CDB; când toți operanzii sunt gata, instrucțiunea se execută.</li>
+<li><b>Write result</b>: rezultatul se difuzează pe CDB către toate stațiile care îl așteaptă, către registre și bufferele store. Doar ultima scriere actualizează registrul.</li>
+</ol>
+<h3>Exemplu</h3>
+<pre><code>DIV.D  F0,F2,F4
+ADD.D  F6,F0,F8
+S.D    F6,0(R1)
+SUB.D  F8,F10,F14
+MUL.D  F6,F10,F8</code></pre>
+<ul>
+<li><b>RAW</b>: ADD.D așteaptă F0.</li>
+<li><b>WAR</b>: SUB.D scrie F8, citit de ADD.D.</li>
+<li><b>WAW</b>: ADD.D și MUL.D scriu amândouă F6.</li>
+</ul>
+<p>Prin redenumire, SUB.D se poate executa înaintea lui ADD.D fără erori.</p>
+<h3>Avantaje și dezavantaje</h3>
+<div class="lat"><table>
+<tr><th>Avantaje</th><th>Dezavantaje</th></tr>
+<tr><td>detecție distribuită a hazardului</td><td>hardware complex</td></tr>
+<tr><td>mai multe instrucțiuni pornesc simultan când rezultatul apare pe CDB</td><td>CDB limitează la un rezultat pe ciclu</td></tr>
+<tr><td>compilatorul nu trebuie să cunoască microarhitectura</td><td>întreruperi imprecise</td></tr>
+</table></div>
+<p>Pentru speculație se adaugă <b>bufferul de reordonare (ROB)</b> și un al patrulea pas, <b>Commit</b>, în ordine.</p>
+<details><summary>Care sunt cei trei pași și ce se întâmplă fără RS liberă?</summary><p>Issue, Execute, Write result. Fără RS liberă apare un hazard structural și lansarea așteaptă.</p></details>
+<details><summary>Ce înseamnă Qj = 0?</summary><p>Operandul este disponibil.</p></details>
+<details><summary>Găsește RAW, WAR și WAW în exemplu.</summary><p>RAW: ADD.D așteaptă F0. WAR: SUB.D scrie F8, citit de ADD.D. WAW: ADD.D și MUL.D scriu amândouă F6.</p></details>
+</section>
+
+<section id="flynn"><h2>Taxonomia lui Flynn, arhitectura vectorială VMIPS, Fermi</h2>
+<p>Capitolul 6, Paralelism la nivelul datelor. Curs: cap. 6, p. 6–14, 16–19, 38, 48–51; cap. 1, p. 166. <b>Prioritar în notițe.</b></p>
+<div class="lat"><table>
+<tr><th>Clasa</th><th>Fluxuri de instrucțiuni / de date</th><th>Exemple</th></tr>
+<tr><th>SISD</th><td>unul / unul</td><td>uniprocesorul clasic</td></tr>
+<tr><th>SIMD</th><td>unul / multiple</td><td>arhitecturi vectoriale, extensii multimedia (MMX, SSE, AVX), GPU</td></tr>
+<tr><th>MISD</th><td>multiple / unul</td><td>fără implementare comercială</td></tr>
+<tr><th>MIMD</th><td>multiple / multiple</td><td>multicore (puternic cuplate), clustere (slab cuplate)</td></tr>
+</table></div>
+<p><b>SIMD față de MIMD:</b> SIMD exploatează paralelismul la nivelul datelor (calcul matriceal, imagine, sunet) și este mai eficient energetic, deoarece extrage o singură instrucțiune pentru mai multe date. Programatorul gândește în continuare secvențial.</p>
+<h3>Procesorul vectorial VMIPS (de desenat)</h3>
+<p><b>Procesorul vectorial</b> aplică aceeași operație pe mai multe date: citește seturi de elemente din memorie în registre vectoriale, operează pe ele și scrie rezultatele înapoi. <b>VMIPS</b> este inspirat de Cray-1.</p>
+<div class="lat"><svg viewBox="80 74 760 212" width="860" style="min-width:720px" role="img" aria-label="Structura VMIPS: memoria principală schimbă date cu unitatea vectorială load/store, iar aceasta cu cele 8 registre vectoriale V0 la V7, de 64 de elemente pe 64 de biți. Registrele vectoriale și cele scalare, 32 GPR și 32 FPR, alimentează unitățile FP adunare și scădere, FP înmulțire, FP împărțire, întregi și logice. Rezultatele se întorc în registre." fill="currentColor" stroke-width="1.4">
+<rect x="85" y="132" width="115" height="58" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="142.5" y="158.1" font-size="13" text-anchor="middle">Memoria</text><text x="142.5" y="173.1" font-size="13" text-anchor="middle">principală</text>
+<rect x="242" y="132" width="125" height="58" rx="2" fill="none" stroke="currentColor"/><text x="304.5" y="158.1" font-size="13" text-anchor="middle">Unitate vectorială</text><text x="304.5" y="173.1" font-size="13" text-anchor="middle">load/store</text>
+<rect x="413" y="96" width="156" height="88" rx="2" fill="var(--linie)" fill-opacity=".45" stroke="currentColor"/><text x="491.0" y="129.6" font-size="13" text-anchor="middle">8 registre vectoriale</text><text x="491.0" y="144.6" font-size="13" text-anchor="middle">V0 – V7</text><text x="491.0" y="159.6" font-size="13" text-anchor="middle">64 elemente × 64 biți</text>
+<rect x="413" y="217" width="156" height="50" rx="2" fill="none" stroke="currentColor"/><text x="491.0" y="239.1" font-size="13" text-anchor="middle">Registre scalare</text><text x="491.0" y="254.1" font-size="13" text-anchor="middle">32 GPR + 32 FPR</text>
+<rect x="652" y="80" width="171" height="29" rx="2" fill="none" stroke="currentColor"/><text x="737.5" y="99.0" font-size="13" text-anchor="middle">FP adunare / scădere</text><path d="M604 89H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M628 101H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M823 94H834" fill="none" stroke="currentColor"/>
+<rect x="652" y="118" width="171" height="29" rx="2" fill="none" stroke="currentColor"/><text x="737.5" y="137.1" font-size="13" text-anchor="middle">FP înmulțire</text><path d="M604 127H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M628 139H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M823 132H834" fill="none" stroke="currentColor"/>
+<rect x="652" y="157" width="171" height="29" rx="2" fill="none" stroke="currentColor"/><text x="737.5" y="176.1" font-size="13" text-anchor="middle">FP împărțire</text><path d="M604 166H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M628 178H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M823 171H834" fill="none" stroke="currentColor"/>
+<rect x="652" y="195" width="171" height="29" rx="2" fill="none" stroke="currentColor"/><text x="737.5" y="214.1" font-size="13" text-anchor="middle">Întregi</text><path d="M604 204H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M628 216H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M823 209H834" fill="none" stroke="currentColor"/>
+<rect x="652" y="234" width="171" height="29" rx="2" fill="none" stroke="currentColor"/><text x="737.5" y="253.1" font-size="13" text-anchor="middle">Logice</text><path d="M604 243H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M628 255H652" fill="none" stroke="currentColor" marker-end="url(#vf)"/><path d="M823 248H834" fill="none" stroke="currentColor"/>
+<path d="M200 153H242" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M242 171H200" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M367 153H413" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M413 171H367" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M569 140H604" fill="none" stroke="currentColor"/>
+<path d="M604 89V243" fill="none" stroke="currentColor"/>
+<path d="M569 255H628V101" fill="none" stroke="currentColor"/>
+<path d="M834 94V280H402V200H433V184" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+<path d="M491 280V267" fill="none" stroke="currentColor" marker-end="url(#vf)"/>
+</svg></div>
+<p>Structura de bază VMIPS. În PDF, linia de la registrele scalare pare să ajungă doar la unitatea logică. Aici merge la toate unitățile, fiindcă în exemplul DAXPY înmulțirea folosește registrul scalar F0.</p>
+<p>VMIPS adaugă la MIPS scalar:</p>
+<ul>
+<li><b>8 registre vectoriale</b>, fiecare cu 64 de elemente de 64 de biți (16 porturi de citire, 8 de scriere);</li>
+<li><b>unități funcționale vectoriale</b> complet pipeline, cu detecția hazardurilor de date și de control;</li>
+<li><b>unitate load/store vectorială</b>: un cuvânt pe ciclu după latența inițială;</li>
+<li><b>registre scalare</b>: 32 generale și 32 în virgulă flotantă.</li>
+</ul>
+<p><b>Exemplu, DAXPY</b> (Y = a·X + Y): 6 instrucțiuni, față de aproape 600 executate pe MIPS.</p>
+<pre><code>L.D      F0,a
+LV       V1,Rx
+MULVS.D  V2,V1,F0
+LV       V3,Ry
+ADDVV.D  V4,V2,V3
+SV       Ry,V4</code></pre>
+<h3>Timpul de execuție</h3>
+<p>Depinde de lungimea vectorilor, hazardul structural și dependențele de date.</p>
+<ul>
+<li><b>Convoi</b>: instrucțiuni vectoriale care pot fi executate simultan.</li>
+<li><b>Chime</b>: timpul unui convoi.</li>
+<li><b>Chaining</b>: o operație pornește imediat ce apar primele elemente ale sursei.</li>
+</ul>
+<div class="formula"><math display="block"><mi>m</mi><mtext> convoaie pe </mtext><mi>n</mi><mtext> elemente</mtext><mo>≈</mo><mi>m</mi><mo>×</mo><mi>n</mi><mtext> cicli</mtext></math></div>
+<div class="formula"><math display="block"><mtext>DAXPY: </mtext><mn>3</mn><mo>×</mo><mn>64</mn><mo>=</mo><mn>192</mn></math></div>
+<h3>Arhitectura Fermi (GPU NVIDIA)</h3>
+<p>GPU-ul este un multiprocesor format din procesoare SIMD cu fire multiple. La Fermi, fiecare procesor SIMD are:</p>
+<ul>
+<li><b>două planificatoare de fire SIMD</b> și două unități de dispecerizare;</li>
+<li>16 benzi SIMD;</li>
+<li>16 unități load/store;</li>
+<li>4 unități speciale.</li>
+</ul>
+<p>Alte inovații: dublă precizie rapidă, cache L1 și L2 partajat, adresare pe 64 de biți cu spațiu unificat, memorie ECC, comutare rapidă de context, instrucțiuni atomice rapide.</p>
+<h3>Structura memoriei GPU</h3>
+<ul>
+<li>memoria <b>privată</b> aparține unui singur fir CUDA;</li>
+<li>memoria <b>locală</b> este partajată de firele unui bloc;</li>
+<li><b>memoria GPU</b> (globală) este partajată de toate grilele și accesibilă procesorului gazdă.</li>
+</ul>
+<details><summary>Dă câte un exemplu pentru fiecare clasă Flynn.</summary><p>SISD: uniprocesorul clasic. SIMD: arhitecturi vectoriale, MMX, SSE, AVX, GPU. MISD: fără implementare comercială. MIMD: multicore și clustere.</p></details>
+<details><summary>De ce durează DAXPY aproximativ 192 de cicli?</summary><p>Are 3 convoaie pe vectori de 64 de elemente: 3 × 64 = 192.</p></details>
+<details><summary>Cine are acces la memoria privată, locală și globală a unui GPU?</summary><p>Privată: un singur fir CUDA. Locală: firele unui bloc. Globală: toate grilele și procesorul gazdă.</p></details>
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

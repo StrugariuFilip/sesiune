@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ro"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC – fișe pentru examen</title>
+<meta name="claude:search" content="Fișe de învățat pentru examenul de Rețele de Calculatoare: toate cele 37 de subiecte din modulele S1, S2 și S3, fiecare cu ce se scrie pe foaie, ce se desenează și întrebări probabile la oral. Un buton trage un bilet aleatoriu cu câte un subiect din fiecare modul, ca la examen, iar subiectele pot fi bifate ca știute. Seamănă cu un set de fișe de recapitulare sau un ghid de studiu.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mute:light-dark(#4f6075,#9fb2c7);--sky:light-dark(#4fb3e8,#1c4f73);--sky2:light-dark(#e7f4fc,#12263b);--line:light-dark(#d5e3ee,#243a52);--or:#ff7a1a;--ok:light-dark(#0f7a3d,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}.hid{display:none!important}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sky);color:light-dark(#10223a,#e6eef7);padding:26px 0 24px}
+header h1{font-size:clamp(32px,5.5vw,50px);font-weight:700}
+header p{margin:8px 0 0;max-width:62ch}
+.formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.formula span{background:light-dark(#ffffffcc,#0b1726aa);border-radius:6px;padding:4px 10px;font-weight:600;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;max-width:560px}
+.stats div{background:light-dark(#ffffffd9,#0b1726b3);border-radius:8px;padding:10px 12px}
+.stats b{display:block;font:700 28px/1 Outfit,sans-serif}
+.stats small{font-size:13px;color:var(--mute)}
+.stats i{display:block;height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.stats i em{display:block;height:100%;background:var(--or)}
+</style>
+<header><div class="w">
+<h1>RC – fișe pentru examen</h1>
+<p>Toate cele 37 de subiecte din lista oficială (S1, S2, S3), scrise după cursurile prof. Potorac: ce scrii pe foaie, ce desenezi și ce te poate întreba la oral.</p>
+<div class="formula"><span>Nota examen = 0,2·S1 + 0,4·S2 + 0,4·S3</span><span>Examen scris + oral scurt</span><span>Nota finală = 60% examen + 40% laborator</span></div>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<style>
+main{padding:22px 0 56px}
+.btn{min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--or);color:#1b0d00;font-weight:600;font-size:16px}
+.ghost{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px;background:transparent;font-weight:500}
+.bilet{background:var(--sky2);border-radius:12px;padding:20px}
+.bilet h2{font-size:26px}
+.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 4px}
+.brow label{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
+.brow input{width:20px;height:20px;accent-color:var(--or)}
+.tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:720px){.tk{grid-template-columns:minmax(0,1fr)}}
+.tk a{display:block;background:var(--bg);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none;border:2px solid transparent}
+.tk a:hover{border-color:var(--or)}
+.tk small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.tk b{display:block;font:600 19px/1.25 Outfit,sans-serif;margin-top:4px}
+.tk span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+</style>
+<main><div class="w">
+<section class="bilet" id="biletBox">
+<h2>Trage un bilet</h2>
+<p class="hint" style="margin-top:4px">Primești câte un subiect din S1, S2 și S3, ca la examen. Scrie-le pe hârtie fără să te uiți, apoi deschide fișele și compară.</p>
+<div class="brow"><button class="btn" id="draw">Trage bilet</button><label><input type="checkbox" id="onlyNew"> doar din subiectele nebifate</label></div>
+<div class="tk" id="ticket"></div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 8px}
+.tools input{flex:1 1 240px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.mod{margin-top:22px}
+.mod h2{font-size:24px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mod h2 small{font:500 15px Inter,sans-serif;color:var(--mute)}
+.list{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.list a{flex:1;display:flex;gap:12px;align-items:baseline;padding:12px 4px;color:inherit;text-decoration:none;min-height:48px}
+.list a:hover b{text-decoration:underline}
+.list code{font:600 14px Outfit,sans-serif;color:var(--mute);flex:none;width:3.4em}
+.list b{font-weight:500}
+.chk{flex:none;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center}
+.chk i{width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff}
+.chk[aria-pressed=true] i{background:var(--ok);border-color:var(--ok)}
+</style>
+<section id="index">
+<div class="tools"><input id="q" type="search" placeholder="Caută un subiect sau un termen (ex. CSMA, VLAN, Shannon)" aria-label="Caută"><button class="ghost" id="reset">Șterge bifele</button></div>
+<div id="mods"></div>
+</section>
+
+<style>
+.fv{display:none}
+.fv.on{display:block}
+.fnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.fnav a{color:inherit;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+.ftag{display:inline-block;background:var(--sky);border-radius:6px;padding:2px 10px;font:600 14px Outfit,sans-serif}
+.fv h2{font-size:clamp(28px,4.5vw,40px);margin:10px 0 14px;max-width:24ch}
+.short{background:var(--sky2);border-left:5px solid var(--or);border-radius:0 10px 10px 0;padding:14px 18px;font-size:17px;max-width:75ch}
+.short::before{content:"Pe scurt – începe cu asta pe foaie";display:block;font:600 13px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+.fv h3{font-size:22px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.fb{max-width:80ch}
+.fb p{margin:10px 0}
+.fb ul,.fb ol{padding-left:1.3em;margin:6px 0 12px}
+.fb li{margin:3px 0}
+.fb strong{font-weight:600}
+.fb table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:15px}
+.fb th,.fb td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.fb th{background:var(--sky2);font-weight:600}
+.tw{overflow-x:auto}
+.draw{background:light-dark(#fff6ee,#2a1d12);border-radius:10px;padding:12px 16px;max-width:80ch}
+.oral details{border-bottom:1px solid var(--line);max-width:80ch}
+.oral summary{cursor:pointer;padding:12px 4px;font-weight:500;min-height:44px}
+.oral details div{padding:0 4px 12px 22px;color:var(--mute)}
+.fact{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.know[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+body.reading header p,body.reading .formula,body.reading .stats{display:none}body.reading header{padding:14px 0}body.reading header h1{font-size:26px}
+@media print{header .stats,.bilet,.tools,.fnav,.fact,.chk{display:none!important}.fv{display:block!important;break-before:page}.oral details div{display:block}#index{display:none}}
+</style>
+<article class="fv" id="fv"></article>
+</div></main>
+
+<script src="fise.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MODS={S1:"S1 · Canale și medii de comunicație",S2:"S2 · Organizarea rețelelor",S3:"S3 · Tehnologii de transmisie"};
+const W={S1:"20%",S2:"40%",S3:"40%"};
+let F=[],known=new Set(store.get("rcx.known",[])),q="";
+const slug=id=>id.toLowerCase().replace(".","-");
+const byHash=h=>F.find(f=>slug(f.id)===h);
+function stats(){$("stats").innerHTML=Object.keys(MODS).map(m=>{const all=F.filter(f=>f.mod==m),k=all.filter(f=>known.has(f.id)).length;return `<div><small>${m} · pondere ${W[m]}</small><b>${k}/${all.length}</b><small>știute</small><i><em style="width:${all.length?k/all.length*100:0}%"></em></i></div>`}).join("")}
+const plain=s=>s.replace(/<[^>]+>/g," ").toLowerCase();
+function index(){const t=q.trim().toLowerCase();
+ $("mods").innerHTML=Object.keys(MODS).map(m=>{const L=F.filter(f=>f.mod==m&&(!t||(f.id+" "+f.title+" "+plain(f.short+f.body)).toLowerCase().includes(t)));if(!L.length)return"";
+ return `<section class="mod"><h2>${MODS[m]} <small>pondere ${W[m]} · ${L.length} subiecte</small></h2><ul class="list">${L.map(f=>`<li><a href="#${slug(f.id)}"><code>${f.id}</code><b>${esc(f.title)}</b></a><button class="chk" aria-pressed="${known.has(f.id)}" data-id="${f.id}" aria-label="Știu ${f.id}"><i>${known.has(f.id)?"✓":""}</i></button></li>`).join("")}</ul></section>`}).join("")||`<p class="hint">Niciun subiect nu conține „${esc(q)}”.</p>`}
+function toggle(id){known.has(id)?known.delete(id):known.add(id);store.set("rcx.known",[...known]);stats();index();const b=document.querySelector(".know");if(b){b.setAttribute("aria-pressed",known.has(id));b.textContent=known.has(id)?"✓ Știu subiectul":"Marchează ca știut"}}
+$("mods").onclick=e=>{const b=e.target.closest(".chk");if(b)toggle(b.dataset.id)};
+$("q").oninput=e=>{q=e.target.value;index()};
+$("reset").onclick=()=>{known.clear();store.set("rcx.known",[]);stats();index()};
+function pick(m){let L=F.filter(f=>f.mod==m);if($("onlyNew").checked){const n=L.filter(f=>!known.has(f.id));if(n.length)L=n}return L[Math.floor(Math.random()*L.length)]}
+function draw(){const t=["S1","S2","S3"].map(pick);store.set("rcx.ticket",t.map(f=>f.id));showTicket(t)}
+function showTicket(t){$("ticket").innerHTML=t.map(f=>`<a href="#${slug(f.id)}"><small>${f.id} · ${W[f.mod]}</small><b>${esc(f.title)}</b><span>${known.has(f.id)?"✓ bifat ca știut":"Deschide fișa după ce scrii"}</span></a>`).join("")}
+$("draw").onclick=draw;
+function fiche(f){const i=F.indexOf(f),p=F[i-1],n=F[i+1];
+ const tbl=h=>h.replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,"</table></div>");
+ $("fv").innerHTML=`<div class="fnav"><a href="#">← Toate subiectele</a><span>${p?`<a href="#${slug(p.id)}">‹ ${p.id}</a>`:""} ${n?`<a href="#${slug(n.id)}">${n.id} ›</a>`:""}</span></div>
+ <span class="ftag">${f.id} · ${MODS[f.mod].split(" · ")[1]} · pondere ${W[f.mod]}</span>
+ <h2>${esc(f.title)}</h2>
+ <div class="short">${f.short}</div>
+ <h3>Ce scrii pe foaie</h3><div class="fb">${tbl(f.body)}</div>
+ <h3>De desenat</h3><div class="fb draw">${f.draw}</div>
+ <h3>La oral – încearcă singur, apoi deschide răspunsul</h3><div class="oral">${f.oral.map(([a,b])=>`<details><summary>${a}</summary><div>${b}</div></details>`).join("")}</div>
+ <div class="fact"><button class="ghost know" aria-pressed="${known.has(f.id)}">${known.has(f.id)?"✓ Știu subiectul":"Marchează ca știut"}</button>${n?`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#${slug(n.id)}">Următorul: ${n.id}</a>`:""}</div>`;
+ $("fv").querySelector(".know").onclick=()=>toggle(f.id)}
+function route(){const h=location.hash.slice(1),f=byHash(h);
+ $("fv").classList.toggle("on",!!f);document.body.classList.toggle("reading",!!f);$("index").classList.toggle("hid",!!f);$("biletBox").classList.toggle("hid",!!f);
+ if(f){fiche(f);window.scrollTo({top:document.querySelector("main").offsetTop-8})}else{index()}}
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>e.detail.setRows("#mods",F.map(f=>({Subiect:f.id,Titlu:f.title,"Pe scurt":plain(f.short).trim(),Știut:known.has(f.id)?"da":"nu"}))));
+Promise.resolve(window.DATE).then(d=>{F=d;stats();const t=store.get("rcx.ticket",null);const tt=t&&t.map(id=>F.find(f=>f.id==id)).filter(Boolean);if(tt&&tt.length==3)showTicket(tt);route()}).catch(()=>{$("mods").innerHTML="<p>Fișele nu s-au putut încărca. Reîncarcă pagina.</p>"});
+}
+</script>
+</body></html>

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POO: test de laborator și examen</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fisa="poo">
+<main class="fisa">
+<h1>POO: test de laborator și examen</h1>
+<p>Întâi ai un model pentru testul 2 de laborator, cel cu 3 clase, apoi toată teoria pentru proba scrisă din 21 ianuarie, ora 9.00, în C204 și C207. Sursa teoriei: <a href="../POO_teorie_examen.pdf">PDF-ul cu teoria pentru examen</a>.</p>
+
+<section id="lab-3-clase"><h2>Testul de laborator cu 3 clase</h2>
+<p>Despre test știi doar că e „cu 3 clase”. Enunțurile, programele și rețeta de aici sunt un model făcut de noi din ce e în PDF, nu subiectul de la profesor. Cea mai apropiată problemă dată cu adevărat este cea cu <a href="#ierarhii">componenta, tranzistorul, capacitorul și magazia</a>, care are același tipar și o clasă în plus.</p>
+
+<h3>În ce ordine scrii</h3>
+<ol>
+<li>Citește enunțul și împarte rolurile. „Este un” înseamnă moștenire. „Are” sau „conține” înseamnă dată membră, de obicei un tablou.</li>
+<li>Scrie clasa de bază: datele, constructorul, metoda pur virtuală și destructorul virtual.</li>
+<li>Vezi dacă baza are un pointer la memorie alocată cu <code>new</code>. Dacă da, scrie și constructorul de copiere, și <code>operator=</code>.</li>
+<li>Pune membrul static: declarat în clasă, definit imediat după ea.</li>
+<li>Scrie derivata: <code>: public Baza</code>, constructorul care apelează baza prin lista de inițializare și metoda virtuală, cu aceeași semnătură.</li>
+<li>Scrie clasa care le ține: un contor <code>n</code>, un tablou de pointeri la bază, constructorul cu <code>n = 0</code>, <code>Adauga</code> și afișarea.</li>
+<li>Scrie <code>main</code> cu câte un rând pentru fiecare cerință, ca să se vadă că merge.</li>
+</ol>
+<p>Compilează după fiecare clasă, nu la sfârșit. Așa știi unde e greșeala.</p>
+
+<h3>Enunțul model</h3>
+<p>Scrie un program cu trei clase:</p>
+<ul>
+<li><code>Publicatie</code>, clasă abstractă, cu titlul alocat dinamic și cu numărul de publicații care există la un moment dat. Are constructor de copiere, <code>operator=</code> și metoda pur virtuală <code>Print</code>.</li>
+<li><code>Carte</code>, derivată din <code>Publicatie</code>, cu numărul de pagini.</li>
+<li><code>Biblioteca</code>, care ține cel mult 100 de publicații și se afișează cu <code>&lt;&lt;</code>.</li>
+</ul>
+<p><svg viewBox="0 0 470 150" width="470" height="150" fill="currentColor" role="img" aria-label="Biblioteca ține cel mult 100 de publicații; Carte este derivată din Publicatie"><rect x="2" y="2" width="150" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="77" y="22" text-anchor="middle" font-size="15">Biblioteca</text><text x="77" y="40" text-anchor="middle" font-size="13">n, v[100]</text><path d="M152 25l10 -6l10 6l-10 6z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M172 25H280" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="226" y="18" text-anchor="middle" font-size="13">100 pointeri</text><rect x="280" y="2" width="188" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="374" y="22" text-anchor="middle" font-size="15">Publicatie</text><text x="374" y="40" text-anchor="middle" font-size="13">virtual Print() = 0</text><path d="M374 48l-8 13h16z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M374 61V100" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="299" y="100" width="150" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="374" y="120" text-anchor="middle" font-size="15">Carte</text><text x="374" y="138" text-anchor="middle" font-size="13">pagini, Print()</text></svg></p>
+
+<h3>Programul complet</h3>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string.h&gt;
+using namespace std;
+
+class Publicatie {                          // clasa 1: baza, abstracta
+    char *titlu;                            // memorie alocata cu new
+    static int nr;                          // cate publicatii exista acum
+public:
+    Publicatie(const char *t = "") {        // si constructor implicit
+        titlu = new char[strlen(t) + 1];
+        strcpy(titlu, t);
+        nr++;
+    }
+    Publicatie(const Publicatie &amp;b) {       // constructor de copiere
+        titlu = new char[strlen(b.titlu) + 1];
+        strcpy(titlu, b.titlu);
+        nr++;                               // a aparut un obiect nou
+    }
+    Publicatie&amp; operator=(const Publicatie &amp;b) {
+        if (this != &amp;b) {                   // evita a = a
+            delete[] titlu;                 // elibereaza titlul vechi
+            titlu = new char[strlen(b.titlu) + 1];
+            strcpy(titlu, b.titlu);
+        }
+        return *this;                       // permite a = b = c
+    }
+    virtual ~Publicatie() {                 // destructor virtual
+        delete[] titlu;
+        nr--;
+    }
+    virtual void Print(ostream &amp;c) const = 0;   // metoda pur virtuala
+    const char* Titlu() const { return titlu; }
+    static int Cate() { return nr; }
+};
+int Publicatie::nr = 0;                     // definire obligatorie
+
+ostream&amp; operator&lt;&lt;(ostream &amp;c, const Publicatie &amp;p) {
+    p.Print(c);                             // Print-ul clasei reale
+    return c;                               // permite cout &lt;&lt; a &lt;&lt; b
+}
+
+class Carte : public Publicatie {           // clasa 2: derivata
+    int pagini;
+public:
+    Carte(const char *t, int p) : Publicatie(t) { pagini = p; }
+    void Print(ostream &amp;c) const {
+        c &lt;&lt; "Carte: " &lt;&lt; Titlu() &lt;&lt; ", " &lt;&lt; pagini &lt;&lt; " pagini";
+    }
+};
+
+class Biblioteca {                          // clasa 3: tine publicatiile
+    int n;
+    Publicatie *v[100];                     // pointeri, nu obiecte
+public:
+    Biblioteca() { n = 0; }
+    void Adauga(Publicatie *p) {
+        if (n == 100) throw "Biblioteca e plina";
+        v[n++] = p;
+    }
+    friend ostream&amp; operator&lt;&lt;(ostream &amp;c, const Biblioteca &amp;b);
+};
+ostream&amp; operator&lt;&lt;(ostream &amp;c, const Biblioteca &amp;b) {
+    for (int i = 0; i &lt; b.n; i++)
+        c &lt;&lt; *b.v[i] &lt;&lt; endl;               // operatorul &lt;&lt; de la Publicatie
+    return c;
+}
+
+int main() {
+    cout &lt;&lt; Publicatie::Cate() &lt;&lt; endl;     // 0, inca nu exista obiecte
+
+    Carte a("Curs POO", 200);
+    Carte b = a;                            // constructor de copiere
+    Carte c("Laborator POO", 90);
+    b = c;                                  // operator=, a ramane la fel
+    Publicatie *p = new Carte("Probleme C++", 300);
+
+    Biblioteca bib;
+    bib.Adauga(&amp;a);
+    bib.Adauga(&amp;b);
+    bib.Adauga(p);
+    cout &lt;&lt; bib;
+    cout &lt;&lt; Publicatie::Cate() &lt;&lt; endl;     // 4: a, b, c si *p
+
+    delete p;                               // destructor virtual
+    cout &lt;&lt; Publicatie::Cate() &lt;&lt; endl;     // 3
+    return 0;
+}</code></pre>
+<p>Afișează:</p>
+<pre><code>0
+Carte: Curs POO, 200 pagini
+Carte: Laborator POO, 90 pagini
+Carte: Probleme C++, 300 pagini
+4
+3</code></pre>
+<p>Biblioteca ține doar adresele obiectelor din <code>main</code>, deci nu le șterge ea (agregare). De aceea, după <code>delete p</code> nu mai ai voie să afișezi <code>bib</code>: al treilea pointer din ea arată spre memorie eliberată.</p>
+<p><code>const</code> scris după paranteza unei metode, ca în <code>Print(ostream &amp;c) const</code>, promite că metoda nu modifică obiectul. PDF-ul nu îl folosește. Aici e nevoie de el pentru că operatorul <code>&lt;&lt;</code> primește o referință <code>const</code> și poate apela doar astfel de metode.</p>
+
+<h3>Unde e fiecare noțiune</h3>
+<div class="lat"><table>
+<tr><th>Noțiune</th><th>În program</th><th>Teoria</th></tr>
+<tr><td>Clasă abstractă, metodă pur virtuală</td><td><code>Print(...) const = 0</code> în <code>Publicatie</code></td><td><a href="#metode-virtuale">Metode virtuale, clasă polimorfă, clasă abstractă</a></td></tr>
+<tr><td>Destructor virtual</td><td><code>delete p</code> distruge și partea de <code>Carte</code></td><td><a href="#metode-virtuale">Metode virtuale, clasă polimorfă, clasă abstractă</a></td></tr>
+<tr><td>Constructor de copiere, atribuire</td><td><code>Carte b = a;</code> și <code>b = c;</code></td><td><a href="#constructori">Constructor implicit, de copiere, operator de atribuire</a></td></tr>
+<tr><td>Listă de inițializare</td><td><code>: Publicatie(t)</code></td><td><a href="#lista-initializare">Lista de inițializare</a></td></tr>
+<tr><td>Membru static</td><td><code>nr</code> și <code>Cate()</code></td><td><a href="#membri-statici">Membri statici</a></td></tr>
+<tr><td>Operatorul <code>&lt;&lt;</code>, funcție <code>friend</code></td><td>afișarea bibliotecii</td><td><a href="#this-friend">this, friend, moștenire multiplă</a></td></tr>
+<tr><td>Agregare</td><td><code>Publicatie *v[100]</code></td><td><a href="#ierarhii">Ierarhii de clase și analiza unei fraze</a></td></tr>
+</table></div>
+
+<details><summary>De ce nu are Carte constructor de copiere și operator= ?</summary>
+<p><code>Carte</code> adaugă doar un <code>int</code>, fără memorie alocată. Variantele generate de compilator apelează singure variantele din <code>Publicatie</code> și copiază <code>pagini</code>. Dacă enunțul le cere totuși în derivată, le scrii așa:</p>
+<pre><code>    Carte(const Carte &amp;b) : Publicatie(b) { // copiaza intai partea de baza
+        pagini = b.pagini;
+    }
+    Carte&amp; operator=(const Carte &amp;b) {
+        Publicatie::operator=(b);           // operatorul = din baza
+        pagini = b.pagini;
+        return *this;
+    }</code></pre>
+<p>Dacă uiți <code>: Publicatie(b)</code>, partea de bază se face cu constructorul implicit, iar copia rămâne cu titlul gol.</p>
+</details>
+
+<div class="greseala"><b>Greșeli care costă timp la calculator.</b>
+<ul>
+<li>„undefined reference to <code>Publicatie::nr</code>”: ai uitat rândul <code>int Publicatie::nr = 0;</code> de după clasă.</li>
+<li>„cannot declare variable <code>a</code> to be of abstract type <code>Carte</code>”: metoda din derivată nu are aceeași semnătură ca în bază. Lipsește un <code>const</code> sau un parametru e diferit.</li>
+<li>„cannot declare field <code>Biblioteca::v</code> to be of abstract type”: ai scris <code>Publicatie v[100]</code> în loc de <code>Publicatie *v[100]</code>.</li>
+<li>„expected <code>;</code> after class definition”: lipsește <code>;</code> după acolada clasei.</li>
+</ul></div>
+<p>Mesajele sunt cele date de compilatorul din Code::Blocks (g++ 14) pe programul de mai sus.</p>
+
+<h3>Antrenament 1: figură, dreptunghi, desen</h3>
+<p>Tot un enunț făcut de noi. Scrie clasele:</p>
+<ul>
+<li><code>Figura</code>, abstractă, cu metoda pur virtuală <code>Aria()</code> și cu un membru static care numără figurile existente;</li>
+<li><code>Dreptunghi</code>, derivată, cu cele două laturi și cu afișare prin <code>&lt;&lt;</code> în forma „3 x 4”;</li>
+<li><code>Desen</code>, care ține cel mult 50 de figuri, are <code>operator[]</code> cu excepție la index greșit și metoda <code>ArieTotala()</code>.</li>
+</ul>
+<p>În <code>main</code> folosește un dreptunghi de 3 pe 4 și unul de 2 pe 5 și prinde excepția pentru indexul 7.</p>
+<details><summary>Rezolvarea</summary>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+class Figura {
+    static int nr;
+public:
+    Figura() { nr++; }
+    Figura(const Figura &amp;) { nr++; }        // si o copie e un obiect nou
+    virtual ~Figura() { nr--; }
+    virtual double Aria() const = 0;
+    static int Cate() { return nr; }
+};
+int Figura::nr = 0;
+
+class Dreptunghi : public Figura {
+    double a, b;
+public:
+    Dreptunghi(double x = 1, double y = 1) { a = x; b = y; }
+    double Aria() const { return a * b; }
+    friend ostream&amp; operator&lt;&lt;(ostream &amp;c, const Dreptunghi &amp;d);
+};
+ostream&amp; operator&lt;&lt;(ostream &amp;c, const Dreptunghi &amp;d) {
+    c &lt;&lt; d.a &lt;&lt; " x " &lt;&lt; d.b;
+    return c;
+}
+
+class Desen {
+    int n;
+    Figura *f[50];
+public:
+    Desen() { n = 0; }
+    void Adauga(Figura *p) {
+        if (n == 50) throw "Desen plin";
+        f[n++] = p;
+    }
+    Figura&amp; operator[](int i) {
+        if (i &lt; 0 || i &gt;= n) throw "Index gresit";
+        return *f[i];
+    }
+    double ArieTotala() {
+        double s = 0;
+        for (int i = 0; i &lt; n; i++)
+            s += f[i]-&gt;Aria();
+        return s;
+    }
+};
+
+int main() {
+    Dreptunghi d1(3, 4), d2(2, 5);
+    cout &lt;&lt; d1 &lt;&lt; endl;                     // 3 x 4
+    Desen des;
+    des.Adauga(&amp;d1);
+    des.Adauga(&amp;d2);
+    cout &lt;&lt; des[1].Aria() &lt;&lt; endl;          // 10
+    cout &lt;&lt; des.ArieTotala() &lt;&lt; endl;       // 22
+    cout &lt;&lt; Figura::Cate() &lt;&lt; endl;         // 2
+    try {
+        cout &lt;&lt; des[7].Aria() &lt;&lt; endl;      // arunca exceptia
+    }
+    catch (const char *m) { cout &lt;&lt; m &lt;&lt; endl; }    // Index gresit
+    return 0;
+}</code></pre>
+<p>Afișează:</p>
+<pre><code>3 x 4
+10
+22
+2
+Index gresit</code></pre>
+<p>Constructorul de copiere e scris aici doar ca să crească numărătoarea. Fără el, la o copie <code>nr</code> nu ar crește, dar destructorul tot l-ar scădea.</p>
+</details>
+
+<h3>Antrenament 2: angajat, programator, firmă</h3>
+<p>Tot un enunț făcut de noi. Scrie clasele:</p>
+<ul>
+<li><code>Angajat</code>, abstractă, cu numele alocat dinamic, un ID unic dat automat, constructor de copiere, <code>operator=</code>, <code>&lt;&lt;</code> și metoda pur virtuală <code>Salariu()</code>;</li>
+<li><code>Programator</code>, derivată, cu orele lucrate și tariful pe oră;</li>
+<li><code>Firma</code>, care ține cel mult 100 de angajați, îi afișează, calculează totalul salariilor și îi șterge în destructor (compunere).</li>
+</ul>
+<p>În <code>main</code> angajează o copie a unui programator și încă unul nou.</p>
+<details><summary>Rezolvarea</summary>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string.h&gt;
+using namespace std;
+
+class Angajat {
+    char *nume;
+    int id;
+    static int ultim;                       // ultimul ID dat
+public:
+    Angajat(const char *x) {
+        nume = new char[strlen(x) + 1];
+        strcpy(nume, x);
+        id = ++ultim;
+    }
+    Angajat(const Angajat &amp;b) {
+        nume = new char[strlen(b.nume) + 1];
+        strcpy(nume, b.nume);
+        id = ++ultim;                       // copia primeste ID-ul ei
+    }
+    Angajat&amp; operator=(const Angajat &amp;b) {
+        if (this != &amp;b) {
+            delete[] nume;
+            nume = new char[strlen(b.nume) + 1];
+            strcpy(nume, b.nume);
+        }                                   // id ramane neschimbat
+        return *this;
+    }
+    virtual ~Angajat() { delete[] nume; }
+    virtual double Salariu() const = 0;
+    friend ostream&amp; operator&lt;&lt;(ostream &amp;c, const Angajat &amp;a);
+};
+int Angajat::ultim = 0;
+ostream&amp; operator&lt;&lt;(ostream &amp;c, const Angajat &amp;a) {
+    c &lt;&lt; a.id &lt;&lt; " " &lt;&lt; a.nume &lt;&lt; " " &lt;&lt; a.Salariu();
+    return c;
+}
+
+class Programator : public Angajat {
+    int ore;
+    double tarif;
+public:
+    Programator(const char *x, int o, double t) : Angajat(x) {
+        ore = o;
+        tarif = t;
+    }
+    double Salariu() const { return ore * tarif; }
+};
+
+class Firma {
+    int n;
+    Angajat *v[100];
+    Firma(const Firma &amp;);                   // private si fara corp:
+    Firma&amp; operator=(const Firma &amp;);        // firma nu se poate copia
+public:
+    Firma() { n = 0; }
+    ~Firma() {                              // firma isi sterge angajatii
+        for (int i = 0; i &lt; n; i++)
+            delete v[i];
+    }
+    void Angajeaza(Angajat *a) {
+        if (n == 100) throw "Firma e plina";
+        v[n++] = a;
+    }
+    double Total() {
+        double s = 0;
+        for (int i = 0; i &lt; n; i++)
+            s += v[i]-&gt;Salariu();
+        return s;
+    }
+    void Print() {
+        for (int i = 0; i &lt; n; i++)
+            cout &lt;&lt; *v[i] &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Programator p("Ana", 160, 50);
+    Firma f;
+    f.Angajeaza(new Programator(p));        // copia lui p, cu ID 2
+    f.Angajeaza(new Programator("Dan", 80, 40));
+    f.Print();                              // 2 Ana 8000, apoi 3 Dan 3200
+    cout &lt;&lt; f.Total() &lt;&lt; endl;              // 11200
+    return 0;
+}</code></pre>
+<p>Afișează:</p>
+<pre><code>2 Ana 8000
+3 Dan 3200
+11200</code></pre>
+<p>Firma șterge angajații, deci îi dai doar obiecte create cu <code>new</code>. Dacă ai putea copia firma, ambele copii ar șterge aceiași angajați, așa că am interzis copierea. În enunț nu se cere, dar e bine să poți explica.</p>
+</details>
+</section>
+
+<section id="proba-scrisa"><h2>Cum arată proba scrisă</h2>
+<p>Primești 8–9 întrebări a câte 1 punct, plus 2 puncte din oficiu, și ai 60 de minute. Asta înseamnă cam 6 minute pe întrebare. Aproape toate cer o definiție scurtă și un mic exemplu de cod.</p>
+<p>PDF-ul e făcut după 7 subiecte teoretice diferite (2013, ian. 2014, feb. 2014, 2016, 2018, 2019, 2022) și după îndrumarul de laborator. Subiectul V din 2018 s-a dat din nou, cuvânt cu cuvânt, în ianuarie 2026, deci merită să știi întrebările vechi exact așa cum sunt.</p>
+<h3>Ce se dă cel mai des</h3>
+<div class="lat"><table>
+<tr><th>Subiect</th><th>În câte din 7</th><th>Secțiunea din PDF</th></tr>
+<tr><td><a href="#referinta-pointer">Referință și pointer</a></td><td>6</td><td>1</td></tr>
+<tr><td><a href="#operatori-noi">Operatori noi în C++</a>: <code>::</code>, <code>.*</code>, <code>-&gt;*</code>, <code>new</code>, <code>delete</code></td><td>6</td><td>2</td></tr>
+<tr><td><a href="#metode-virtuale">Metode virtuale, clasă polimorfă, clasă abstractă</a></td><td>6</td><td>3</td></tr>
+<tr><td><a href="#supradefinire">Supradefinirea unui operator</a>: <code>[]</code>, <code>()</code>, <code>++</code>, <code>=</code></td><td>5</td><td>4</td></tr>
+<tr><td><a href="#template">Funcție sau clasă template</a></td><td>5</td><td>5</td></tr>
+<tr><td><a href="#ierarhii">Ierarhii de clase, analiza unei fraze</a></td><td>5</td><td>6</td></tr>
+<tr><td><a href="#membri-statici">Membri statici</a></td><td>4</td><td>7</td></tr>
+<tr><td><a href="#constructori">Constructor implicit, de copiere, operator de atribuire</a></td><td>4</td><td>8</td></tr>
+<tr><td><a href="#polimorfism">Cele trei tipuri de polimorfism</a></td><td>4</td><td>9</td></tr>
+<tr><td><a href="#lista-initializare">Lista de inițializare</a> (membru referință, membru const)</td><td>3</td><td>10</td></tr>
+<tr><td><a href="#definire-clasa">Definirea unei clase, exemplu complet</a></td><td>3</td><td>11</td></tr>
+<tr><td><a href="#exceptii">Excepții</a></td><td>2</td><td>12</td></tr>
+<tr><td><a href="#conversii">Conversii de tip</a></td><td>2</td><td>13</td></tr>
+<tr><td><a href="#this-friend"><code>this</code>, <code>friend</code>, moștenire multiplă</a></td><td>câte 1</td><td>14</td></tr>
+</table></div>
+<p>Dacă ai puțin timp, primele 8 rânduri acoperă cel puțin 5 întrebări din fiecare subiect. La sfârșitul paginii ai <a href="#subiecte-vechi">toate întrebările reale</a>, cu trimitere la răspuns.</p>
+<div class="retine">Pe foaie scrii definiția în 1–3 rânduri, apoi codul. Nu uita <code>;</code> după acolada clasei, <code>public:</code> și <code>return *this;</code> la operatorii care întorc obiectul curent.</div>
+</section>
+
+<section id="referinta-pointer"><h2>Referință și pointer</h2>
+<p>A fost în 6 din 7 subiecte.</p>
+<p><b>Referința</b> este un alias, adică un alt nume pentru o variabilă care există deja. Se declară cu <code>&amp;</code>: <code>int &amp;r = x;</code></p>
+<p><b>Pointerul</b> este o variabilă care memorează adresa altei variabile. Se declară cu <code>*</code>: <code>int *p = &amp;x;</code></p>
+<div class="lat"><table>
+<tr><th>Referință</th><th>Pointer</th></tr>
+<tr><td>Se inițializează obligatoriu la declarare</td><td>Poate fi inițializat și mai târziu</td></tr>
+<tr><td>Rămâne legată de aceeași variabilă</td><td>Poate fi mutat spre altă variabilă</td></tr>
+<tr><td>Nu poate fi nulă</td><td>Poate fi <code>NULL</code></td></tr>
+<tr><td>Se folosește direct: <code>r = 5;</code></td><td>Se dereferențiază: <code>*p = 5;</code></td></tr>
+<tr><td>Există doar în C++</td><td>Există în C și în C++</td></tr>
+</table></div>
+<pre><code>void dubleazaR(int &amp;a)  { a = a * 2; }     // referinta
+void dubleazaP(int *a)  { *a = *a * 2; }   // pointer
+
+int main() {
+    int x = 5, y = 9;
+    int &amp;r = x;        // r este alt nume pentru x
+    r = 7;             // x devine 7
+    r = y;             // NU muta referinta! copiaza 9 in x
+    int *p = &amp;x;       // p contine adresa lui x
+    *p = 1;            // x devine 1
+    p = &amp;y;            // pointerul poate fi mutat
+    p = NULL;          // si poate fi nul
+    dubleazaR(x);      // x = 2
+    dubleazaP(&amp;x);     // x = 4
+}</code></pre>
+<h3>Unde se folosește referința</h3>
+<ul>
+<li><b>Parametru de funcție</b>: funcția modifică originalul și nu se face copie, ca în exemplul de mai sus.</li>
+<li><b>Constructorul de copiere</b>: <code>Test(const Test &amp;b)</code>.</li>
+<li><b>Valoare returnată</b>: apelul poate sta în stânga lui <code>=</code>, ca la <code>operator[]</code>.</li>
+<li><b>Membru al clasei</b>: se inițializează doar în <a href="#lista-initializare">lista de inițializare</a>.</li>
+</ul>
+<pre><code>class Test {
+    int v[10];
+public:
+    int&amp; elem(int i) { return v[i]; }   // intoarce chiar elementul
+};
+// t.elem(2) = 50;   apelul poate sta in stanga lui =</code></pre>
+<div class="greseala"><b>Greșeală frecventă.</b> Nu întoarce referință la o variabilă locală, pentru că ea dispare la ieșirea din funcție. Și ține minte că <code>r = y</code> copiază valoarea lui <code>y</code>, nu mută referința.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Referință, pointer (2016, 2019, 2022)</summary><p>Referința este un alt nume pentru o variabilă existentă (<code>int &amp;r = x;</code>), iar pointerul este o variabilă care ține o adresă (<code>int *p = &amp;x;</code>). Referința se inițializează la declarare, nu se mută și nu e nulă. Pointerul poate fi mutat, poate fi <code>NULL</code> și se dereferențiază cu <code>*</code>. Apoi scrii <code>dubleazaR</code> și <code>dubleazaP</code>.</p></details>
+<details><summary>Referință (2013, ian. 2014, feb. 2014)</summary><p>Definiția, <code>int &amp;r = x;</code> și cele patru folosiri: parametru de funcție, constructor de copiere, valoare returnată, membru al clasei. Ca exemplu e de ajuns <code>dubleazaR</code>.</p></details>
+</section>
+
+<section id="operatori-noi"><h2>Operatorii noi din C++</h2>
+<p>A fost în 6 din 7 subiecte.</p>
+<div class="lat"><table>
+<tr><th>Operator</th><th>Rol</th><th>Exemplu</th></tr>
+<tr><td><code>::</code></td><td>rezoluție: precizează clasa de care ține un membru, sau variabila globală</td><td><code>Test::Print()</code>, <code>::x</code></td></tr>
+<tr><td><code>new</code></td><td>alocă memorie și apelează constructorul</td><td><code>p = new Test(3);</code></td></tr>
+<tr><td><code>delete</code></td><td>apelează destructorul și eliberează memoria</td><td><code>delete p;</code> <code>delete[] v;</code></td></tr>
+<tr><td><code>.*</code></td><td>acces printr-un pointer la membru, pornind de la un obiect</td><td><code>t.*pd = 10;</code></td></tr>
+<tr><td><code>-&gt;*</code></td><td>la fel, pornind de la un pointer la obiect</td><td><code>p-&gt;*pd = 20;</code></td></tr>
+<tr><td><code>throw</code></td><td>aruncă o excepție</td><td><code>throw 5;</code></td></tr>
+<tr><td><code>typeid</code></td><td>află tipul unui obiect</td><td><code>typeid(x).name()</code></td></tr>
+<tr><td><code>static_cast</code> etc.</td><td><a href="#conversii">conversii explicite</a></td><td><code>static_cast&lt;int&gt;(3.7)</code></td></tr>
+</table></div>
+<h3>Operatorul de rezoluție ::</h3>
+<p>Se folosește ca să:</p>
+<ol>
+<li>definești o metodă în afara clasei;</li>
+<li>ajungi la o variabilă globală mascată de una locală;</li>
+<li>accesezi membri statici;</li>
+<li>apelezi metoda clasei de bază din cea derivată: <code>Baza::Print();</code></li>
+</ol>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+int x = 2;                       // globala
+class Test {
+public:
+    static int n;
+    void Print();
+};
+int Test::n = 0;                 // definirea unui membru static
+void Test::Print() {             // metoda definita in afara clasei
+    int x = 3;
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; ::x;     // 3 2  (::x = variabila globala)
+}</code></pre>
+<h3>Pointeri la membrii unei clase: .* și -&gt;*</h3>
+<p>Un pointer la membru nu reține adresa dintr-un obiect anume, ci <em>care</em> membru al clasei. Îl folosești când membrul sau metoda se alege la execuție și se aplică oricărui obiect al clasei.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Test {
+public:
+    int a, b;
+    void Print() { cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b; }
+};
+int main() {
+    int  Test::*pd = &amp;Test::a;           // pointer la o data membra
+    void (Test::*pf)() = &amp;Test::Print;   // pointer la o metoda
+    Test t, *p = &amp;t;
+    t.*pd  = 10;        // obiect  .*   =&gt;  t.a = 10
+    p-&gt;*pd = 20;        // pointer -&gt;*  =&gt;  p-&gt;a = 20
+    pd = &amp;Test::b;      // acelasi pointer indica acum spre b
+    p-&gt;*pd = 5;         // p-&gt;b = 5
+    (t.*pf)();          // apel prin obiect   (parantezele sunt obligatorii)
+    (p-&gt;*pf)();         // apel prin pointer
+}</code></pre>
+<div class="greseala"><b>Capcană.</b> Întrebarea din 2014 spune „în standardul C”. În C operatorul <code>::</code> nu există, e introdus de C++. Scrie asta, apoi dă exemplul în C++.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Operatori noi în C++ (2019, 2022)</summary><p>Enumeri <code>::</code>, <code>new</code>, <code>delete</code>, <code>.*</code>, <code>-&gt;*</code>, <code>throw</code>, <code>typeid</code> și <code>static_cast</code>, fiecare cu rolul lui din tabel și cu un exemplu.</p></details>
+<details><summary>Ce operator unar există în C++, dar nu în C? (ian. 2014)</summary><p><code>new</code> și <code>delete</code> (și <code>::</code> în forma <code>::x</code>).</p></details>
+<details><summary>Ce operator există în C și C++, dar nu poate fi supradefinit? (2016)</summary><p><code>.</code> (punct) și <code>?:</code>. La fel și <code>sizeof</code>. Lista din laborator are patru: <code>.</code>, <code>.*</code>, <code>::</code>, <code>?:</code>, dar <code>.*</code> și <code>::</code> nu există în C.</p></details>
+<details><summary>Operatorul de rezoluție (feb. 2014)</summary><p>Precizează clasa de care ține un membru sau variabila globală. Scrii cele patru folosiri și exemplul cu <code>::x</code> și <code>Test::Print()</code>. Precizezi că e din C++, nu din C.</p></details>
+<details><summary>*-&gt; , :* , ::* (ian. 2014)</summary><p><code>*-&gt;</code> nu există, forma corectă este <code>-&gt;*</code>. <code>:*</code> nu există (există <code>.*</code>). <code>::*</code> apare doar la declararea unui pointer la membru: <code>int Test::*pd;</code></p></details>
+<details><summary>Pointeri la membri și operatorii noi (2016), -&gt;* (2013)</summary><p>Declari pointerul cu <code>int Test::*pd = &amp;Test::a;</code>, apoi îl aplici cu <code>.*</code> pe un obiect (<code>t.*pd = 10;</code>) sau cu <code>-&gt;*</code> pe un pointer la obiect (<code>p-&gt;*pd = 20;</code>). La metode, parantezele sunt obligatorii: <code>(p-&gt;*pf)();</code></p></details>
+</section>
+
+<section id="metode-virtuale"><h2>Metode virtuale, clasă polimorfă, clasă abstractă</h2>
+<p>A fost în 6 din 7 subiecte.</p>
+<ul>
+<li><b>Metodă virtuală</b>: metodă declarată cu <code>virtual</code>. Când e apelată prin pointer sau referință la clasa de bază, se execută varianta din clasa <em>reală</em> a obiectului (legare dinamică, la execuție).</li>
+<li><b>Clasă polimorfă</b>: clasă cu cel puțin o metodă virtuală.</li>
+<li><b>Metodă pur virtuală</b>: metodă virtuală fără implementare în clasa de bază, marcată cu <code>= 0</code>.</li>
+<li><b>Clasă abstractă</b>: clasă cu cel puțin o metodă pur virtuală.</li>
+</ul>
+<h3>Proprietățile unei clase abstracte</h3>
+<ul>
+<li>Nu se pot crea obiecte din ea.</li>
+<li>Se pot declara pointeri și referințe la ea.</li>
+<li>Clasa derivată care nu implementează toate metodele pur virtuale rămâne și ea abstractă.</li>
+<li>Poate avea date membre, constructori și metode obișnuite.</li>
+</ul>
+<p><b>Utilitate:</b> stabilește o interfață comună. Lucrezi la fel cu obiecte diferite (un singur tablou, un singur <code>for</code>) și poți adăuga clase noi fără să schimbi codul vechi.</p>
+<h3>Condițiile polimorfismului de moștenire</h3>
+<div class="retine"><ol>
+<li>Există o relație de moștenire publică (derivata <em>este o</em> bază).</li>
+<li>Metoda este <code>virtual</code> în clasa de bază.</li>
+<li>Derivata o redefinește cu aceeași semnătură.</li>
+<li>Apelul se face prin pointer sau referință la clasa de bază.</li>
+</ol></div>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Figura {                          // clasa abstracta
+public:
+    virtual double Aria() = 0;          // metoda pur virtuala
+    virtual ~Figura() { }               // destructor virtual
+};
+class Patrat : public Figura {
+    double l;
+public:
+    Patrat(double x) { l = x; }
+    double Aria() { return l * l; }
+};
+class Cerc : public Figura {
+    double r;
+public:
+    Cerc(double x) { r = x; }
+    double Aria() { return 3.14 * r * r; }
+};
+int main() {
+    // Figura f;                        EROARE: clasa abstracta
+    Figura *v[2] = { new Patrat(2), new Cerc(1) };
+    for (int i = 0; i &lt; 2; i++)
+        cout &lt;&lt; v[i]-&gt;Aria() &lt;&lt; endl;   // 4, apoi 3.14
+    for (int i = 0; i &lt; 2; i++)
+        delete v[i];
+}</code></pre>
+<div class="greseala"><b>Greșeală frecventă.</b> Dacă transmiți obiectul prin valoare, <code>void f(Baza b)</code>, se copiază doar partea de bază și polimorfismul se pierde. Destructorul clasei de bază se face virtual, ca <code>delete</code> prin pointer la bază să distrugă și partea derivată. Constructorii nu pot fi virtuali.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Clasă polimorfă, utilitate (2018, ian. 2026)</summary><p>Clasă cu cel puțin o metodă virtuală. Prin pointeri la bază lucrezi la fel cu obiecte din clase diferite și fiecare răspunde în felul lui, iar clase noi se adaugă fără să schimbi codul vechi. Exemplul cu <code>Figura</code>, <code>Patrat</code> și <code>Cerc</code>.</p></details>
+<details><summary>Clasă abstractă, utilitate (2019), proprietăți (2013), metodă pur virtuală (feb. 2014)</summary><p>Metoda pur virtuală e marcată cu <code>= 0</code> și nu are implementare în bază. O clasă cu cel puțin una este abstractă. Adaugi cele patru proprietăți de mai sus și utilitatea: o interfață comună pentru clasele derivate.</p></details>
+<details><summary>Care e legătura dintre clasă polimorfă și metodă pur virtuală? (2016)</summary><p>O metodă pur virtuală face clasa polimorfă și abstractă. Invers nu e obligatoriu: o clasă poate fi polimorfă doar cu metode virtuale obișnuite.</p></details>
+<details><summary>Condițiile polimorfismului de moștenire (2016)</summary><p>Moștenire publică, metodă <code>virtual</code> în bază, redefinită cu aceeași semnătură în derivată, apel prin pointer sau referință la bază.</p></details>
+<details><summary>Când e necesar virtual? (ian. 2014)</summary><p>Când apelezi prin pointer sau referință la bază o metodă redefinită în derivate. Fără <code>virtual</code>, <code>v[i]-&gt;Metoda()</code> ar executa mereu varianta din <code>Figura</code>, pentru că pointerul este de tip <code>Figura*</code>.</p></details>
+</section>
+
+<section id="supradefinire"><h2>Supradefinirea operatorilor</h2>
+<p>A fost în 5 din 7 subiecte.</p>
+<p>Înseamnă să dai unui operator existent un sens nou pentru obiectele clasei tale. Se scrie ca o funcție numită <code>operator</code> urmat de simbol.</p>
+<ul>
+<li>Se supradefinesc doar operatori care există deja.</li>
+<li>Nu se schimbă numărul de operanzi, precedența și asociativitatea.</li>
+<li>Cel puțin un operand trebuie să fie de tipul clasei.</li>
+<li>Nu se pot supradefini <code>.</code>, <code>.*</code>, <code>::</code>, <code>?:</code>.</li>
+<li><code>=</code>, <code>[]</code>, <code>()</code>, <code>-&gt;</code> se scriu obligatoriu ca metode ale clasei.</li>
+<li>Dacă primul operand nu e de tipul clasei (<code>2 + z</code>, <code>cout &lt;&lt; z</code>), se folosește o funcție <a href="#this-friend">friend</a>.</li>
+</ul>
+<h3>Operatorul de indexare []</h3>
+<pre><code>class Test {
+    int v[10];
+public:
+    int&amp; operator[](int i) {
+        if (i &lt; 0 || i &gt;= 10) throw "Index gresit";
+        return v[i];
+    }
+};
+int main() {
+    Test t;
+    t[3] = 7;          // t.operator[](3) = 7
+    int x = t[3];
+}</code></pre>
+<p>Întoarce referință (<code>int&amp;</code>) ca să se poată și scrie: <code>t[3] = 7</code>.</p>
+<h3>Operatorul apel de funcție (), „function call operator”</h3>
+<pre><code>class Test {
+    int a;
+public:
+    Test(int x) { a = x; }
+    int operator()(int x, int y) { return a * x + y; }
+};
+int main() {
+    Test t(2);
+    int r = t(3, 4);   // t.operator()(3, 4)  =&gt;  2*3 + 4 = 10
+}</code></pre>
+<p>Poate avea oricâți parametri. Obiectul se folosește ca și cum ar fi o funcție.</p>
+<h3>Incrementare, prefixat și postfixat ++</h3>
+<pre><code>class Test {
+    int n;
+public:
+    Test(int x = 0) { n = x; }
+    Test&amp; operator++() {        // PREfixat: ++t
+        n++;
+        return *this;           // intoarce obiectul deja modificat
+    }
+    Test operator++(int) {      // POSTfixat: t++   (int = doar marcaj)
+        Test vechi = *this;     // pastreaza starea veche
+        n++;
+        return vechi;           // intoarce valoarea dinainte
+    }
+};</code></pre>
+<p>Parametrul <code>int</code> nu se folosește. Doar îi spune compilatorului că e varianta postfixată.</p>
+<h3>Operatorul de atribuire = pentru clasa Complex</h3>
+<pre><code>class Complex {
+    double re, im;
+public:
+    Complex(double r = 0, double i = 0) { re = r; im = i; }
+    Complex&amp; operator=(const Complex &amp;z) {
+        if (this != &amp;z) {       // evita a = a
+            re = z.re;
+            im = z.im;
+        }
+        return *this;           // permite a = b = c
+    }
+};</code></pre>
+<div class="greseala"><b>Greșeală frecventă.</b> Varianta prefixată întoarce referință (<code>Test&amp;</code>), cea postfixată întoarce prin valoare, pentru că <code>vechi</code> e variabilă locală.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>++ prefixat și postfixat (2018, ian. 2026)</summary><p>Prefixat: <code>Test&amp; operator++()</code>, crește și întoarce <code>*this</code>. Postfixat: <code>Test operator++(int)</code>, păstrează o copie, crește și întoarce copia. Scrii ambele metode și spui la ce e bun parametrul <code>int</code>.</p></details>
+<details><summary>operator[] (2019, 2022)</summary><p><code>int&amp; operator[](int i)</code>, cu verificarea indexului. Întoarce referință ca <code>t[3] = 7</code> să fie posibil. E obligatoriu metodă a clasei.</p></details>
+<details><summary>operator() (2016)</summary><p><code>int operator()(int x, int y)</code>: obiectul se apelează ca o funcție, <code>t(3, 4)</code>. Poate avea oricâți parametri și e obligatoriu metodă a clasei.</p></details>
+<details><summary>operator= pentru Complex (ian. 2014)</summary><p><code>Complex&amp; operator=(const Complex &amp;z)</code>: verifici <code>this != &amp;z</code>, copiezi <code>re</code> și <code>im</code>, apoi <code>return *this;</code> ca să meargă <code>a = b = c</code>.</p></details>
+</section>
+
+<section id="template"><h2>Template</h2>
+<p>A fost în 5 din 7 subiecte.</p>
+<p>Un <b>template</b> (șablon) este o funcție sau o clasă scrisă o singură dată, cu tipul de date ca parametru. Compilatorul generează varianta potrivită pentru fiecare tip folosit. Avantajul: nu mai scrii același cod pentru <code>int</code>, <code>double</code>, <code>char</code> etc.</p>
+<h3>Funcție template</h3>
+<pre><code>template &lt;class T&gt;
+T maxim(T a, T b) {
+    return a &gt; b ? a : b;
+}
+int main() {
+    cout &lt;&lt; maxim(3, 7);            // T = int, dedus automat
+    cout &lt;&lt; maxim(2.5, 1.5);        // T = double
+    cout &lt;&lt; maxim&lt;double&gt;(3, 2.5);  // T precizat explicit
+}</code></pre>
+<h3>Clasă template</h3>
+<pre><code>template &lt;class T&gt;
+class Stiva {
+    T v[100];
+    int n;
+public:
+    Stiva() { n = 0; }
+    void push(T x);
+    T pop() { return v[--n]; }
+};
+template &lt;class T&gt;                  // metoda definita in afara clasei
+void Stiva&lt;T&gt;::push(T x) { v[n++] = x; }
+
+int main() {
+    Stiva&lt;int&gt; a;                   // la clase, tipul se scrie obligatoriu
+    a.push(5);
+    Stiva&lt;char&gt; b;
+    b.push('x');
+    cout &lt;&lt; a.pop() &lt;&lt; b.pop();     // 5x
+}</code></pre>
+<div class="greseala"><b>Greșeală frecventă.</b> <code>maxim(3, 2.5)</code> nu compilează, pentru că <code>T</code> ar trebui să fie și <code>int</code>, și <code>double</code>. Corect: <code>maxim&lt;double&gt;(3, 2.5)</code>.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Funcție template (feb. 2014, 2016, 2018, ian. 2026)</summary><p>Funcție scrisă o singură dată, cu tipul ca parametru; compilatorul generează varianta pentru fiecare tip. Exemplul <code>maxim</code>, cu un apel pe <code>int</code> și unul pe <code>double</code>.</p></details>
+<details><summary>Clasă template (2013, 2019)</summary><p>Clasă cu tipul ca parametru. Exemplul <code>Stiva</code>, cu <code>push</code> definită în afara clasei: <code>template &lt;class T&gt; void Stiva&lt;T&gt;::push(T x)</code>. La folosire scrii tipul: <code>Stiva&lt;int&gt; a;</code></p></details>
+</section>
+
+<section id="ierarhii"><h2>Ierarhii de clase și analiza unei fraze</h2>
+<p>A fost în 5 din 7 subiecte.</p>
+<p>Pune-ți două întrebări:</p>
+<ul>
+<li><b>„X este un Y?”</b> Da: moștenire, <code>class X : public Y</code>. Studentul <em>este o</em> persoană.</li>
+<li><b>„X are un Y?”</b> Da: Y devine dată membră în X (agregare sau compunere). Magazia <em>are</em> componente.</li>
+</ul>
+<p>În desen, triunghiul arată spre clasa de bază, iar rombul stă lângă clasa care conține.</p>
+<div class="retine">La analiza unei fraze: substantivul comun (o categorie) este clasă, numele propriu (un exemplar anume) este instanță, iar verbul este metodă sau relație.</div>
+<p>Încearcă întâi singur pe foaie, apoi deschide răspunsul.</p>
+<h3>Întrebări vechi</h3>
+<details><summary>Componentă electronică, tranzistor, capacitor, magazie (2018, ian. 2026)</summary>
+<p><svg viewBox="0 0 470 150" width="470" height="150" fill="currentColor" role="img" aria-label="Magazie are N componente; Tranzistor și Capacitor sunt derivate din Componenta"><rect x="2" y="2" width="160" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="82" y="22" text-anchor="middle" font-size="15">Magazie</text><text x="82" y="40" text-anchor="middle" font-size="13">N, comp[100], Print()</text><path d="M162 25l10 -6l10 6l-10 6z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M182 25H290" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="236" y="18" text-anchor="middle" font-size="13">N componente</text><rect x="290" y="2" width="170" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="375" y="22" text-anchor="middle" font-size="15">Componenta</text><text x="375" y="40" text-anchor="middle" font-size="13">virtual Print() = 0</text><path d="M375 48l-8 13h16z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M375 61V80M283 100V80H413V100" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="228" y="100" width="110" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="283" y="120" text-anchor="middle" font-size="15">Tranzistor</text><text x="283" y="138" text-anchor="middle" font-size="13">Print()</text><rect x="358" y="100" width="110" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="413" y="120" text-anchor="middle" font-size="15">Capacitor</text><text x="413" y="138" text-anchor="middle" font-size="13">Print()</text></svg></p>
+<pre><code>class Componenta {                              // abstracta
+protected:
+    char den[20];
+public:
+    virtual void Print() = 0;
+    virtual ~Componenta() { }
+};
+class Tranzistor : public Componenta {
+    char tip[10];                               // PNP / NPN
+public:
+    void Print() { cout &lt;&lt; "Tranzistor " &lt;&lt; den &lt;&lt; " " &lt;&lt; tip; }
+};
+class Capacitor : public Componenta {
+    float capacitate;
+public:
+    void Print() { cout &lt;&lt; "Capacitor " &lt;&lt; den &lt;&lt; " " &lt;&lt; capacitate; }
+};
+class Magazie {
+    int N;
+    Componenta *comp[100];                      // N componente, amestecate
+public:
+    Magazie() { N = 0; }
+    void Adauga(Componenta *c) { comp[N++] = c; }
+    void Print() {
+        for (int i = 0; i &lt; N; i++)
+            comp[i]-&gt;Print();                   // Print-ul potrivit fiecareia
+    }
+};</code></pre>
+<p>Scrie și de ce: magazia ține pointeri la <code>Componenta</code>, iar <code>Print()</code> este virtuală, deci fiecare piesă se afișează în felul ei.</p>
+<p>Adăugat de noi: codul din PDF nu are constructori la piese. Pentru un program care chiar afișează ceva, completează <code>den</code>, <code>tip</code> și <code>capacitate</code> într-un constructor.</p>
+</details>
+<details><summary>Persoană, Profesor, Student (2019, 2022)</summary>
+<p><svg viewBox="0 0 350 150" width="350" height="150" fill="currentColor" role="img" aria-label="Profesor și Student sunt derivate din Persoana"><rect x="105" y="2" width="140" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="175" y="22" text-anchor="middle" font-size="15">Persoana</text><text x="175" y="40" text-anchor="middle" font-size="13">nume, prenume</text><path d="M175 48l-8 13h16z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M175 61V80M75 100V80H275V100" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="100" width="140" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="75" y="120" text-anchor="middle" font-size="15">Profesor</text><text x="75" y="138" text-anchor="middle" font-size="13">titlu</text><rect x="205" y="100" width="140" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="275" y="120" text-anchor="middle" font-size="15">Student</text><text x="275" y="138" text-anchor="middle" font-size="13">nrMatricol</text></svg></p>
+<pre><code>class Persoana  { protected: char nume[30], prenume[30]; };
+class Profesor : public Persoana { char titlu[20]; };
+class Student  : public Persoana { char nrMatricol[20]; };</code></pre>
+</details>
+<details><summary>Student cu note la 5 discipline într-o sesiune (2019, 2022)</summary>
+<p><svg viewBox="0 0 350 160" width="350" height="160" fill="currentColor" role="img" aria-label="Studentul susține sesiunea, sesiunea are 5 note, fiecare notă e la o disciplină"><rect x="2" y="2" width="125" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="64.5" y="22" text-anchor="middle" font-size="15">Student</text><text x="64.5" y="40" text-anchor="middle" font-size="13">nrMatricol</text><path d="M127 25H223" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="175" y="18" text-anchor="middle" font-size="13">susține</text><rect x="223" y="2" width="125" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="285.5" y="22" text-anchor="middle" font-size="15">Sesiune</text><text x="285.5" y="40" text-anchor="middle" font-size="13">note[5]</text><path d="M285 48l-6 10l6 10l6 -10z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M285 68V112" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="312" y="95" text-anchor="middle" font-size="13">5 note</text><rect x="223" y="112" width="125" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="285.5" y="132" text-anchor="middle" font-size="15">Nota</text><text x="285.5" y="150" text-anchor="middle" font-size="13">valoare</text><path d="M127 135H223" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="112" width="125" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="64.5" y="132" text-anchor="middle" font-size="15">Disciplina</text><text x="64.5" y="150" text-anchor="middle" font-size="13">denumire</text></svg></p>
+<pre><code>class Disciplina { char denumire[30]; };
+class Nota       { Disciplina *disc;  float valoare; };
+class Sesiune    { Student *stud;  Nota note[5]; };</code></pre>
+<p>Aici nu e moștenire între Student, Disciplină și Sesiune: sesiunea <em>are</em> 5 note, iar fiecare notă e la o disciplină. <code>Student</code> rămâne derivat din <code>Persoana</code>.</p>
+</details>
+<details><summary>„Cartea «The C++ Programming Language» este scrisă de «Bjarne Stroustrup» și scoasă sub editura «Addison-Wesley»” (feb. 2014)</summary>
+<div class="lat"><table>
+<tr><th>Clasă</th><th>Instanță</th><th>Relație</th></tr>
+<tr><td>Carte</td><td>„The C++ Programming Language”</td><td>are un autor și o editură</td></tr>
+<tr><td>Autor (nu apare ca atare în frază, îl deducem)</td><td>„Bjarne Stroustrup”</td><td>scrie cartea; poate fi derivat din Persoana</td></tr>
+<tr><td>Editura</td><td>„Addison-Wesley”</td><td>publică cartea</td></tr>
+</table></div>
+<p><svg viewBox="0 0 510 50" width="510" height="50" fill="currentColor" role="img" aria-label="Autorul scrie cartea, editura publică cartea"><rect x="2" y="2" width="110" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="57" y="22" text-anchor="middle" font-size="15">Autor</text><text x="57" y="40" text-anchor="middle" font-size="13">nume</text><path d="M112 25H180" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="146" y="18" text-anchor="middle" font-size="13">scrie</text><rect x="180" y="2" width="140" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="250" y="22" text-anchor="middle" font-size="15">Carte</text><text x="250" y="40" text-anchor="middle" font-size="13">titlu, autor, editura</text><path d="M320 25H398" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="359" y="18" text-anchor="middle" font-size="13">publică</text><rect x="398" y="2" width="110" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="453" y="22" text-anchor="middle" font-size="15">Editura</text><text x="453" y="40" text-anchor="middle" font-size="13">denumire</text></svg></p>
+</details>
+<details><summary>„Afară se jucau patru copii. Ion și Vlad jucau fotbal, iar Mirela și Ioana se jucau de-a baba-oarba” (2013)</summary>
+<div class="lat"><table>
+<tr><th>Clasă</th><th>Instanțe</th><th>Relație</th></tr>
+<tr><td>Copil</td><td>Ion, Vlad, Mirela, Ioana</td><td>joacă un joc: metoda <code>joaca(Joc &amp;j)</code></td></tr>
+<tr><td>Joc (dedusă)</td><td>fotbal, baba-oarba</td><td>are 2 jucători (tablou de <code>Copil*</code>)</td></tr>
+</table></div>
+<p>„Se jucau” este metodă, nu clasă. E acceptabil și ca <code>Fotbal</code> și <code>BabaOarba</code> să fie clase derivate din <code>Joc</code>, dacă spui că au reguli diferite.</p>
+</details>
+</section>
+
+<section id="membri-statici"><h2>Membri statici</h2>
+<p>A fost în 4 din 7 subiecte.</p>
+<p>Un <b>membru static</b> aparține clasei, nu fiecărui obiect. Data statică există într-o singură copie, comună tuturor obiectelor.</p>
+<p>Îl folosești când informația ține de toată clasa: numărul de obiecte create, generarea de ID-uri unice, o constantă comună (de exemplu cota TVA).</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Student {
+    static int nr;                  // declarare: o singura copie
+    int id;
+public:
+    Student()  { id = ++nr; }       // ID unic pentru fiecare obiect
+    static int cati() { return nr; }
+};
+int Student::nr = 0;                // definire obligatorie, fara "static"
+
+int main() {
+    cout &lt;&lt; Student::cati();        // 0  (fara niciun obiect)
+    Student a, b;
+    cout &lt;&lt; a.cati();               // 2  (si prin obiect)
+}</code></pre>
+<h3>Proprietăți</h3>
+<ul>
+<li>Există chiar dacă nu s-a creat niciun obiect.</li>
+<li>Data statică se declară în clasă și se definește în afara ei: <code>int Student::nr = 0;</code></li>
+<li>Se accesează cu <code>Clasa::membru</code> sau <code>obiect.membru</code>.</li>
+<li>Metoda statică nu primește <code>this</code>, deci accesează direct doar membri statici.</li>
+<li>Metoda statică nu poate fi virtuală.</li>
+<li>Respectă <code>public</code> și <code>private</code> ca orice membru.</li>
+</ul>
+<div class="greseala"><b>Greșeală frecventă.</b> Definirea din afara clasei e obligatorie și se scrie fără cuvântul <code>static</code>.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>static, proprietăți (2018, ian. 2026)</summary><p>Definiția, apoi cele șase proprietăți de mai sus și clasa <code>Student</code> cu <code>nr</code> și <code>cati()</code>.</p></details>
+<details><summary>Când folosim membri statici? (2019), o situație cu membri statici (2016), o clasă cu membri statici (2022)</summary><p>Când informația ține de toată clasa, nu de un obiect: numărul de obiecte create, ID-uri unice, o constantă comună. Exemplul <code>Student</code>: <code>nr</code> numără obiectele, iar fiecare obiect primește <code>id = ++nr</code>.</p></details>
+</section>
+
+<section id="constructori"><h2>Constructor implicit, de copiere, operator de atribuire</h2>
+<p>A fost în 4 din 7 subiecte.</p>
+<ul>
+<li><b>Constructor implicit</b>: se poate apela fără parametri. <code>Test t;</code></li>
+<li><b>Constructor de copiere</b>: creează un obiect nou ca o copie a altuia. <code>Test(const Test &amp;b)</code></li>
+<li><b>Operator de atribuire</b> (de copiere): copiază într-un obiect care <em>există deja</em>. <code>Test&amp; operator=(const Test &amp;b)</code></li>
+</ul>
+<p><b>Când se apelează constructorul de copiere:</b> la <code>Test b = a;</code> sau <code>Test b(a);</code>, la transmiterea unui obiect prin valoare și la returnarea prin valoare (aici compilatorul poate evita copia).</p>
+<p><b>Când trebuie scris de noi:</b> când clasa are pointeri la memorie alocată dinamic. Varianta generată de compilator copiază doar adresa, deci două obiecte ar folosi aceeași memorie și ar elibera-o de două ori.</p>
+<pre><code>#include &lt;string.h&gt;
+class Sir {
+    char *s;
+public:
+    Sir(const char *x = "") {               // implicit (are valori implicite)
+        s = new char[strlen(x) + 1];
+        strcpy(s, x);
+    }
+    Sir(const Sir &amp;b) {                     // CONSTRUCTOR DE COPIERE
+        s = new char[strlen(b.s) + 1];      // memorie proprie
+        strcpy(s, b.s);
+    }
+    Sir&amp; operator=(const Sir &amp;b) {          // OPERATOR DE ATRIBUIRE
+        if (this != &amp;b) {
+            delete[] s;                     // elibereaza ce avea inainte
+            s = new char[strlen(b.s) + 1];
+            strcpy(s, b.s);
+        }
+        return *this;
+    }
+    ~Sir() { delete[] s; }
+};
+int main() {
+    Sir a("POO");
+    Sir b = a;      // constructor de copiere (b se creeaza acum)
+    Sir c;          // constructor implicit
+    c = a;          // operator de atribuire (c exista deja)
+}</code></pre>
+<h3>Asemănări și deosebiri</h3>
+<div class="lat"><table>
+<tr><th></th><th>Implicit</th><th>De copiere</th><th>Atribuire</th></tr>
+<tr><th>Ce este</th><td>constructor</td><td>constructor</td><td>operator (metodă)</td></tr>
+<tr><th>Parametri</th><td>niciunul sau toți cu valori implicite</td><td>referință la un obiect al clasei</td><td>referință la un obiect al clasei</td></tr>
+<tr><th>Obiectul destinație</th><td>se creează acum</td><td>se creează acum</td><td>există deja</td></tr>
+<tr><th>Întoarce</th><td>nimic, nu are tip</td><td>nimic, nu are tip</td><td><code>*this</code></td></tr>
+<tr><th>Eliberează memoria veche</th><td>nu</td><td>nu</td><td>da</td></tr>
+<tr><th>Generat de compilator</th><td>doar dacă nu scrii niciun constructor</td><td>da, dacă nu îl scrii</td><td>da, dacă nu îl scrii</td></tr>
+</table></div>
+<div class="greseala"><b>Greșeală frecventă.</b> Parametrul constructorului de copiere se transmite prin referință. Dacă ar fi prin valoare, transmiterea lui ar cere tot constructorul de copiere, la infinit.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Constructorul de copiere (2019), când îl folosim (2022)</summary><p>Creează un obiect nou ca o copie a altuia: <code>Test(const Test &amp;b)</code>. Se apelează la <code>Test b = a;</code>, la transmiterea și la returnarea prin valoare. Îl scrii tu când clasa are pointeri la memorie alocată dinamic. Exemplul <code>Sir</code>.</p></details>
+<details><summary>Constructor de copiere și implicit (2016)</summary><p>Amândoi sunt constructori, nu au tip returnat și creează acum obiectul. Cel implicit nu cere parametri, cel de copiere primește o referință la un obiect al clasei. Cel implicit e generat doar dacă nu scrii niciun constructor, cel de copiere dacă nu îl scrii pe el.</p></details>
+<details><summary>Constructor de copiere și operator de atribuire (ian. 2014)</summary><p>Amândoi copiază și primesc <code>const Test &amp;b</code>. Constructorul creează un obiect nou (<code>Sir b = a;</code>). Atribuirea lucrează pe unul care există (<code>c = a;</code>), deci eliberează memoria veche, verifică <code>this != &amp;b</code> și întoarce <code>*this</code>.</p></details>
+<details><summary>Operatorul de copiere, adică de atribuire (2022)</summary><p>Copiază într-un obiect care există deja: <code>Sir&amp; operator=(const Sir &amp;b)</code>. Pașii: verifici <code>this != &amp;b</code>, eliberezi memoria veche, aloci și copiezi, întorci <code>*this</code>.</p></details>
+</section>
+
+<section id="polimorfism"><h2>Cele trei tipuri de polimorfism</h2>
+<p>A fost în 4 din 7 subiecte.</p>
+<p><b>Polimorfism</b> înseamnă că același nume are comportamente diferite, după context.</p>
+<div class="lat"><table>
+<tr><th>Tip</th><th>Ce înseamnă</th><th>Când se alege</th></tr>
+<tr><th>Parametric</th><td>în laborator: funcții cu număr variabil de parametri (<code>...</code>), ca <code>printf</code>; în terminologia obișnuită: template</td><td>la apel / la compilare</td></tr>
+<tr><th>Ad-hoc</th><td>supraîncărcarea funcțiilor și a operatorilor: același nume, parametri diferiți</td><td>la compilare</td></tr>
+<tr><th>De moștenire</th><td><a href="#metode-virtuale">metode virtuale</a> redefinite în clasele derivate</td><td>la execuție</td></tr>
+</table></div>
+<div class="greseala"><b>Atenție la definiție.</b> Îndrumarul de laborator (Lab 9) definește polimorfismul parametric prin funcții cu număr variabil de parametri. Majoritatea cărților îl leagă de template. Pe foaie pune întâi varianta din laborator și adaugă un rând despre template.</div>
+<h3>Parametric, varianta din laborator</h3>
+<pre><code>#include &lt;stdarg.h&gt;
+int suma(int n, ...) {          // n = cate argumente urmeaza
+    va_list l;
+    va_start(l, n);
+    int s = 0;
+    for (int i = 0; i &lt; n; i++)
+        s += va_arg(l, int);
+    va_end(l);
+    return s;
+}
+// suma(2, 5, 6) = 11      suma(4, 1, 2, 3, 4) = 10</code></pre>
+<h3>Ad-hoc</h3>
+<pre><code>int    maxim(int a, int b)       { return a &gt; b ? a : b; }
+double maxim(double a, double b) { return a &gt; b ? a : b; }
+// maxim(2, 3)      apeleaza varianta int
+// maxim(2.5, 1.5)  apeleaza varianta double</code></pre>
+<p>Funcțiile trebuie să difere prin numărul sau tipul parametrilor. Tipul returnat nu contează.</p>
+<h3>Întrebări vechi</h3>
+<details><summary>Polimorfism parametric (feb. 2014)</summary><p>Funcții cu număr variabil de parametri (<code>...</code>), ca <code>printf</code>. Exemplul <code>suma(int n, ...)</code> cu <code>va_list</code>, <code>va_start</code>, <code>va_arg</code>, <code>va_end</code>. Adaugi un rând: în alte cărți, polimorfismul parametric înseamnă template.</p></details>
+<details><summary>Cele trei polimorfisme (ian. 2014)</summary><p>Parametric, ad-hoc și de moștenire, cu definițiile din tabel, momentul alegerii și câte un exemplu scurt: <code>suma</code>, <code>maxim</code> supraîncărcat, <code>Aria()</code> virtuală.</p></details>
+<details><summary>Polimorfism ad-hoc (2013)</summary><p>Supraîncărcarea funcțiilor și a operatorilor: același nume, parametri diferiți ca număr sau tip. Varianta se alege la compilare. Exemplul cu cele două funcții <code>maxim</code>.</p></details>
+</section>
+
+<section id="lista-initializare"><h2>Lista de inițializare</h2>
+<p>A fost în 3 din 7 subiecte.</p>
+<p>Se scrie după antetul constructorului, cu <code>:</code>, și inițializează membrii înainte de corpul constructorului.</p>
+<pre><code>class Test {
+    int &amp;A;                 // membru referinta
+    const int B;            // membru constant
+public:
+    Test(int &amp;a, int b) : A(a), B(b) { }
+};
+int main() {
+    int x = 10;
+    Test t(x, 5);           // A este alt nume pentru x, iar B = 5
+}</code></pre>
+<p>Parametrul <code>a</code> este referință. Dacă ar fi <code>int a</code>, <code>A</code> s-ar lega de o copie care dispare.</p>
+<p><b>Lista e obligatorie</b> când ai:</p>
+<ul>
+<li>membru referință, pentru că se leagă doar la creare;</li>
+<li>membru <code>const</code>, pentru că nu i se poate atribui o valoare ulterior;</li>
+<li>membru obiect al unei clase fără constructor implicit;</li>
+<li>clasă de bază fără constructor implicit: <code>Student(...) : Persoana(...) { }</code></li>
+</ul>
+<div class="greseala"><b>Greșeală frecventă.</b> Membrii se inițializează în ordinea declarării lor în clasă, nu în ordinea din listă.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>„Clasa Test are membrul A referință și membrul B const. Scrieți constructorul” (2013, feb. 2014)</summary><p><code>Test(int &amp;a, int b) : A(a), B(b) { }</code>. Spui și de ce: referința se leagă doar la creare, iar membrului <code>const</code> nu i se poate atribui o valoare în corp.</p></details>
+<details><summary>Când e obligatorie lista de inițializare? (ian. 2014)</summary><p>La membru referință, membru <code>const</code>, membru obiect fără constructor implicit și clasă de bază fără constructor implicit.</p></details>
+</section>
+
+<section id="definire-clasa"><h2>Definirea unei clase</h2>
+<p>A fost în 3 din 7 subiecte.</p>
+<p><b>Clasa</b> este un tip de date definit de programator, care grupează date (atribute) și funcții (metode). <b>Obiectul</b> este o instanță a clasei.</p>
+<pre><code>class NumeClasa [: public ClasaDeBaza] {
+private:      // accesibil doar in clasa (varianta implicita la class)
+    date membre
+protected:    // si in clasele derivate
+public:       // de oriunde
+    constructori, destructor, metode
+} [obiecte];  // punct si virgula obligatoriu</code></pre>
+<p>Parantezele drepte arată părțile opționale. Exemplul de mai jos e bun și la „dați un exemplu de clasă”, și la „implementați numărul complex”:</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Complex {
+private:
+    double re, im;                              // date membre
+public:
+    Complex(double r = 0, double i = 0) { re = r; im = i; }
+    Complex operator+(const Complex &amp;z) {
+        return Complex(re + z.re, im + z.im);
+    }
+    void Print();                               // doar declarata aici
+};
+void Complex::Print() {                         // definita in afara clasei
+    cout &lt;&lt; re &lt;&lt; " + " &lt;&lt; im &lt;&lt; "i" &lt;&lt; endl;
+}
+int main() {
+    Complex a(1, 2), b(3, 4), c;
+    c = a + b;
+    c.Print();                                  // 4 + 6i
+}</code></pre>
+<div class="greseala"><b>Greșeală frecventă.</b> Uiți <code>;</code> după acolada clasei sau uiți <code>public:</code>, iar atunci totul rămâne <code>private</code>.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Sintaxa clasei, exemplu (2018, ian. 2026)</summary><p>Definiția, schema cu <code>private</code>, <code>protected</code>, <code>public</code> și clasa <code>Complex</code>.</p></details>
+<details><summary>Exemplu de clasă (ian. 2014), clasa număr complex (2022)</summary><p>Clasa <code>Complex</code> de mai sus: date private <code>re</code> și <code>im</code>, constructor cu valori implicite, <code>operator+</code> și <code>Print()</code> definită în afara clasei.</p></details>
+</section>
+
+<section id="exceptii"><h2>Excepții</h2>
+<p>A fost în 2 din 7 subiecte și s-a dat și în 2026.</p>
+<p>O <b>excepție</b> semnalează o situație anormală apărută la execuție. Mecanismul separă locul unde apare eroarea de locul unde este tratată.</p>
+<ul>
+<li><code>try</code>: conține codul care poate genera excepții.</li>
+<li><code>throw</code>: aruncă excepția, o valoare de orice tip.</li>
+<li><code>catch</code>: prinde și tratează excepția de tipul indicat.</li>
+</ul>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+class Exceptie {
+    const char *mesaj;
+public:
+    Exceptie(const char *m) { mesaj = m; }
+    void Print() { cout &lt;&lt; "Exceptie: " &lt;&lt; mesaj &lt;&lt; endl; }
+};
+double imparte(double a, double b) {
+    if (b == 0) throw Exceptie("impartire la zero");
+    return a / b;
+}
+int main() {
+    try {
+        cout &lt;&lt; imparte(6, 2) &lt;&lt; endl;     // 3
+        cout &lt;&lt; imparte(1, 0) &lt;&lt; endl;     // arunca; restul din try se sare
+    }
+    catch (Exceptie &amp;e) { e.Print(); }     // prinde tipul Exceptie
+    catch (...) { cout &lt;&lt; "Alta exceptie"; } // prinde orice; mereu ultimul
+}</code></pre>
+<ul>
+<li>După <code>throw</code>, restul blocului <code>try</code> nu se mai execută. Obiectele locale sunt distruse, iar programul continuă după blocurile <code>catch</code>.</li>
+<li>Dacă nu o prinde nimeni, programul se oprește (<code>terminate</code>).</li>
+<li><code>throw;</code> într-un <code>catch</code> aruncă mai departe aceeași excepție.</li>
+</ul>
+<div class="greseala"><b>Greșeală frecventă.</b> Se execută primul <code>catch</code> potrivit. De aceea tipul derivat se pune înaintea celui de bază, iar <code>catch(...)</code> la urmă.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Excepții (2018, 2019, ian. 2026)</summary><p>Definiția, rolul lui <code>try</code>, <code>throw</code> și <code>catch</code>, exemplul cu împărțirea la zero și cele patru reguli de mai sus.</p></details>
+</section>
+
+<section id="conversii"><h2>Conversii de tip</h2>
+<p>A fost în 2 din 7 subiecte și s-a dat și în 2026.</p>
+<div class="lat"><table>
+<tr><th>Conversie</th><th>Exemplu</th></tr>
+<tr><td><b>Implicită</b>, făcută de compilator</td><td><code>double d = 3;</code></td></tr>
+<tr><td><b>Explicită</b>, cerută de programator</td><td><code>(int)3.7</code> sau <code>static_cast&lt;int&gt;(3.7)</code></td></tr>
+<tr><td><b>Constructor de conversie</b>: alt tip → clasă</td><td><code>Complex(double r)</code></td></tr>
+<tr><td><b>Operator de conversie</b>: clasă → alt tip</td><td><code>operator double()</code></td></tr>
+</table></div>
+<p><b>Cum recunoști un constructor de conversie?</b> Poate fi apelat cu un singur argument, de alt tip decât clasa. Utilitate: poți folosi valori de alt tip acolo unde se așteaptă un obiect.</p>
+<pre><code>class Complex {
+    double re, im;
+public:
+    Complex(double r) { re = r; im = 0; }   // constructor de conversie
+    operator double() { return re; }        // invers: Complex -&gt; double
+};
+int main() {
+    Complex z = 5.0;        // double -&gt; Complex, prin constructor
+    double d = z;           // Complex -&gt; double, prin operator
+}</code></pre>
+<p>Dacă pui <code>explicit</code> în fața constructorului, conversia automată este interzisă.</p>
+<p>Alte conversii explicite: <code>dynamic_cast</code> (bază → derivată, verificată la execuție, cere clasă polimorfă), <code>const_cast</code> (scoate <code>const</code>), <code>reinterpret_cast</code> (reinterpretează biții).</p>
+<div class="greseala"><b>Greșeală frecventă.</b> Operatorul de conversie nu are tip returnat scris și nici parametri: <code>operator double()</code>, nu <code>double operator double()</code>.</div>
+<h3>Întrebări vechi</h3>
+<details><summary>Constructori de conversie (2018, ian. 2026)</summary><p>Un constructor care poate fi apelat cu un singur argument, de alt tip decât clasa. Exemplul <code>Complex(double r)</code>, folosit la <code>Complex z = 5.0;</code>. Cu <code>explicit</code>, conversia automată e interzisă.</p></details>
+<details><summary>Conversia tipurilor (2022)</summary><p>Cele patru feluri din tabel, fiecare cu exemplul lui, apoi clasa <code>Complex</code> cu conversie în ambele sensuri.</p></details>
+</section>
+
+<section id="this-friend"><h2>this, friend, moștenire multiplă</h2>
+<p>Au fost în câte un subiect; <code>this</code> s-a dat și în 2026.</p>
+<h3>Pointerul this</h3>
+<p><code>this</code> este un pointer primit automat de fiecare metodă nestatică. Conține adresa obiectului pentru care s-a apelat metoda.</p>
+<pre><code>class Test {
+    int x;
+public:
+    Test&amp; set(int x) {
+        this-&gt;x = x;            // 1. membrul x, nu parametrul x
+        return *this;           // 2. intoarce obiectul curent
+    }
+    Test&amp; add(int k) { x += k; return *this; }
+    bool acelasi(Test &amp;t) {
+        return this == &amp;t;      // 3. compara adresele
+    }
+};
+int main() {
+    Test t;
+    t.set(3).add(4);            // apeluri inlantuite, x = 7
+}</code></pre>
+<h3>Funcție friend</h3>
+<p>O funcție <b>friend</b> (prietenă) nu e metodă a clasei, dar are acces la membrii ei privați. Nu primește <code>this</code>, deci obiectul se dă ca parametru.</p>
+<pre><code>class Punct {
+    int x, y;                                   // private
+public:
+    Punct(int a, int b) { x = a; y = b; }
+    friend ostream&amp; operator&lt;&lt;(ostream &amp;c, const Punct &amp;p);
+};
+ostream&amp; operator&lt;&lt;(ostream &amp;c, const Punct &amp;p) {   // fara Punct::
+    c &lt;&lt; "(" &lt;&lt; p.x &lt;&lt; "," &lt;&lt; p.y &lt;&lt; ")";       // acces la date private
+    return c;                                   // permite cout &lt;&lt; a &lt;&lt; b
+}</code></pre>
+<div class="greseala"><b>Greșeală frecventă.</b> La definirea funcției <code>friend</code> nu scrii <code>Punct::</code> în față, pentru că nu e metodă.</div>
+<h3>Moștenire multiplă</h3>
+<p>O clasă are mai multe clase de bază directe.</p>
+<pre><code>class Persoana { };
+class Student : virtual public Persoana { };
+class Angajat : virtual public Persoana { };
+class StudentAngajat : public Student, public Angajat { };</code></pre>
+<p><svg viewBox="0 0 350 190" width="350" height="190" fill="currentColor" role="img" aria-label="Student și Angajat sunt derivate virtual din Persoana, iar StudentAngajat din amândouă"><rect x="110" y="2" width="130" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="175" y="22" text-anchor="middle" font-size="15">Persoana</text><path d="M175 34l-8 13h16z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M175 47V60M67 78V60H283V78" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="78" width="130" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="67" y="98" text-anchor="middle" font-size="15">Student</text><rect x="218" y="78" width="130" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="283" y="98" text-anchor="middle" font-size="15">Angajat</text><path d="M67 110l-8 13h16z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M283 110l-8 13h16z" fill="none" stroke="var(--rosu)" stroke-width="2"/><path d="M67 123V138H283V123M175 138V156" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="100" y="156" width="150" height="32" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="175" y="176" text-anchor="middle" font-size="15">StudentAngajat</text></svg></p>
+<p>Fără <code>virtual</code>, <code>StudentAngajat</code> ar conține de două ori partea <code>Persoana</code> și accesul la ea ar fi ambiguu („problema rombului”).</p>
+<h3>Întrebări vechi</h3>
+<details><summary>Pointerul this (2018, ian. 2026)</summary><p>Definiția și cele trei folosiri din clasa <code>Test</code>: deosebește membrul de parametru (<code>this-&gt;x = x</code>), întoarce obiectul curent (<code>return *this</code>), compară adrese (<code>this == &amp;t</code>).</p></details>
+<details><summary>Funcție friend (2013)</summary><p>Nu e metodă, dar vede membrii privați. Nu primește <code>this</code>. E utilă când primul operand nu e de tipul clasei, ca la <code>cout &lt;&lt; p</code>. Exemplul <code>Punct</code>.</p></details>
+<details><summary>Moștenire multiplă (feb. 2014)</summary><p>O clasă cu mai multe baze directe: <code>class StudentAngajat : public Student, public Angajat { };</code>. Explici problema rombului și moștenirea <code>virtual public</code>.</p></details>
+</section>
+
+<section id="notiuni-baza"><h2>Noțiuni de bază, pe scurt</h2>
+<p>Nu apar ca întrebări separate în subiectele găsite, dar te ajută să justifici răspunsurile.</p>
+<h3>Principiile POO</h3>
+<ul>
+<li><b>Abstractizare</b>: păstrezi doar caracteristicile importante ale unui obiect.</li>
+<li><b>Încapsulare</b>: datele stau împreună cu metodele și sunt ascunse (<code>private</code>); accesul se face prin metode publice.</li>
+<li><b>Moștenire</b>: o clasă nouă preia datele și metodele uneia existente și poate adăuga altele.</li>
+<li><b>Polimorfism</b>: același apel, comportament diferit după obiect.</li>
+</ul>
+<h3>Accesul la moștenire</h3>
+<div class="lat"><table>
+<tr><th>Membru în bază</th><th><code>: public</code></th><th><code>: protected</code></th><th><code>: private</code></th></tr>
+<tr><th>public</th><td>public</td><td>protected</td><td>private</td></tr>
+<tr><th>protected</th><td>protected</td><td>protected</td><td>private</td></tr>
+<tr><th>private</th><td>inaccesibil</td><td>inaccesibil</td><td>inaccesibil</td></tr>
+</table></div>
+<h3>Diferențe scurte</h3>
+<ul>
+<li><b><code>class</code> / <code>struct</code></b>: la <code>class</code> membrii sunt implicit <code>private</code>, la <code>struct</code> sunt <code>public</code>.</li>
+<li><b>Constructor / destructor</b>: ambii au numele clasei și nu au tip returnat. Destructorul are <code>~</code>, nu are parametri și este unic.</li>
+<li><b>Ordinea apelurilor</b>: constructorul bazei, apoi al derivatei. Destructorii se apelează invers.</li>
+<li><b><code>new</code> / <code>malloc</code></b>: <code>new</code> apelează constructorul și întoarce tipul corect; <code>malloc</code> doar alocă octeți. Perechile sunt <code>new</code> cu <code>delete</code>, <code>new[]</code> cu <code>delete[]</code>, <code>malloc</code> cu <code>free</code>.</li>
+<li><b>Supraîncărcare / redefinire</b>: supraîncărcarea înseamnă același nume cu parametri diferiți; redefinirea înseamnă aceeași semnătură în clasa derivată, cu metoda <code>virtual</code> în bază.</li>
+</ul>
+</section>
+
+<section id="subiecte-vechi"><h2>Toate întrebările reale</h2>
+<p>Încearcă să scrii fiecare subiect în 60 de minute, fără să te uiți la răspunsuri. Începe cu cel din 2018, dat și în 2026. Întrebările sunt pe scurt, ca în PDF; linkul duce la secțiunea cu răspunsul.</p>
+<h3>V, feb. 2018, dat din nou în ian. 2026</h3>
+<ol>
+<li><a href="#definire-clasa">Sintaxa clasei, exemplu</a></li>
+<li><a href="#this-friend">Pointerul <code>this</code></a></li>
+<li><a href="#supradefinire"><code>++</code> prefixat și postfixat</a></li>
+<li><a href="#metode-virtuale">Clasă polimorfă, utilitate</a></li>
+<li><a href="#membri-statici"><code>static</code>, proprietăți</a></li>
+<li><a href="#conversii">Constructori de conversie</a></li>
+<li><a href="#exceptii">Excepții</a></li>
+<li><a href="#template">Funcție template</a></li>
+<li><a href="#ierarhii">Componentă, tranzistor, capacitor, magazie</a></li>
+</ol>
+<h3>IV, 2019</h3>
+<ol>
+<li><a href="#membri-statici">Când folosim membri statici</a></li>
+<li><a href="#operatori-noi">Operatori noi în C++</a></li>
+<li><a href="#supradefinire"><code>operator[]</code></a></li>
+<li><a href="#metode-virtuale">Clasă abstractă, utilitate</a></li>
+<li><a href="#referinta-pointer">Referință, pointer</a></li>
+<li><a href="#constructori">Constructorul de copiere</a></li>
+<li><a href="#exceptii">Excepții</a></li>
+<li><a href="#template">Clasă template</a></li>
+<li><a href="#ierarhii">Persoană, Profesor, Student; note la 5 discipline</a></li>
+</ol>
+<h3>feb. 2022</h3>
+<ol>
+<li><a href="#constructori">Când folosim constructorul de copiere</a></li>
+<li><a href="#operatori-noi">Operatori noi în C++</a></li>
+<li><a href="#supradefinire"><code>operator[]</code></a></li>
+<li><a href="#membri-statici">Clasă cu membri statici</a></li>
+<li><a href="#referinta-pointer">Referință, pointer</a></li>
+<li><a href="#constructori">Operatorul de copiere (atribuire)</a></li>
+<li><a href="#conversii">Conversia tipurilor</a></li>
+<li><a href="#definire-clasa">Clasa număr complex</a></li>
+<li><a href="#ierarhii">Aceleași ierarhii ca în 2019</a></li>
+</ol>
+<h3>III, feb. 2016</h3>
+<ol>
+<li><a href="#constructori">Constructor de copiere și implicit</a></li>
+<li><a href="#operatori-noi">Operator din C și C++ care nu se supradefinește</a></li>
+<li><a href="#supradefinire"><code>operator()</code></a></li>
+<li><a href="#metode-virtuale">Clasă polimorfă, legătura cu metoda pur virtuală</a></li>
+<li><a href="#referinta-pointer">Referință, pointer</a></li>
+<li><a href="#membri-statici">Situație cu membri statici</a></li>
+<li><a href="#metode-virtuale">Condițiile polimorfismului de moștenire</a></li>
+<li><a href="#template">Funcție template</a></li>
+<li><a href="#operatori-noi">Pointeri la membri, operatorii noi</a></li>
+</ol>
+<h3>V, feb. 2014</h3>
+<ol>
+<li><a href="#lista-initializare">Constructor cu membru referință și <code>const</code></a></li>
+<li><a href="#operatori-noi">Operatorul de rezoluție</a></li>
+<li><a href="#this-friend">Moștenire multiplă</a></li>
+<li><a href="#metode-virtuale">Metodă pur virtuală, clasă abstractă</a></li>
+<li><a href="#referinta-pointer">Referință</a></li>
+<li><a href="#polimorfism">Polimorfism parametric</a></li>
+<li><a href="#template">Funcție template</a></li>
+<li><a href="#ierarhii">Fraza cu cartea</a></li>
+</ol>
+<h3>II, ian. 2014</h3>
+<ol>
+<li><a href="#constructori">Constructor de copiere și operator de atribuire</a></li>
+<li><a href="#operatori-noi">Operator unar nou în C++</a></li>
+<li><a href="#supradefinire"><code>operator=</code> pentru Complex</a></li>
+<li><a href="#metode-virtuale">Când e necesar <code>virtual</code></a></li>
+<li><a href="#referinta-pointer">Referință</a></li>
+<li><a href="#lista-initializare">Când e obligatorie lista de inițializare</a></li>
+<li><a href="#polimorfism">Cele trei polimorfisme</a></li>
+<li><a href="#definire-clasa">Exemplu de clasă</a></li>
+<li><a href="#operatori-noi"><code>*-&gt;</code>, <code>:*</code>, <code>::*</code></a></li>
+</ol>
+<h3>IV, feb. 2013</h3>
+<ol>
+<li><a href="#referinta-pointer">Referință</a></li>
+<li><a href="#lista-initializare">Constructor cu membru referință și <code>const</code></a></li>
+<li><a href="#operatori-noi"><code>-&gt;*</code></a></li>
+<li><a href="#this-friend">Funcție friend</a></li>
+<li><a href="#metode-virtuale">Clasă abstractă, proprietăți</a></li>
+<li><a href="#polimorfism">Polimorfism ad-hoc</a></li>
+<li><a href="#template">Clasă template</a></li>
+<li><a href="#ierarhii">Fraza cu copiii</a></li>
+</ol>
+
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

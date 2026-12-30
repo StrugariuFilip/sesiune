@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fizică II: laboratoarele, partea practică</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fisa="fizica-lab">
+<main class="fisa">
+<h1>Fizică II: laboratoarele, partea practică</h1>
+<p>Pentru fiecare dintre cele 6 lucrări: ce apeși și ce citești, tabelul, calculul pe datele voastre, formulele de Excel și varianta scurtă, cu mai puține măsurători. Totul vine din <a href="../Fizica2_partea_practica_laboratoare.pdf">PDF-ul cu partea practică</a>.</p>
+<p>Pașii marcați cu <span class="termen">⋆</span> nu apar în îndrumar. Sunt completări de bun-simț experimental: dacă domnul profesor v-a arătat altfel la aparat, fă ca el.</p>
+
+<section id="rezumat">
+<h2>Toate laboratoarele pe o pagină</h2>
+<div class="lat"><table>
+<tr><th>Laborator</th><th>Ce măsori</th><th>Graficul în Excel</th><th>Ce scoți</th></tr>
+<tr><th scope="row"><a href="#lab1-dioda">1. Dioda, grafic logaritmic</a></th><td><math><msub><mi>I</mi><mi>F</mi></msub></math> citit de pe grafic la <math><msub><mi>V</mi><mi>F</mi></msub></math> dat</td><td><math><mi>ln</mi><mo>⁡</mo><mspace width=".17em"/><mi>I</mi></math> (Y) după <math><msub><mi>V</mi><mi>F</mi></msub></math> (X), linie de tendință liniară</td><td>panta <math><mi>b</mi><mo>→</mo><mi>n</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>b</mi><msub><mi>V</mi><mi>T</mi></msub></mrow></mfrac></math>; termenul liber <math><mi>a</mi><mo>→</mo><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><msup><mi>e</mi><mi>a</mi></msup></math></td></tr>
+<tr><th scope="row"><a href="#lab2-corp-negru">2. Corpul negru</a></th><td><math><msub><mi>λ</mi><mi>m</mi></msub></math>, vârful spectrului</td><td>nu e obligatoriu</td><td><math><mi>T</mi><mo>=</mo><mi>b</mi><mo lspace="0" rspace="0">/</mo><msub><mi>λ</mi><mi>m</mi></msub></math>, apoi <math><mi>R</mi><mo>=</mo><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup></math></td></tr>
+<tr><th scope="row"><a href="#lab3-planck">3. Constanta lui Planck</a></th><td><math><msub><mi>U</mi><mn>0</mn></msub></math> pentru fiecare filtru</td><td><math><mi>e</mi><msub><mi>U</mi><mn>0</mn></msub></math> (Y) după <math><mi>ν</mi></math> (X), liniară</td><td>panta = <math><mi>h</mi></math>; <math><msub><mi>W</mi><mi>e</mi></msub></math>, <math><msub><mi>ν</mi><mn>0</mn></msub></math>, <math><msub><mi>λ</mi><mn>0</mn></msub></math></td></tr>
+<tr><th scope="row"><a href="#lab4-seebeck">4. Seebeck</a></th><td><math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> la fiecare <math><msub><mi>T</mi><mn>2</mn></msub></math></td><td><math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> (Y) după <math><msub><mi>T</mi><mn>2</mn></msub></math> (X), liniară</td><td>panta = <math><msub><mi>α</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math>; <math><msub><mi>T</mi><mn>2</mn></msub></math> pentru o tensiune dată</td></tr>
+<tr><th scope="row"><a href="#lab5-difractie">5. Rețeaua de difracție</a></th><td>distanțele <math><mi>a</mi></math> și <math><mi>b</mi></math></td><td>nu e nevoie</td><td><math><mi>N</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>λ</mi><mi>a</mi></mrow></mfrac></math>, <math><mi>d</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac></math>, <math><msub><mi>λ</mi><mrow><mtext>laser</mtext></mrow></msub></math></td></tr>
+<tr><th scope="row"><a href="#lab6-gamma">6. Atenuarea radiației γ</a></th><td>numărul de impulsuri <math><mi>C</mi></math> la fiecare grosime <math><mi>x</mi></math></td><td><math><mi>C</mi></math> (Y) după <math><mi>x</mi></math> (X), <b>exponențială</b></td><td><math><mi>μ</mi></math> din exponent; <math><mi>x</mi></math> pentru 99,99 %</td></tr>
+</table></div>
+
+<h3>Excelul care se repetă la toate</h3>
+<ol>
+<li>Scrie datele pe coloane, cu unitatea în capul de tabel. Transformă în SI într-o coloană separată.</li>
+<li>Selectează X și Y → <b>Inserare → Dispersie (XY)</b>, doar puncte. Dacă iese pe dos, clic dreapta → Selectare date și schimbă X cu Y.</li>
+<li>Clic dreapta pe un punct → <b>Adăugare linie de tendință</b> → bifează <b>Afișare ecuație</b> și <b>Afișare R²</b>.</li>
+<li>Fără grafic: panta e <code>=SLOPE(Y;X)</code>, termenul liber e <code>=INTERCEPT(Y;X)</code>, iar R² e <code>=RSQ(Y;X)</code>.</li>
+</ol>
+<div class="retine"><p>La SLOPE, INTERCEPT și RSQ primul argument e mereu Y.</p></div>
+<div class="greseala"><b>Separatorii.</b> Excel în română: <code>;</code> între argumente și virgulă la zecimale. Excel în engleză: <code>,</code> și punct. Dacă primești eroare la o formulă corectă, asta e cauza.</div>
+<div class="greseala"><b>Numere foarte mici.</b> Pe grafic, ecuația poate apărea ca <code>y = 5E-34x - 2E-19</code>, prea rotunjită. Clic dreapta pe ecuație → Formatare etichetă → Număr → Științific, 3 zecimale. Sau folosește SLOPE.</div>
+<div class="greseala"><b>Puteri ale lui 10.</b> <code>6,63E-34</code> e mai sigur decât <code>6,63*10^-34</code>.</div>
+</section>
+
+<section id="lab1-dioda">
+<h2>Lab 1. Grafice logaritmice: dioda</h2>
+<p><b>Scop.</b> Citești curentul unei diode de pe un grafic cu axă logaritmică, îl transformi în dreaptă cu ln și scoți <math><msub><mi>I</mi><mi>s</mi></msub></math>, <math><mi>n</mi></math> și mV/decadă.</p>
+<svg viewBox="0 0 515 390" width="560" role="img" aria-label="Curentul diodei în mA, pe axă logaritmică de la 0,01 la 1000, după tensiunea de la 0,3 la 1,1 V. Între 0,40 și 0,75 V curba e o dreaptă, peste 0,8 V se îndoaie. Punctele sunt valorile corecte din tabel." fill="none" stroke="currentColor" stroke-width="2" font-size="14">
+<path d="M60 321.3h440M60 310.4h440M60 302.7h440M60 296.7h440M60 291.8h440M60 287.6h440M60 284.0h440M60 280.8h440M60 259.3h440M60 248.4h440M60 240.7h440M60 234.7h440M60 229.8h440M60 225.6h440M60 222.0h440M60 218.8h440M60 197.3h440M60 186.4h440M60 178.7h440M60 172.7h440M60 167.8h440M60 163.6h440M60 160.0h440M60 156.8h440M60 135.3h440M60 124.4h440M60 116.7h440M60 110.7h440M60 105.8h440M60 101.6h440M60 98.0h440M60 94.8h440M60 73.3h440M60 62.4h440M60 54.7h440M60 48.7h440M60 43.8h440M60 39.6h440M60 36.0h440M60 32.8h440" stroke="var(--linie)" stroke-width=".6"/><path d="M60 340.0h440M60 278.0h440M60 216.0h440M60 154.0h440M60 92.0h440M60 30h440M60.0 30v310M115.0 30v310M170.0 30v310M225.0 30v310M280.0 30v310M335.0 30v310M390.0 30v310M445.0 30v310M500.0 30v310" stroke="var(--linie)" stroke-width="1.5"/>
+<path d="M108.9 340.0L110.1 338.8L111.4 337.5L112.6 336.3L113.8 335.0L115.0 333.8L116.3 332.6L117.5 331.3L118.7 330.1L119.9 328.8L121.2 327.6L122.4 326.4L123.6 325.1L124.8 323.9L126.1 322.6L127.3 321.4L128.5 320.2L129.7 318.9L131.0 317.7L132.2 316.4L133.4 315.2L134.7 314.0L135.9 312.7L137.1 311.5L138.3 310.2L139.6 309.0L140.8 307.8L142.0 306.5L143.2 305.3L144.5 304.0L145.7 302.8L146.9 301.6L148.1 300.3L149.4 299.1L150.6 297.8L151.8 296.6L153.0 295.4L154.3 294.1L155.5 292.9L156.7 291.6L158.0 290.4L159.2 289.2L160.4 287.9L161.6 286.7L162.9 285.4L164.1 284.2L165.3 283.0L166.5 281.7L167.8 280.5L169.0 279.2L170.2 278.0L171.5 276.8L172.7 275.5L173.9 274.3L175.1 273.0L176.4 271.8L177.6 270.6L178.8 269.3L180.0 268.1L181.3 266.8L182.5 265.6L183.7 264.4L185.0 263.1L186.2 261.9L187.4 260.6L188.6 259.4L189.9 258.2L191.1 256.9L192.3 255.7L193.6 254.4L194.8 253.2L196.0 252.0L197.2 250.7L198.5 249.5L199.7 248.2L200.9 247.0L202.2 245.8L203.4 244.5L204.6 243.3L205.9 242.0L207.1 240.8L208.3 239.6L209.6 238.3L210.8 237.1L212.0 235.8L213.3 234.6L214.5 233.4L215.7 232.1L217.0 230.9L218.2 229.6L219.4 228.4L220.7 227.2L221.9 225.9L223.1 224.7L224.4 223.4L225.6 222.2L226.8 221.0L228.1 219.7L229.3 218.5L230.5 217.2L231.8 216.0L233.0 214.8L234.3 213.5L235.5 212.3L236.7 211.0L238.0 209.8L239.2 208.6L240.5 207.3L241.7 206.1L243.0 204.8L244.2 203.6L245.5 202.4L246.7 201.1L248.0 199.9L249.2 198.6L250.5 197.4L251.7 196.2L253.0 194.9L254.2 193.7L255.5 192.4L256.7 191.2L258.0 190.0L259.3 188.7L260.5 187.5L261.8 186.2L263.1 185.0L264.3 183.8L265.6 182.5L266.9 181.3L268.2 180.0L269.4 178.8L270.7 177.6L272.0 176.3L273.3 175.1L274.6 173.8L275.9 172.6L277.2 171.4L278.5 170.1L279.8 168.9L281.1 167.6L282.4 166.4L283.7 165.2L285.0 163.9L286.3 162.7L287.6 161.4L289.0 160.2L290.3 159.0L291.7 157.7L293.0 156.5L294.4 155.2L295.7 154.0L297.1 152.8L298.4 151.5L299.8 150.3L301.2 149.0L302.6 147.8L304.0 146.6L305.4 145.3L306.8 144.1L308.2 142.8L309.7 141.6L311.1 140.4L312.6 139.1L314.0 137.9L315.5 136.6L317.0 135.4L318.5 134.2L320.0 132.9L321.5 131.7L323.1 130.4L324.6 129.2L326.2 128.0L327.8 126.7L329.4 125.5L331.0 124.2L332.7 123.0L334.3 121.8L336.0 120.5L337.7 119.3L339.4 118.0L341.2 116.8L343.0 115.6L344.8 114.3L346.6 113.1L348.4 111.8L350.3 110.6L352.2 109.4L354.2 108.1L356.2 106.9L358.2 105.6L360.2 104.4L362.3 103.2L364.5 101.9L366.6 100.7L368.9 99.4L371.1 98.2L373.5 97.0L375.8 95.7L378.2 94.5L380.7 93.2L383.3 92.0L385.9 90.8L388.5 89.5L391.3 88.3L394.1 87.0L397.0 85.8L399.9 84.6L402.9 83.3L406.1 82.1L409.3 80.8L412.6 79.6L416.0 78.4L419.5 77.1L423.1 75.9L426.9 74.6L430.7 73.4L434.7 72.2L438.8 70.9L443.0 69.7L447.4 68.4L451.9 67.2L456.6 66.0L461.4 64.7L466.4 63.5L471.6 62.2L477.0 61.0L482.6 59.8L488.4 58.5L494.4 57.3"/><g fill="var(--rosu)" stroke="none"><circle cx="115.0" cy="335.1" r="4.5"/><circle cx="142.5" cy="306.3" r="4.5"/><circle cx="170.0" cy="278.0" r="4.5"/><circle cx="197.5" cy="249.3" r="4.5"/><circle cx="225.0" cy="221.3" r="4.5"/><circle cx="252.5" cy="193.6" r="4.5"/><circle cx="280.0" cy="166.4" r="4.5"/><circle cx="307.5" cy="141.3" r="4.5"/></g>
+<g fill="currentColor" stroke="none"><g text-anchor="middle"><text x="60" y="360">0,3</text><text x="115" y="360">0,4</text><text x="170" y="360">0,5</text><text x="225" y="360">0,6</text><text x="280" y="360">0,7</text><text x="335" y="360">0,8</text><text x="390" y="360">0,9</text><text x="445" y="360">1,0</text><text x="500" y="360">1,1</text><text x="280" y="382">V<tspan dy="4" font-size="11">F</tspan><tspan dy="-4"> (V)</tspan></text></g><g text-anchor="end"><text x="52" y="345">0,01</text><text x="52" y="283">0,1</text><text x="52" y="221">1</text><text x="52" y="159">10</text><text x="52" y="97">100</text><text x="52" y="35">1000</text></g><text x="60" y="18">I<tspan dy="4" font-size="11">F</tspan><tspan dy="-4"> (mA)</tspan></text></g>
+</svg>
+<p>Schiță refăcută după graficul din PDF. Pentru exersat cititul fin, folosește <a href="../Fizica2_partea_practica_laboratoare.pdf#page=2">graficul original, la pagina 2</a>.</p>
+
+<h3>Cum citești axa logaritmică</h3>
+<ul>
+<li>Între 1 și 10 liniile subțiri sunt 2, 3, 4 … 9, tot mai dese. Între 0,1 și 1 sunt 0,2; 0,3 … 0,9.</li>
+<li>Poziția într-o decadă este <math><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub></math>: 2 e la 30 %, 3 la 48 %, 5 la 70 %, 7 la 85 %.</li>
+<li>Mijlocul dintre 1 și 10 este <math><msqrt><mrow><mn>10</mn></mrow></msqrt><mo>≈</mo><mn>3,16</mn></math>, <b>nu</b> 5,5.</li>
+<li>Folosește doar zona dreaptă, <b>0,40–0,75 V</b>. Peste 0,8 V curba se îndoaie din cauza rezistenței serie.</li>
+</ul>
+
+<h3>Pașii</h3>
+<ol>
+<li>Pentru fiecare tensiune mergi vertical până la curbă, apoi orizontal până la axa curentului.</li>
+<li>Coloana A: <math><msub><mi>V</mi><mi>F</mi></msub></math> (V). B: <math><msub><mi>I</mi><mi>F</mi></msub></math> (mA). C: <code>=B2/1000</code> (în A). D: <code>=LN(C2)</code>.</li>
+<li>Grafic D după A, linie de tendință <b>liniară</b>, cu ecuație și R².</li>
+<li>Scoate panta <math><mi>b</mi></math> și termenul liber.</li>
+<li>Din ele calculează <math><msub><mi>I</mi><mi>s</mi></msub></math>, <math><mi>n</mi></math> și mV/decadă.</li>
+</ol>
+<div class="lat"><table>
+<tr><th>Ce calculezi</th><th>Formula de Excel</th></tr>
+<tr><td><math><mi>b</mi></math></td><td><code>=SLOPE(D2:D9;A2:A9)</code></td></tr>
+<tr><td>termen liber</td><td><code>=INTERCEPT(D2:D9;A2:A9)</code></td></tr>
+<tr><td><math><msub><mi>I</mi><mi>s</mi></msub></math></td><td><code>=EXP(termen liber)</code></td></tr>
+<tr><td><math><mi>n</mi></math></td><td><code>=1/(b*0,0257)</code></td></tr>
+<tr><td>mV/decadă</td><td><code>=1000*LN(10)/b</code></td></tr>
+</table></div>
+
+<h3>Tabelul cu datele</h3>
+<div class="lat"><table>
+<tr><th scope="row"><math><msub><mi>V</mi><mi>F</mi></msub></math> (V)</th><th>0,40</th><th>0,45</th><th>0,50</th><th>0,55</th><th>0,60</th><th>0,65</th><th>0,70</th><th>0,75</th></tr>
+<tr><th scope="row"><math><msub><mi>I</mi><mi>F</mi></msub></math> corect (mA)</th><td>0,012</td><td>0,035</td><td>0,10</td><td>0,29</td><td>0,82</td><td>2,3</td><td>6,3</td><td>16</td></tr>
+<tr><th scope="row"><math><msub><mi>I</mi><mi>F</mi></msub></math> citit în referat (mA)</th><td>0,02</td><td class="termen">0,06</td><td>0,10</td><td class="termen">0,15</td><td>0,95</td><td>3,0</td><td>8,0</td><td class="termen">25</td></tr>
+</table></div>
+<p>Compară rândurile. Valorile roșii (la 0,45; 0,55 și 0,75 V) sunt marcate în PDF drept citite cel mai departe de curbă. De aceea ai obținut <math><msup><mi>R</mi><mn>2</mn></msup><mo>=</mo><mn>0,98</mn></math> în loc de 0,9997. Rezultatele au ieșit totuși bune:</p>
+<div class="formula"><math display="block"><mi>b</mi><mo>=</mo><mn>20,58</mn><mtext>/V</mtext></math>
+<math display="block" style="margin-top:.8rem"><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><mn>4,1</mn><mtext> nA</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>n</mi><mo>=</mo><mn>1,89</mn></math>
+<math display="block" style="margin-top:.8rem"><mn>112</mn><mtext> mV/decadă</mtext></math></div>
+
+<h3>Varianta scurtă: 2 puncte, cu calculatorul</h3>
+<p>Citești 0,50 V → 0,10 mA și 0,70 V → 6,3 mA:</p>
+<div class="formula"><math display="block"><mi>b</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>I</mi><mn>2</mn></msub><mo lspace="0" rspace="0">/</mo><msub><mi>I</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>V</mi><mn>2</mn></msub><mo>−</mo><msub><mi>V</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mspace width=".17em"/><mn>63</mn></mrow><mrow><mn>0,20</mn></mrow></mfrac><mo>=</mo><mn>20,7</mn><mtext>/V</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>n</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>20,7</mn><mo>·</mo><mn>0,0257</mn></mrow></mfrac><mo>=</mo><mn>1,88</mn></math>
+<math display="block" style="margin-top:.8rem"><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><mrow><msup><mi>e</mi><mrow><mi>b</mi><msub><mi>V</mi><mn>1</mn></msub></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup></mrow><mrow><msup><mi>e</mi><mrow><mn>10,36</mn></mrow></msup></mrow></mfrac><mo>≈</mo><mn>3,2</mn><mtext> nA</mtext></math></div>
+<p>În Excel ajung 4 puncte: 0,45; 0,55; 0,65; 0,75 V.</p>
+<div class="greseala"><b>Greșeli frecvente.</b>
+<ul>
+<li>Lași curentul în mA: <math><msub><mi>I</mi><mi>s</mi></msub></math> iese de 1000 de ori prea mare.</li>
+<li>Folosești <math><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub></math> în loc de ln.</li>
+<li>Iei puncte peste 0,8 V.</li>
+<li>Pui 0 ca minim pe axa logaritmică.</li>
+</ul></div>
+
+<h3>Ce te poate întreba</h3>
+<details><summary>De ce logaritmăm?</summary><p>Curentul crește de peste 1000 de ori între 0,40 și 0,75 V, iar pe axă liniară valorile mici se lipesc de zero. Logaritmul face din exponențială o dreaptă.</p></details>
+<details><summary>Între ce valori trebuie să fie n?</summary><p>Între 1 și 2, deci panta <math><mi>b</mi></math> între 19,5 și 38,9 <math><msup><mtext>V</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>.</p></details>
+<details><summary>Ce înseamnă 112 mV/decadă?</summary><p>La fiecare 112 mV în plus, curentul crește de 10 ori.</p></details>
+<details><summary>E bun modelul la 1 V?</summary><p>Nu. Dă circa 3 A, iar pe grafic sunt circa 234 mA: contează rezistența serie.</p></details>
+</section>
+
+<section id="lab2-corp-negru">
+<h2>Lab 2. Radiația corpului negru</h2>
+<p><b>Scop.</b> Găsești lungimea de undă la care becul emite cel mai puternic și din ea calculezi temperatura filamentului și radianța.</p>
+<svg viewBox="0 0 540 150" width="540" role="img" aria-label="Becul cu filament de tungsten luminează capătul fibrei optice, fibra duce lumina la spectrometrul Ocean Optics, iar laptopul arată spectrul cu vârful la lambda m." fill="none" stroke="currentColor" stroke-width="2" font-size="15">
+<circle cx="50" cy="60" r="22"/><path d="M40 66l5-12 5 12 5-12 5 12"/><path d="M42 81v16h16V81"/>
+<path d="M80 60c30-25 60 25 95 0" stroke="var(--rosu)" stroke-width="4"/>
+<path d="M175 36h125v48H175zM300 60h50M350 20h150v84H350z"/>
+<path d="M368 30v60h115" stroke-width="1.5"/><path d="M372 86c30-6 30-48 50-48s28 40 55 44" stroke="var(--rosu)"/><path d="M422 38v52" stroke-dasharray="4 4" stroke-width="1.5"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="50" y="118">bec cu filament</text><text x="50" y="136">de tungsten</text><text x="128" y="28">fibră optică</text><text x="237" y="56">spectrometru</text><text x="237" y="74">Ocean Optics</text><text x="425" y="14">laptop</text><text x="422" y="124">λ<tspan dy="4" font-size="11">m</tspan></text><text x="490" y="94">λ</text></g>
+</svg>
+
+<h3>Pașii</h3>
+<ol>
+<li>Aprinde becul și îndreaptă capătul fibrei optice spre filament. <span class="termen">⋆</span> Nu atinge becul, e fierbinte.</li>
+<li>Pe laptop apare spectrul: intensitatea după lungimea de undă. <span class="termen">⋆</span> Dacă vârful e tăiat drept sus, spectrometrul e saturat: depărtează fibra sau micșorează timpul de integrare.</li>
+<li>Pune cursorul pe punctul cel mai înalt și citește <math><msub><mi>λ</mi><mi>m</mi></msub></math> <b>în nm</b>.</li>
+<li>Repetă citirea (la laborator ați făcut 5; la practică probabil 2–3) și trece valorile în tabel.</li>
+<li>Calculează <math><mi>T</mi></math> și <math><mi>R</mi></math> pentru fiecare, apoi media.</li>
+</ol>
+
+<h3>Calculul, pe prima voastră măsurătoare (687 nm)</h3>
+<div class="formula"><math display="block"><mi>T</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><msub><mi>λ</mi><mi>m</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0,2896</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><mrow><mn>687</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>9</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4215</mn><mtext> K</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>R</mi><mo>=</mo><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup><mo>=</mo><mn>5,6693</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><mo>·</mo><msup><mn>4215</mn><mn>4</mn></msup><mo>=</mo><mn>1,79</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup><msup><mtext> W/m</mtext><mn>2</mn></msup></math></div>
+<div class="lat"><table>
+<tr><th>Nr.</th><th><math><msub><mi>λ</mi><mi>m</mi></msub></math> (nm)</th><th><math><mi>T</mi></math> (K)</th><th><math><mi>R</mi></math> corp negru (W/m²)</th></tr>
+<tr><td>1</td><td>687</td><td>4215</td><td><math><mn>1,79</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup></math></td></tr>
+<tr><td>2</td><td>655</td><td>4421</td><td><math><mn>2,17</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup></math></td></tr>
+<tr><td>3</td><td>643</td><td>4504</td><td><math><mn>2,33</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup></math></td></tr>
+<tr><td>4</td><td>649</td><td>4462</td><td><math><mn>2,25</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup></math></td></tr>
+<tr><td>5</td><td>638</td><td>4539</td><td><math><mn>2,41</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup></math></td></tr>
+</table></div>
+<p>Mediile nu sunt trecute în PDF; calculate aici din tabel: <math><mi>T</mi><mo>≈</mo><mn>4428</mn><mtext> K</mtext></math> și <math><mi>R</mi><mo>≈</mo><mn>2,19</mn><mo>·</mo><msup><mn>10</mn><mn>7</mn></msup><msup><mtext> W/m</mtext><mn>2</mn></msup></math>.</p>
+<div class="lat"><table>
+<tr><th>Ce calculezi (cu <math><msub><mi>λ</mi><mi>m</mi></msub></math> în B2)</th><th>Formula de Excel</th></tr>
+<tr><td><math><mi>T</mi></math>, în C2</td><td><code>=0,2896E-2/(B2*1E-9)</code></td></tr>
+<tr><td><math><mi>R</mi></math></td><td><code>=5,6693E-8*C2^4</code></td></tr>
+<tr><td>media</td><td><code>=AVERAGE(C2:C6)</code></td></tr>
+</table></div>
+
+<h3>Varianta scurtă</h3>
+<p>PDF-ul nu are aici un calcul separat. Faci 2–3 citiri în loc de 5, apoi aceleași două formule și media.</p>
+<div class="greseala"><b>Greșeli frecvente.</b>
+<ul>
+<li>Uiți să treci nm în m.</li>
+<li>Uiți puterea a 4-a.</li>
+<li>Scrii W/m. În tabelul din prezentare unitatea apare „W/m”, dar corect este W/m².</li>
+</ul></div>
+<p>Emisivitatea se calculează cu <math><mi>ε</mi><mo>=</mo><msub><mi>R</mi><mrow><mtext>real</mtext></mrow></msub><mo lspace="0" rspace="0">/</mo><msub><mi>R</mi><mrow><mtext>corp negru</mtext></mrow></msub></math> și e mereu sub 1.</p>
+
+<h3>Ce te poate întreba</h3>
+<details><summary>La ce lungime de undă e roșul?</summary><p>În jur de <b>700 nm</b> (pe prezentare); banda roșie e cam 620–750 nm. Reține și: portocaliu 600, galben 580, verde 550, albastru 450–475, violet 400 nm.</p></details>
+<details><summary>Ce spune legea lui Wien?</summary><p><math><msub><mi>λ</mi><mi>m</mi></msub><mi>T</mi><mo>=</mo><mi>b</mi></math>, constant. Corp mai cald → maximul se mută spre lungimi de undă mai mici.</p></details>
+<details><summary>Ce spune legea Stefan–Boltzmann?</summary><p><math><mi>R</mi><mo>=</mo><mi>σ</mi><msup><mi>T</mi><mn>4</mn></msup></math>. Temperatura de 2 ori mai mare → radianța de 16 ori mai mare.</p></details>
+<details><summary>E reală temperatura de 4400 K?</summary><p>Nu chiar. Tungstenul se topește pe la 3700 K. Valoarea iese prea mare pentru că spectrometrul e mai puțin sensibil în infraroșu și filamentul nu e un corp negru perfect.</p></details>
+<details><summary>Ce face spectrometrul?</summary><p>Măsoară intensitatea luminii în funcție de lungimea de undă sau de frecvență.</p></details>
+</section>
+
+<section id="lab3-planck">
+<h2>Lab 3. Constanta lui Planck (câmp întârzietor)</h2>
+<p><b>Scop.</b> Pentru fiecare culoare găsești tensiunea inversă care oprește fotoelectronii. Panta dreptei <math><mi>e</mi><msub><mi>U</mi><mn>0</mn></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>ν</mi><mo stretchy="false">)</mo></math> este chiar <math><mi>h</mi></math>.</p>
+<svg viewBox="0 0 410 255" width="430" role="img" aria-label="Schema montajului: sursa S trimite lumină prin filtrul F spre celula fotoelectrică. Anodul A e legat prin galvanometrul G la cursorul potențiometrului R, catodul K la capătul cu plus al lui R. Voltmetrul V măsoară tensiunea dintre catod și cursor." fill="none" stroke="currentColor" stroke-width="2" font-size="15">
+<ellipse cx="115" cy="48" rx="82" ry="36"/><path d="M62 28q-20 20 0 40" stroke-width="3"/><circle cx="160" cy="48" r="8"/>
+<path d="M52 48H18v144h57M160 56v39M160 125v27h-55M75 152H18"/>
+<circle cx="160" cy="110" r="15"/><circle cx="90" cy="152" r="15"/>
+<path d="M130 152v26M125 170l5 9 5-9"/><path d="M75 182h110v20H75zM75 202v36h42M143 238h42v-36"/>
+<path d="M256 22h12v52h-12z"/><circle cx="335" cy="48" r="14"/>
+<path d="M319 48h-46M281 43l-9 5 9 5M253 48h-51M210 43l-9 5 9 5" stroke="var(--rosu)"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="78" y="53">K</text><text x="142" y="53">A</text><text x="160" y="115">G</text><text x="90" y="157">V</text><text x="100" y="197">R</text><text x="130" y="243">U</text><text x="86" y="232">+</text><text x="174" y="232">−</text><text x="262" y="94">filtru F</text><text x="335" y="84">sursa S</text></g>
+</svg>
+<svg viewBox="0 0 300 250" width="300" role="img" aria-label="Graficul e U0 după frecvență: o dreaptă care taie axa frecvenței în ν0, face cu ea unghiul alfa, iar prelungirea ei taie axa verticală la minus We." fill="none" stroke="currentColor" stroke-width="2" font-size="15">
+<path d="M50 240V22M45 32l5-10 5 10M50 160h225M265 155l10 5-10 5" stroke-width="1.5"/>
+<path d="M120 160L238 42" stroke="var(--rosu)"/><path d="M120 160l-70 70" stroke="var(--rosu)" stroke-dasharray="5 5"/><path d="M148 160a28 28 0 0 0-8-20" stroke-width="1.5"/>
+<g fill="var(--rosu)" stroke="none"><circle cx="170" cy="110" r="4.5"/><circle cx="194" cy="86" r="4.5"/><circle cx="222" cy="58" r="4.5"/></g>
+<g fill="currentColor" stroke="none"><text x="8" y="28">eU<tspan dy="4" font-size="11">0</tspan></text><text x="70" y="50">h = tg α</text><text x="156" y="152">α</text><text x="122" y="180">ν<tspan dy="4" font-size="11">0</tspan></text><text x="266" y="182">ν</text><text x="4" y="234">−W<tspan dy="4" font-size="11">e</tspan></text></g>
+</svg>
+
+<h3>Pașii (din îndrumar)</h3>
+<ol>
+<li><b>Zero:</b> acoperă celula cu hârtia neagră. Din potențiometrul R (și din reglajul fin al galvanometrului) adu acul la <b>0</b>.</li>
+<li>Pune în fața sursei un filtru cu <math><mi>λ</mi></math> cunoscut.</li>
+<li>Scoate hârtia neagră. Galvanometrul arată acum curent fotoelectric.</li>
+<li>Rotește <b>încet</b> potențiometrul până când acul revine <b>la 0</b>. În clipa aceea citește voltmetrul: aceasta e <math><msub><mi>U</mi><mn>0</mn></msub></math>.</li>
+<li>Schimbă filtrul și repetă. <span class="termen">⋆</span> Verifică zeroul înainte de fiecare filtru.</li>
+</ol>
+
+<h3>Tabelul și calculul</h3>
+<div class="lat"><table>
+<tr><th>Nr.</th><th><math><mi>λ</mi></math> (m)</th><th><math><mi>ν</mi><mo>=</mo><mi>c</mi><mo lspace="0" rspace="0">/</mo><mi>λ</mi></math> (Hz)</th><th><math><msub><mi>U</mi><mn>0</mn></msub></math> (V)</th><th><math><mi>e</mi><msub><mi>U</mi><mn>0</mn></msub></math> (J)</th></tr>
+<tr><td>1</td><td><math><mn>5,00</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></math></td><td><math><mn>6,000</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup></math></td><td>0,65</td><td><math><mn>1,040</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math></td></tr>
+<tr><td>2</td><td><math><mn>5,40</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></math></td><td><math><mn>5,556</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup></math></td><td>0,58</td><td><math><mn>0,928</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math></td></tr>
+<tr><td>3</td><td><math><mn>5,70</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></math></td><td><math><mn>5,263</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup></math></td><td>0,43</td><td><math><mn>0,688</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup></math></td></tr>
+</table></div>
+<p><b>Cu grafic, 3–4 filtre.</b> <code>=SLOPE(E2:E4;C2:C4)</code> dă <math><mi>h</mi><mo>=</mo><mn>4,59</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup><mtext> J·s</mtext></math> (tabelar <math><mn>6,63</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup></math>). Apoi:</p>
+<div class="formula"><math display="block"><msub><mi>W</mi><mi>e</mi></msub><mo>=</mo><mo form="prefix">−</mo><mtext>termen liber</mtext><mo>=</mo><mn>1,69</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mtext> J</mtext><mo>≈</mo><mn>1,06</mn><mtext> eV</mtext></math>
+<math display="block" style="margin-top:.8rem"><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>W</mi><mi>e</mi></msub></mrow><mrow><mi>h</mi></mrow></mfrac><mo>=</mo><mn>3,68</mn><mo>·</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup><mtext> Hz</mtext></math>
+<math display="block" style="margin-top:.8rem"><msub><mi>λ</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>c</mi><mi>h</mi></mrow><mrow><msub><mi>W</mi><mi>e</mi></msub></mrow></mfrac><mo>≈</mo><mn>816</mn><mtext> nm</mtext></math></div>
+<div class="lat"><table>
+<tr><th>Ce calculezi</th><th>Formula de Excel</th></tr>
+<tr><td><math><mi>ν</mi></math></td><td><code>=3E8/B2</code></td></tr>
+<tr><td><math><mi>e</mi><msub><mi>U</mi><mn>0</mn></msub></math></td><td><code>=D2*1,6E-19</code></td></tr>
+<tr><td><math><mi>h</mi></math></td><td><code>=SLOPE(E2:E4;C2:C4)</code></td></tr>
+<tr><td><math><msub><mi>W</mi><mi>e</mi></msub></math></td><td><code>=-INTERCEPT(E2:E4;C2:C4)</code></td></tr>
+<tr><td><math><msub><mi>λ</mi><mn>0</mn></msub></math></td><td><code>=3E8*h/We</code></td></tr>
+</table></div>
+
+<h3>Varianta scurtă: 2 filtre</h3>
+<p>Alege-le cât mai depărtate, aici 1 și 3:</p>
+<div class="formula"><math display="block"><mi>h</mi><mo>=</mo><mfrac><mrow><mi>e</mi><mo stretchy="false">(</mo><msub><mi>U</mi><mrow><mn>01</mn></mrow></msub><mo>−</mo><msub><mi>U</mi><mrow><mn>03</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>ν</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ν</mi><mn>3</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1,6</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>19</mn></mrow></msup><mo stretchy="false">(</mo><mn>0,65</mn><mo>−</mo><mn>0,43</mn><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>6,000</mn><mo>−</mo><mn>5,263</mn><mo stretchy="false">)</mo><mo>·</mo><msup><mn>10</mn><mrow><mn>14</mn></mrow></msup></mrow></mfrac><mo>=</mo><mn>4,78</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>34</mn></mrow></msup><mtext> J·s</mtext></math></div>
+<div class="greseala"><b>Greșeli frecvente.</b>
+<ul>
+<li>Nu faci zeroul pe întuneric.</li>
+<li>Rotești prea repede și treci de zero.</li>
+<li>Pui <math><mi>λ</mi></math> în loc de <math><mi>ν</mi></math> pe axa X.</li>
+<li>Pui <math><msub><mi>U</mi><mn>0</mn></msub></math> în loc de <math><mi>e</mi><msub><mi>U</mi><mn>0</mn></msub></math> pe Y: atunci panta e <math><mi>h</mi><mo lspace="0" rspace="0">/</mo><mi>e</mi></math>, nu <math><mi>h</mi></math>.</li>
+</ul></div>
+
+<h3>Ce te poate întreba</h3>
+<details><summary>Ce este U<sub>0</sub>?</summary><p>Tensiunea inversă la care curentul fotoelectric devine zero: <math><mi>e</mi><msub><mi>U</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math>.</p></details>
+<details><summary>Ce e frecvența de prag?</summary><p>Frecvența minimă la care metalul mai emite electroni: <math><msub><mi>ν</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mi>e</mi></msub><mo lspace="0" rspace="0">/</mo><mi>h</mi></math>.</p></details>
+<details><summary>Dacă pui o lumină mai puternică, se schimbă U<sub>0</sub>?</summary><p>Nu. Crește doar curentul (mai mulți electroni). <math><msub><mi>U</mi><mn>0</mn></msub></math> depinde de frecvență.</p></details>
+<details><summary>De ce iese h mai mic?</summary><p>Din cauza curentului fotoelectric parazit de pe anod și a potențialului de contact. În plus, filtrele sunt apropiate și punctele puține.</p></details>
+<details><summary>Dacă schimbi metalul catodului?</summary><p>Dreapta se mută paralel: aceeași pantă <math><mi>h</mi></math>, alt prag <math><msub><mi>ν</mi><mn>0</mn></msub></math>.</p></details>
+</section>
+
+<section id="lab4-seebeck">
+<h2>Lab 4. Efectul Seebeck: etalonarea termocuplului</h2>
+<p><b>Scop.</b> Măsori tensiunea unui termocuplu la mai multe temperaturi, la încălzire și la răcire, și scoți coeficientul Seebeck.</p>
+<svg viewBox="0 0 400 225" width="420" role="img" aria-label="În cuptorul A, alimentat la 220 V, stau vârfurile a două termocupluri: unul legat la aparatul B, care arată grade Celsius, celălalt la aparatul C, care arată milivolți." fill="none" stroke="currentColor" stroke-width="2" font-size="15">
+<path d="M110 85h165v125H110z" stroke="var(--linie)" stroke-width="7"/><path d="M68 140h38M68 154h38"/>
+<path d="M115 8h84v36h-84zM300 72h84v36h-84z"/>
+<path d="M150 44v112l8 12 8-12V44"/><path d="M212 156V40h140v32M228 156V56h104v16M212 156l8 12 8-12" stroke="var(--rosu)"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="157" y="31">B: °C</text><text x="342" y="95">C: mV</text><text x="36" y="152">220 V</text><text x="192" y="197">cuptor A</text></g>
+</svg>
+<ul>
+<li><b>B</b> arată temperatura cuptorului <math><msub><mi>T</mi><mn>2</mn></msub></math>, prin termocuplul etalon de tip K (cromel–alumel).</li>
+<li><b>C</b> arată tensiunea <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> a termocuplului necunoscut.</li>
+<li>Sudura rece a amândurora stă la temperatura camerei, <math><msub><mi>T</mi><mn>1</mn></msub></math>.</li>
+</ul>
+
+<h3>Pașii</h3>
+<ol>
+<li>Notează <b>temperatura camerei</b> de pe B, înainte de a porni ceva. La voi: 20 °C, cu <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>0</mn></math>.</li>
+<li>Pune milivoltmetrul C pe o scară potrivită (mV) și bagă cuptorul în priză.</li>
+<li>La fiecare treaptă de temperatură citește <b>în același moment</b> B și C. În îndrumar treapta e de 2 °C; voi ați mers din 15 în 15.</li>
+<li>La circa 80 °C scoate cuptorul din priză. Temperatura mai urcă puțin, e normal.</li>
+<li>Citește la fel în timpul răcirii, până pe la 40 °C.</li>
+<li><span class="termen">⋆</span> Nu atinge cuptorul și nu mișca termocuplurile între citiri.</li>
+</ol>
+
+<h3>Tabelul cu datele</h3>
+<div class="lat"><table>
+<tr><th colspan="6">La încălzire</th></tr>
+<tr><th scope="row"><math><msub><mi>T</mi><mn>2</mn></msub></math> (°C)</th><td>20</td><td>35</td><td>50</td><td>65</td><td>80</td></tr>
+<tr><th scope="row"><math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> (mV)</th><td>0</td><td>0,5</td><td>1,0</td><td>1,6</td><td>2,2</td></tr>
+<tr><th colspan="6">La răcire</th></tr>
+<tr><th scope="row"><math><msub><mi>T</mi><mn>2</mn></msub></math> (°C)</th><td>95</td><td>80</td><td>75</td><td>70</td><td>65</td></tr>
+<tr><th scope="row"><math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> (mV)</th><td>2,8</td><td>2,1</td><td>1,9</td><td>1,7</td><td>1,6</td></tr>
+</table></div>
+
+<h3>Coeficientul Seebeck, ca în îndrumar</h3>
+<p>Faci graficul <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> (Y) după <math><msub><mi>T</mi><mn>2</mn></msub></math> (X). Panta în mV/°C, înmulțită cu 1000, dă µV/K:</p>
+<div class="formula"><math display="block"><msub><mi>α</mi><mrow><mi>A</mi><mi>B</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>36,7</mn><mtext> µV/K (încălzire)</mtext></math>
+<math display="block" style="margin-top:.8rem"><msub><mi>α</mi><mrow><mi>A</mi><mi>B</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>41,1</mn><mtext> µV/K (răcire)</mtext></math>
+<math display="block" style="margin-top:.8rem"><msub><mover accent="true"><mrow><mi>α</mi></mrow><mo>¯</mo></mover><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>38,9</mn><mtext> µV/K</mtext></math></div>
+<p>Excel: <code>=SLOPE(U;T)*1000</code>. Verificare: tipul K are cam 41 µV/K, deci e un rezultat bun.</p>
+
+<h3>Ce temperatură este la 13,5 mV?</h3>
+<p>Aici se folosește graficul invers, <math><msub><mi>T</mi><mn>2</mn></msub></math> (Y) după <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> (X). Panta lui e în <b>°C/mV</b>: la voi <math><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mn>27,24</mn></math> și <math><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mn>24,33</mn></math>, media 25,785.</p>
+<div class="formula"><math display="block"><msub><mi>T</mi><mn>2</mn></msub><mo>=</mo><msub><mi>T</mi><mn>1</mn></msub><mo>+</mo><mi>k</mi><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mn>20</mn><mo>+</mo><mn>25,785</mn><mo>·</mo><mn>13,5</mn><mo>≈</mo><mn>368</mn><mtext> °C</mtext></math></div>
+<div class="greseala"><b>Atenție la 27240 și 24330.</b> În Excelul și referatul tău, aceste valori sunt trecute la <math><msub><mi>α</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math> cu unitatea µV/K, pentru că la laborator s-a folosit panta graficului <math><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></math>. Ele sunt de fapt °C/V (27,24 °C/mV). Legătura: <math><mi>α</mi><mo>=</mo><mn>1000</mn><mo lspace="0" rspace="0">/</mo><mi>k</mi><mo>=</mo><mn>1000</mn><mo lspace="0" rspace="0">/</mo><mn>27,24</mn><mo>=</mo><mn>36,7</mn><mtext> µV/K</mtext></math>. Dacă ți se cere „ca la laborator”, dă panta <math><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></math>, dar spune unitatea corectă.</div>
+<p><b>Adăugat față de PDF:</b> dacă refaci graficul invers din tabelul de mai sus, Excel îți dă 27,21 și 24,01 °C/mV, nu 27,24 și 24,33. Atunci media e 25,61, iar la 13,5 mV ies circa 366 °C. Nu te speria de diferență și spune din ce date ai scos panta.</p>
+
+<h3>Varianta scurtă: 3 citiri la încălzire</h3>
+<p>La 20, 50, 80 °C citești 0; 1,0; 2,2 mV:</p>
+<div class="formula"><math display="block"><mi>α</mi><mo>≈</mo><mfrac><mrow><mn>2,2</mn><mo>−</mo><mn>0</mn></mrow><mrow><mn>80</mn><mo>−</mo><mn>20</mn></mrow></mfrac><mo>·</mo><mn>1000</mn><mo>=</mo><mn>36,7</mn><mtext> µV/K</mtext></math></div>
+<div class="greseala"><b>Greșeli frecvente.</b> PDF-ul nu are aici o listă separată; acestea rezultă din pași și din avertisment.
+<ul>
+<li>Inversezi axele și dai panta <math><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></math> drept <math><msub><mi>α</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub></math>.</li>
+<li>Nu notezi temperatura camerei înainte de a porni cuptorul.</li>
+<li>Citești B și C în momente diferite.</li>
+</ul></div>
+
+<h3>Ce te poate întreba</h3>
+<details><summary>Ce este efectul Seebeck?</summary><p>Apare o tensiune într-un circuit din doi conductori diferiți, când sudurile lor au temperaturi diferite: <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo stretchy="false">(</mo><msub><mi>T</mi><mn>2</mn></msub><mo>−</mo><msub><mi>T</mi><mn>1</mn></msub><mo stretchy="false">)</mo></math>.</p></details>
+<details><summary>Dar Peltier și Thomson?</summary><p>Peltier: contactul dintre doi conductori se încălzește sau se răcește când trece curent. Thomson: un conductor cu capetele la temperaturi diferite, parcurs de curent, degajă sau absoarbe căldură în plus.</p></details>
+<details><summary>De ce diferă încălzirea de răcire?</summary><p>Inerție termică, iar sudura rece s-a încălzit și ea între timp.</p></details>
+<details><summary>Cum îmbunătățești metoda?</summary><p>Ții sudura rece în apă cu gheață, la 0 °C constant.</p></details>
+<details><summary>Ce e curba de etalonare?</summary><p>Graficul <math><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mn>2</mn></msub><mo stretchy="false">)</mo></math>, cu sudura rece la temperatură constantă.</p></details>
+</section>
+
+<section id="lab5-difractie">
+<h2>Lab 5. Rețeaua de difracție</h2>
+<p><b>Scop.</b> Cu filtre de <math><mi>λ</mi></math> cunoscută afli câte trăsături pe mm are rețeaua. Apoi, cu rețeaua cunoscută, afli <math><mi>λ</mi></math> laserului.</p>
+<svg viewBox="0 0 600 225" width="630" role="img" aria-label="Lumina trece de la sursă prin filtru și prin rețea. Pe ecran, la distanța a de rețea, apar maximul central și câte un maxim de ordin 1 de fiecare parte, la distanța b de centru." fill="none" stroke="currentColor" stroke-width="2" font-size="15">
+<circle cx="28" cy="100" r="14"/><path d="M92 72h9v56h-9z"/><path d="M185 62v76" stroke-width="3" stroke-dasharray="4 3"/><path d="M410 8v182" stroke-width="3"/>
+<path d="M44 100h45M81 95l9 5-9 5M103 100h78M173 95l9 5-9 5M185 100L410 30M185 100h225M185 100l225 70" stroke="var(--rosu)"/>
+<path d="M250 100a65 65 0 0 0-3-19" stroke-width="1.5"/>
+<path d="M426 34v62M422 42l4-9 4 9M422 88l4 9 4-9M187 186h217M196 182l-9 4 9 4M396 182l9 4-9 4" stroke-width="1.5"/>
+<g fill="var(--rosu)" stroke="none"><circle cx="410" cy="30" r="5"/><circle cx="410" cy="100" r="6"/><circle cx="410" cy="170" r="5"/></g>
+<g fill="currentColor" stroke="none"><text x="438" y="24">maxim de ordin 1</text><text x="434" y="70">b</text><text x="438" y="105">maxim central, k = 0</text><text x="438" y="175">maxim de ordin 1</text><text x="258" y="94">α</text><g text-anchor="middle"><text x="28" y="134">sursă</text><text x="97" y="148">filtru</text><text x="185" y="158">rețea</text><text x="295" y="206">a</text><text x="410" y="210">ecran</text></g></g>
+</svg>
+
+<h3>Pașii</h3>
+<ol>
+<li>Așază pe bancul optic, în ordine: sursa, suportul cu filtru, rețeaua, ecranul. Aprinde sursa.</li>
+<li>Fără filtru vezi pe ecran spectrul luminii albe. Roșul e cel mai depărtat de centru.</li>
+<li>Pune un filtru. Rămân maximul central și maximele laterale, de aceeași culoare.</li>
+<li>Măsoară cu rigla <math><mi>b</mi></math>: de la mijlocul maximului central la mijlocul primului maxim lateral. <span class="termen">⋆</span> Mai precis: măsoară între maximele din stânga și din dreapta și împarte la 2.</li>
+<li>Citește <math><mi>a</mi></math> pe rigla bancului optic: distanța de la <b>rețea</b> (nu de la sursă) la ecran.</li>
+<li><math><mi>λ</mi></math> a filtrului se ia cu spectrometrul sau e dată.</li>
+<li>Înlocuiește sursa cu laserul și măsoară din nou <math><mi>a</mi></math> și <math><mi>b</mi></math>. <span class="termen">⋆</span> Nu te uita în fascicul.</li>
+</ol>
+
+<h3>Calculul, totul în mm</h3>
+<p>Filtrul albastru: <math><mi>λ</mi><mo>=</mo><mn>510</mn><mtext> nm</mtext><mo>=</mo><mn>510</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext> mm</mtext></math>, <math><mi>a</mi><mo>=</mo><mn>109</mn><mtext> mm</mtext></math>, <math><mi>b</mi><mo>=</mo><mn>31</mn><mtext> mm</mtext></math>:</p>
+<div class="formula"><math display="block"><mi>N</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mi>λ</mi><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>31</mn></mrow><mrow><mn>510</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>·</mo><mn>109</mn></mrow></mfrac><mo>=</mo><mn>557,7</mn><mtext>/mm</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>d</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>N</mi></mrow></mfrac><mo>=</mo><mn>1,79</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mtext> mm</mtext><mo>=</mo><mn>1,79</mn><mtext> µm</mtext></math></div>
+<div class="lat"><table>
+<tr><th>Filtru</th><th><math><mi>λ</mi></math> (nm)</th><th><math><mi>a</mi></math> (cm)</th><th><math><mi>b</mi></math> (cm)</th><th><math><mi>N</mi></math> (<math><msup><mtext>mm</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>)</th><th><math><mi>d</mi></math> (mm)</th></tr>
+<tr><td>Albastru</td><td>510</td><td>10,9</td><td>3,1</td><td>557,7</td><td><math><mn>1,793</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
+<tr><td>Verde</td><td>550</td><td>13,5</td><td>2,6</td><td>350,2</td><td><math><mn>2,856</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
+<tr><td>Galben</td><td>585</td><td>10,0</td><td>3,3</td><td>564,1</td><td><math><mn>1,773</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
+<tr><td>Roșu</td><td>650</td><td>14,6</td><td>5,1</td><td>537,4</td><td><math><mn>1,861</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
+<tr><th scope="row" colspan="4">Media</th><td>502,3</td><td><math><mn>2,071</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math></td></tr>
+</table></div>
+<p>Laserul (<math><mi>a</mi><mo>=</mo><mn>130</mn><mtext> mm</mtext></math>, <math><mi>b</mi><mo>=</mo><mn>43</mn><mtext> mm</mtext></math>) iese roșu:</p>
+<div class="formula"><math display="block"><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>b</mi></mrow><mrow><mover accent="true"><mrow><mi>N</mi></mrow><mo>¯</mo></mover><mi>a</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>43</mn></mrow><mrow><mn>502,3</mn><mo>·</mo><mn>130</mn></mrow></mfrac><mo>=</mo><mn>6,585</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mtext> mm</mtext><mo>=</mo><mn>658,5</mn><mtext> nm</mtext></math></div>
+<div class="lat"><table>
+<tr><th>Ce calculezi (<math><mi>λ</mi></math> în C2 în nm, <math><mi>a</mi></math> în D2 și <math><mi>b</mi></math> în E2 în cm)</th><th>Formula de Excel</th></tr>
+<tr><td><math><mi>N</mi></math>, în F2</td><td><code>=E2*10/(D2*10*C2*1E-6)</code></td></tr>
+<tr><td><math><mi>d</mi></math></td><td><code>=1/F2</code></td></tr>
+<tr><td><math><mi>λ</mi></math> laser, în nm</td><td><code>=E6/(D6*N_mediu)*1E6</code></td></tr>
+</table></div>
+
+<h3>Varianta scurtă</h3>
+<p>Un filtru (sau două) pentru <math><mi>N</mi></math>, apoi laserul. Ajung 2–3 perechi <math><mo stretchy="false">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false">)</mo></math>.</p>
+<div class="greseala"><b>Greșeli frecvente.</b>
+<ul>
+<li>Amesteci nm cu cm. Treci tot în mm.</li>
+<li>Măsori <math><mi>b</mi></math> între cele două maxime laterale și uiți să împarți la 2.</li>
+<li>Iei maximul de ordinul 2 în loc de 1.</li>
+</ul></div>
+<div class="retine"><p>Verificare: <math><mi>N</mi></math> trebuie să iasă cam la fel la toate filtrele. La voi verdele (350) e mult diferit de restul, deci acolo <math><mi>a</mi></math> sau <math><mi>b</mi></math> a fost cel mai probabil citit greșit.</p></div>
+
+<h3>Ce te poate întreba</h3>
+<details><summary>Ce e constanta rețelei?</summary><p>Distanța dintre două fante vecine, <math><mi>d</mi><mo>=</mo><msub><mi>l</mi><mi>f</mi></msub><mo>+</mo><msub><mi>l</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn><mo lspace="0" rspace="0">/</mo><mi>N</mi></math>.</p></details>
+<details><summary>Condiția de maxim?</summary><p><math><mi>d</mi><mspace width=".17em"/><mi>sin</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi><mo>=</mo><mi>k</mi><mi>λ</mi></math>. Pentru <math><mi>k</mi><mo>=</mo><mn>1</mn></math> și unghi mic, <math><mi>sin</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi><mo>≈</mo><mi>tg</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi><mo>=</mo><mi>b</mi><mo lspace="0" rspace="0">/</mo><mi>a</mi></math>, de unde <math><mi>N</mi><mo>=</mo><mi>b</mi><mo lspace="0" rspace="0">/</mo><mo stretchy="false">(</mo><mi>λ</mi><mi>a</mi><mo stretchy="false">)</mo></math>.</p></details>
+<details><summary>Care culoare e deviată cel mai mult?</summary><p>Roșul, pentru că are <math><mi>λ</mi></math> cea mai mare.</p></details>
+<details><summary>400 de trăsături/mm: cât e d?</summary><p><math><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>400</mn><mo>=</mo><mn>0,0025</mn><mtext> mm</mtext><mo>=</mo><mn>2,5</mn><mtext> µm</mtext></math>.</p></details>
+<details><summary>Ce e difracția?</summary><p>Ocolirea marginilor unui obstacol sau răspândirea undei la trecerea printr-o deschidere îngustă.</p></details>
+
+<h3>Problemele din îndrumar</h3>
+<p>Pot apărea la grilă sau la oral. Încearcă-le înainte să deschizi rezolvarea.</p>
+<details><summary>1. Rețea cu 4000 trăsături/cm, maxim de ordinul 2 la 30°. Cât e λ?</summary>
+<div class="formula"><math display="block"><mi>d</mi><mo>=</mo><mn>2,5</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext> m</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>λ</mi><mo>=</mo><mfrac><mrow><mi>d</mi><mspace width=".17em"/><mi>sin</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi></mrow><mrow><mi>k</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2,5</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo>·</mo><mn>0,5</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>625</mn><mtext> nm</mtext><mo>=</mo><mn>6250</mn><mtext> Å</mtext></math></div></details>
+<details><summary>2. λ = 2,5 · 10<sup>−7</sup> m, 10 000 trăsături/cm, ordinul 2. Cât e α?</summary>
+<div class="formula"><math display="block"><mi>d</mi><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext> m</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>sin</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>λ</mi></mrow><mrow><mi>d</mi></mrow></mfrac><mo>=</mo><mn>0,5</mn><mo>⇒</mo><mi>α</mi><mo>=</mo><mn>30</mn><mo lspace="0" rspace="0">°</mo></math></div></details>
+<details><summary>3. λ = 5 · 10<sup>−7</sup> m, ecran la 2 m, maximul de ordinul 3 la 150 cm. Cât e d?</summary>
+<p>Unghiul e mare, deci nu mai merge aproximarea cu tangenta:</p>
+<div class="formula"><math display="block"><mi>sin</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi><mo>=</mo><mfrac><mrow><mn>1,5</mn></mrow><mrow><msqrt><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1,5</mn><mn>2</mn></msup></mrow></msqrt></mrow></mfrac><mo>=</mo><mn>0,6</mn></math>
+<math display="block" style="margin-top:.8rem"><mi>d</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>λ</mi></mrow><mrow><mi>sin</mi><mo>⁡</mo><mspace width=".17em"/><mi>α</mi></mrow></mfrac><mo>=</mo><mn>2,5</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext> m</mtext></math></div></details>
+<details><summary>4. λ = 500 nm, ordinul 4 la 30°. Câte trăsături pe mm are rețeaua?</summary>
+<div class="formula"><math display="block"><mi>d</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mo>·</mo><mn>5</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>7</mn></mrow></msup></mrow><mrow><mn>0,5</mn></mrow></mfrac><mo>=</mo><mn>4</mn><mo>·</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mtext> m</mtext></math>
+<math display="block" style="margin-top:.8rem"><mi>N</mi><mo>=</mo><mn>250</mn><mtext> trăsături/mm</mtext></math></div></details>
+</section>
+
+<section id="lab6-gamma">
+<h2>Lab 6. Atenuarea radiației gamma (simulatorul Radiation Lab)</h2>
+<p><b>Scop.</b> Numeri impulsurile la contorul Geiger–Müller pentru plăci de grosimi diferite și scoți coeficientul de atenuare <math><mi>μ</mi></math>.</p>
+<svg viewBox="0 0 500 325" width="600" role="img" aria-label="Schița simulatorului: în stânga butoanele View (8) și Save (9); pe masă Activity Meter și Event Counter cu butoanele de pornire (1), butonul reset counter (6) și afișajul (7); sursa Ba-133 (2), placa (5) și detectorul (3); dedesubt cutiile cu surse și tava cu plăci (4)." fill="none" stroke="currentColor" stroke-width="2" font-size="14">
+<path d="M10 44h64v26H10zM10 78h64v26H10zM130 30h105v95H130zM255 30h210v95H255zM275 50h170v36H275z"/>
+<path d="M128 180h-34v34h34zM150 205v28M190 187h90v18h-90zM280 196h210" /><path d="M10 250h72v36H10zM92 250h72v36H92zM174 250h80v36h-80zM290 240h195v62H290z"/>
+<path d="M310 250v36" stroke-width="1.5"/><path d="M334 250v36" stroke-width="2.5"/><path d="M358 250v36" stroke-width="3.5"/><path d="M382 250v36" stroke-width="4.5"/><path d="M406 250v36" stroke-width="5.5"/><path d="M430 250v36" stroke-width="6.5"/>
+<g fill="currentColor" stroke="none" text-anchor="middle"><text x="42" y="62">View</text><text x="42" y="96">Save</text><text x="182" y="22">Activity Meter</text><text x="360" y="22">Event Counter</text><text x="182" y="80">cps</text><text x="360" y="74">0</text><text x="235" y="180">detector</text><text x="108" y="232">sursa</text><text x="46" y="273">Am-241</text><text x="128" y="273">Sr-90</text><text x="214" y="273">Ba-133</text><text x="387" y="319">tava cu plăci (mixed)</text><text x="163" y="118">pornit</text><text x="303" y="118">pornit</text><text x="425" y="118">reset</text><text x="165" y="172">placa</text></g>
+<circle cx="88" cy="57" r="11" fill="var(--rosu)" stroke="none"/><text x="88" y="62" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">8</text><circle cx="88" cy="91" r="11" fill="var(--rosu)" stroke="none"/><text x="88" y="96" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">9</text><circle cx="163" cy="138" r="11" fill="var(--rosu)" stroke="none"/><text x="163" y="143" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">1</text><circle cx="303" cy="138" r="11" fill="var(--rosu)" stroke="none"/><text x="303" y="143" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">1</text><circle cx="425" cy="138" r="11" fill="var(--rosu)" stroke="none"/><text x="425" y="143" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">6</text><circle cx="478" cy="75" r="11" fill="var(--rosu)" stroke="none"/><text x="478" y="80" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">7</text><circle cx="150" cy="190" r="11" fill="var(--rosu)" stroke="none"/><text x="150" y="195" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">5</text><circle cx="108" cy="170" r="11" fill="var(--rosu)" stroke="none"/><text x="108" y="175" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">2</text><circle cx="262" cy="214" r="11" fill="var(--rosu)" stroke="none"/><text x="262" y="219" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">3</text><circle cx="268" cy="268" r="11" fill="var(--rosu)" stroke="none"/><text x="268" y="273" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">2</text><circle cx="420" cy="232" r="11" fill="var(--rosu)" stroke="none"/><text x="420" y="237" fill="var(--foaie)" stroke="none" text-anchor="middle" font-weight="700">4</text>
+</svg>
+<p>Schiță a ecranului; numerele roșii sunt pașii de mai jos. <a href="../Fizica2_partea_practica_laboratoare.pdf#page=8">Captura reală e la pagina 8 din PDF</a>.</p>
+
+<h3>Pașii (după filmarea din prezentare)</h3>
+<ol>
+<li>Pornește ambele aparate: butonul <b>roșu</b> de pe <i>Activity Meter</i> și cel de pe <i>Event Counter</i>. Se aprind becurile verzi. Pe ecran apare <code>Pd=0950</code>, apoi 0.</li>
+<li>Clic pe cutia sursei <b>Ba-133</b> (gamma). Sursa apare pe masă. Am-241 e alfa, Sr-90 e beta: nu acestea.</li>
+<li>Trage detectorul (tubul GM) la distanța dorită. Distanța apare când ții mouse-ul pe el. <b>Nu o mai schimba</b> până la final (la voi 28 cm).</li>
+<li>Clic pe eticheta tăvii (<i>mixed</i>) → alege tava: <i>aluminium</i>, <i>copper</i> sau <i>lead</i>.</li>
+<li>Prima măsurătoare o faci <b>fără placă</b> (<math><mi>x</mi><mo>=</mo><mn>0</mn></math>). Apoi pui pe rând câte o placă între sursă și detector.</li>
+<li>Butonul negru din dreapta, <b>reset counter</b>, pornește numărarea. Așteaptă să se termine cele 10 s (becul roșu se reaprinde, numărul stă pe loc).</li>
+<li>Citește numărul de impulsuri <math><mi>C</mi></math>. Schimbă placa și apasă iar <i>reset counter</i>.</li>
+<li><b>View</b> îți arată tabelul cu toate măsurătorile: material, grosime (mm), distanță, durată, impulsuri.</li>
+<li><b>Save</b> îl salvează ca <code>.csv</code>, pe care îl deschizi direct în Excel.</li>
+</ol>
+
+<h3>Tabelul și prelucrarea</h3>
+<div class="lat"><table>
+<tr><th scope="row"><math><mi>x</mi></math> (mm)</th><th>0</th><th>0,5</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+<tr><th scope="row">Aluminiu</th><td>675</td><td>669</td><td>603</td><td>594</td><td>620</td><td>538</td><td>471</td><td>431</td><td>426</td></tr>
+<tr><th scope="row">Cupru</th><td>655</td><td>593</td><td>556</td><td>482</td><td>470</td><td>370</td><td>319</td><td>271</td><td>222</td></tr>
+<tr><th scope="row">Plumb</th><td>637</td><td>563</td><td>558</td><td>431</td><td>388</td><td>330</td><td>240</td><td>162</td><td>120</td></tr>
+</table></div>
+<p>Grafic <math><mi>C</mi></math> după <math><mi>x</mi></math> → linie de tendință <b>exponențială</b> → ecuația are forma <math><mi>C</mi><mo>=</mo><msub><mi>C</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>μ</mi><mi>x</mi></mrow></msup></math>. Numărul din exponent este <math><mi>μ</mi></math>.</p>
+<div class="lat"><table>
+<tr><th>Material</th><th>Ecuația</th><th><math><mi>μ</mi></math> (<math><msup><mtext>mm</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></math>)</th><th><math><msup><mi>R</mi><mn>2</mn></msup></math></th><th><math><mi>x</mi></math> pentru 99,99 %</th></tr>
+<tr><td>Aluminiu</td><td><math><mn>666,4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,05</mn><mi>x</mi></mrow></msup></math></td><td>0,050</td><td>0,937</td><td>184,2 mm</td></tr>
+<tr><td>Cupru</td><td><math><mn>619,1</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,106</mn><mi>x</mi></mrow></msup></math></td><td>0,106</td><td>0,985</td><td>86,9 mm</td></tr>
+<tr><td>Plumb</td><td><math><mn>631,8</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>0,166</mn><mi>x</mi></mrow></msup></math></td><td>0,166</td><td>0,997</td><td>55,5 mm</td></tr>
+</table></div>
+
+<h3>Grosimea care oprește 99,99 %</h3>
+<p>„Absoarbe 99,99 %” înseamnă că trece 0,0001 din radiație:</p>
+<div class="formula"><math display="block"><mfrac><mrow><mi>I</mi></mrow><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow></mfrac><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>μ</mi><mi>x</mi></mrow></msup><mo>=</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>⇒</mo><mi>x</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mspace width=".17em"/><msup><mn>10</mn><mn>4</mn></msup></mrow><mrow><mi>μ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>9,21</mn></mrow><mrow><mi>μ</mi></mrow></mfrac></math>
+<math display="block" style="margin-top:.8rem"><mtext>Al: </mtext><mi>x</mi><mo>=</mo><mfrac><mrow><mn>9,21</mn></mrow><mrow><mn>0,05</mn></mrow></mfrac><mo>=</mo><mn>184,2</mn><mtext> mm</mtext></math></div>
+<p>Pentru alt procent schimbi doar numărătorul:</p>
+<div class="lat"><table>
+<tr><th scope="row">Procent absorbit</th><td>99,99 %</td><td>99 %</td><td>90 %</td><td>70 %</td><td>50 %</td></tr>
+<tr><th scope="row"><math><mi>x</mi></math></th><td><math><mn>9,21</mn><mo lspace="0" rspace="0">/</mo><mi>μ</mi></math></td><td><math><mn>4,605</mn><mo lspace="0" rspace="0">/</mo><mi>μ</mi></math></td><td><math><mn>2,303</mn><mo lspace="0" rspace="0">/</mo><mi>μ</mi></math></td><td><math><mn>1,204</mn><mo lspace="0" rspace="0">/</mo><mi>μ</mi></math></td><td><math><mn>0,693</mn><mo lspace="0" rspace="0">/</mo><mi>μ</mi></math></td></tr>
+</table></div>
+<h3>Excel fără grafic</h3>
+<div class="lat"><table>
+<tr><th>Ce calculezi</th><th>Formula de Excel</th></tr>
+<tr><td>coloana ajutătoare</td><td><code>=LN(B2)</code></td></tr>
+<tr><td><math><mi>μ</mi></math></td><td><code>=-SLOPE(LN(C);x)</code>, unde LN(C) e coloana ajutătoare</td></tr>
+<tr><td><math><mi>x</mi></math> pentru 99,99 %</td><td><code>=LN(10000)/mu</code></td></tr>
+</table></div>
+
+<h3>Varianta scurtă</h3>
+<p>Un singur material și 5 grosimi: 0, 1, 3, 6, 10 mm. Minimum două puncte; pentru plumb, la 0 și 10 mm:</p>
+<div class="formula"><math display="block"><mi>μ</mi><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo lspace="0" rspace="0">/</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>637</mn><mo lspace="0" rspace="0">/</mo><mn>120</mn><mo stretchy="false">)</mo></mrow><mrow><mn>10</mn></mrow></mfrac><mo>=</mo><mn>0,167</mn><mtext>/mm</mtext></math></div>
+
+<h3>Experimentul 2: timpul de înjumătățire al protactiniului</h3>
+<ol>
+<li>Alegi sursa de protactiniu (eprubeta, clic pe cheie → <i>Choose a Radioactive Source</i>) și notezi din când în când timpul <math><msub><mi>t</mi><mi>i</mi></msub></math> și numărul de impulsuri <math><msub><mi>N</mi><mi>i</mi></msub></math>.</li>
+<li>Alegi un <math><msub><mi>N</mi><mn>0</mn></msub></math> între 200 000 și 300 000. Coloană nouă: <code>=LN(N0-Ni)</code>. Grafic după <math><msub><mi>t</mi><mi>i</mi></msub></math>, linie de tendință liniară.</li>
+<li>Modifici <math><msub><mi>N</mi><mn>0</mn></msub></math> până când <math><msup><mi>R</mi><mn>2</mn></msup></math> e cât mai aproape de 1. Panta este <math><mo form="prefix">−</mo><mi>λ</mi></math>, iar <math><msub><mi>T</mi><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msub><mo>=</mo><mi>ln</mi><mo>⁡</mo><mspace width=".17em"/><mn>2</mn><mo lspace="0" rspace="0">/</mo><mi>λ</mi></math>.</li>
+</ol>
+<p>Exemplul din prezentare:</p>
+<div class="formula"><math display="block"><mi>y</mi><mo>=</mo><mo form="prefix">−</mo><mn>0,0109</mn><mi>x</mi><mo>+</mo><mn>12,419</mn><mo>⇒</mo><mi>λ</mi><mo>=</mo><mn>0,0109</mn><mtext>/s</mtext></math>
+<math display="block" style="margin-top:.8rem"><msub><mi>T</mi><mrow><mn>1</mn><mo lspace="0" rspace="0">/</mo><mn>2</mn></mrow></msub><mo>=</mo><mfrac><mrow><mn>0,693</mn></mrow><mrow><mn>0,0109</mn></mrow></mfrac><mo>≈</mo><mn>63,6</mn><mtext> s</mtext></math></div>
+<div class="greseala"><b>Greșeli frecvente.</b>
+<ul>
+<li>Pui linie de tendință liniară la <math><mi>C</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></math>.</li>
+<li>Muți detectorul între măsurători.</li>
+<li>Folosești ln(0,9999) în loc de ln(0,0001).</li>
+<li>Citești contorul înainte să se termine cele 10 s.</li>
+</ul></div>
+<p>Sursa se numește Ba-133 pe cutie, dar tabelul programului scrie Ba-131: e același lucru, o scăpare a simulatorului.</p>
+
+<h3>Ce te poate întreba</h3>
+<details><summary>Ce este μ?</summary><p>Inversul grosimii după care intensitatea scade de <math><mi>e</mi></math> ori. Depinde de material și de energia radiației.</p></details>
+<details><summary>Cum funcționează contorul Geiger–Müller?</summary><p>Tub cu gaz la presiune joasă, cu un fir (anod) la tensiune înaltă. Radiația ionizează gazul, electronii produc o avalanșă, iar fiecare avalanșă dă un impuls numărat.</p></details>
+<details><summary>Care material protejează cel mai bine?</summary><p>Plumbul: densitate și număr atomic mari.</p></details>
+<details><summary>De ce nu stau punctele perfect pe curbă?</summary><p>Dezintegrarea e aleatoare. La 600 de impulsuri fluctuația normală e cam <math><msqrt><mrow><mn>600</mn></mrow></msqrt><mo>≈</mo><mn>25</mn></math>.</p></details>
+<details><summary>Ce tipuri de radiații știi?</summary><p>Alfa (oprită de o foaie de hârtie), beta (oprită de câțiva mm de aluminiu), gamma (cea mai pătrunzătoare).</p></details>
+</section>
+</main>
+<script src="site.js"></script>
+</body>
+</html>

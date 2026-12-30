@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ro"><head>
+<meta charset="utf-8"><title>Grile SOC</title>
+<meta name="claude:search" content="Site de exersat pentru testul Moodle de la SOC (Structura și Organizarea Calculatoarelor): 249 de grile cu un singur răspuns corect, cu scheme și explicații. Are testul din ianuarie 2026, simulare de examen cu 20 sau 30 de întrebări și învățare pe capitole. Quiz de tip Moodle, în română.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#24211e);--ink:light-dark(#161412,#f1ede7);--mut:light-dark(#5d5751,#b3aba2);--line:light-dark(#cfc9c1,#433e39);--brick:light-dark(#b52f18,#ff8a72);--brickbg:light-dark(#fbe3dd,#4a211a);--ok:light-dark(#17683a,#7ad49b);--okbg:light-dark(#dcf1e3,#173a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}p{margin:0}code,pre{font:14px/1.5 ui-monospace,Consolas,monospace}code{overflow-wrap:anywhere}
+main{max-width:980px;margin:0 auto;padding:28px 16px 96px}
+button{font:inherit;font-weight:700;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:8px 18px;cursor:pointer}
+button.p{background:var(--ink);color:var(--bg)}button:hover{opacity:.85}button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.mut{color:var(--mut)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.top h1{font-size:clamp(34px,7vw,52px)}
+.go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}.go>div{background:var(--pan);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:start}.go h2{font-size:22px}.go p{flex:1}
+.go .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.seg button{border:0;border-radius:0;padding:8px 14px}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.caps{background:var(--pan);border-radius:8px;padding:20px}.caps h2{font-size:22px;margin-bottom:6px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:6px 18px;align-items:center;border-top:1px solid var(--line);padding:12px 0}.cap b{display:block}.cap small{font-size:14px;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;display:flex}.bar i{background:var(--ok)}.bar i+i{background:var(--brick)}
+.foot{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}.foot button{min-height:44px;font-size:14px;border-color:var(--line)}
+@media(max-width:640px){.go{grid-template-columns:1fr}.cap{grid-template-columns:minmax(0,1fr) auto}.cap .pr{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="home">
+<div class="top"><div><h1>Grile SOC</h1><p class="mut" id="sum">Test Moodle: un singur răspuns corect, 60% din nota la examen.</p></div><button id="cont" hidden>Continuă de unde ai rămas</button></div>
+<div class="go">
+<div><h2>Testul din 23.01.2026</h2><p>Cele 20 de întrebări care au picat, în ordinea de la examen.</p><button class="p" id="real">Începe testul</button></div>
+<div><h2>Simulare de examen</h2><p>Întrebări amestecate, cu ponderea pe capitole din ianuarie. Nota apare la final.</p><div class="row"><button class="p" id="sim">Începe simularea</button><span class="seg" role="group" aria-label="Număr de întrebări"><button data-n="20" aria-pressed="true">20</button><button data-n="30" aria-pressed="false">30</button></span></div></div>
+</div>
+<div class="caps"><h2>Învață pe capitole</h2><p class="mut">Răspunsul și explicația apar imediat. Întâi vin cele greșite și cele nevăzute.</p><div id="caps"></div>
+<div class="foot"><button id="wrong">Repetă greșelile</button><button id="all">Toate capitolele</button><button id="reset">Șterge progresul</button></div></div>
+</section>
+<style>
+.qh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.qh h1{font-size:26px}
+.q{background:var(--pan);border-radius:8px;padding:20px;margin-bottom:14px;scroll-margin-top:80px}.q .m{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:8px;align-items:center}.tag{background:var(--ink);color:var(--bg);border-radius:4px;padding:1px 8px;font-weight:700}
+.q .t{font-size:18px;font-weight:500;margin-bottom:14px}.q pre{background:var(--bg);border-radius:6px;padding:12px 14px;margin:0 0 14px;overflow-x:auto;white-space:pre}.q .fm{background:var(--bg);border-radius:6px;padding:12px 14px;margin-bottom:14px;font-weight:500}
+.im{display:block;width:100%;border:0;background:#fff;padding:10px;border-radius:6px;margin-bottom:14px;cursor:zoom-in}.im img{display:block;max-width:100%;max-height:520px;margin:0 auto}
+.fmt{display:flex;margin-bottom:14px;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;max-width:620px}.fmt span{flex:1;text-align:center;padding:9px 4px;border-left:1.5px solid var(--ink)}.fmt span:first-child{border:0}.fmt .hl{background:var(--ink);color:var(--bg);font-weight:700;flex:1.5}
+.o{display:grid;gap:6px;border:0;padding:0;margin:0}.o label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer}.o label:hover{border-color:var(--mut)}.o input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--ink)}.o label:has(:checked){border-color:var(--ink)}
+.o .good{background:var(--okbg);border-color:var(--ok)!important}.o .bad{background:var(--brickbg);border-color:var(--brick)!important}.lk label{cursor:default}
+.e{scroll-margin-bottom:84px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.e b.g{color:var(--ok)}.e b.r{color:var(--brick)}.e small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.nav{position:sticky;bottom:0;background:var(--bg);border-top:1.5px solid var(--ink);padding:10px 0;display:flex;gap:12px;align-items:center;justify-content:space-between}.nums{display:flex;gap:4px;overflow-x:auto;padding:3px}.nums a{flex:none;width:32px;height:36px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:5px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}.nums .d{background:var(--ink);color:var(--bg);border-color:var(--ink)}.nums .g{background:var(--ok);border-color:var(--ok);color:var(--bg)}.nums .r{background:var(--brick);border-color:var(--brick);color:var(--bg)}.nav button{flex:none}
+.res{background:var(--ink);color:var(--bg);border-radius:8px;padding:22px;margin-bottom:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center}.res strong{font-size:54px;line-height:1}.res ul{list-style:none;margin:0;padding:0;display:flex;gap:4px 18px;flex-wrap:wrap}.res button{color:var(--bg);border-color:var(--bg)}.res .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+dialog{max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;margin:0;border:0;padding:0;background:#fff;color:#111}dialog div{overflow:auto;height:100%;padding:60px 12px 12px}dialog img{display:block;margin:0 auto;min-width:760px;max-width:1100px;width:96%}dialog button{position:fixed;top:8px;right:12px;background:#111;color:#fff;border-color:#111}
+@media(max-width:560px){.q{padding:16px 14px}.res{grid-template-columns:1fr}.fmt{font-size:14px}}
+</style>
+<section id="quiz" hidden><div class="qh"><h1 id="qt"></h1><button id="back">Înapoi la început</button></div><div id="res"></div><div id="qs"></div><div class="nav" id="nav"></div></section>
+</main><dialog id="zoom" aria-label="Schema mărită"><button id="zx">Închide</button><div><img alt="Schema mărită"></div></dialog>
+<script src="q26.js"></script><script src="qnoi.js"></script>
+<script>
+{const $=i=>document.getElementById(i),A=[...Q26,...QN],M=Object.fromEntries(A.map(q=>[q.id,q]));
+const CN={1:'Introducere, performanță, RISC și CISC',2:'Setul de instrucțiuni MIPS32',3:'Procesorul și pipeline-ul',4:'Memoria: cache, virtuală, TLB',5:'Paralelism la nivelul instrucțiunilor, Tomasulo',6:'VMIPS, SIMD și GPU'};
+const IN={};Q26.forEach(q=>IN[q.c]=(IN[q.c]||0)+1);
+// Ponderea simulării: ca în ianuarie 2026, plus câte o întrebare din capitolele 5 și 6.
+const W={20:{1:4,2:4,3:6,4:4,5:1,6:1},30:{1:6,2:7,3:8,4:6,5:2,6:1}};
+let D={s:null,st:{}},size=20;
+try{const x=JSON.parse(localStorage.getItem('soc-grile'));if(x&&x.st)D=x}catch(e){}
+const save=()=>{try{localStorage.setItem('soc-grile',JSON.stringify(D))}catch(e){}self.claude?.hot?.snapshot?.(()=>D)};
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rec=(id,ok)=>{const t=D.st[id]||[0,0,0];t[ok?0:1]++;t[2]=ok?1:-1;D.st[id]=t};
+const last=id=>(D.st[id]||[0,0,0])[2];
+function start(mode,title,ids,keep){D.s={mode,title,ids,ord:Object.fromEntries(ids.map(i=>[i,keep?M[i].o.map((_,k)=>k):sh(M[i].o.map((_,k)=>k))])),ans:{},done:false,i:0,t:Date.now()};save();show();scrollTo(0,0)}
+const learn=(title,l)=>{const r=x=>last(x.id)<0?0:last(x.id)?2:1;const q=sh(l).sort((a,b)=>r(a)-r(b));if(q.length)start('learn',title,q.map(x=>x.id))};
+function card(id,n){const s=D.s,q=M[id],an=s.ans[id],rv=s.mode=='learn'?an!=null:s.done;
+const fig=(q.img?`<button class="im" data-z="${q.img}" aria-label="Mărește schema"><img src="fig/${q.img}.png" alt="Schema întrebării ${n}"></button>`:'')+(q.fmt?`<div class="fmt">${q.fmt.map(x=>x[0]=='*'?`<span class="hl">${x.slice(1)}</span>`:`<span>${x}</span>`).join('')}</div>`:'')+(q.f?(q.f.includes('\n')?`<pre>${q.f}</pre>`:`<div class="fm">${q.f}</div>`):'');
+return `<article class="q" id="q${n}"><div class="m"><span>Întrebarea ${n}</span><span>Cap. ${q.c}</span>${q.id[0]=='e'?'<span class="tag">A picat în ian. 2026</span>':''}</div><div class="t">${q.q}</div>${fig}<fieldset class="o ${rv?'lk':''}" aria-label="Variante de răspuns">${s.ord[id].map((k,j)=>`<label class="${rv?(k==q.a?'good':k===an?'bad':''):''}"><input type="radio" name="${id}" value="${k}" ${an===k?'checked':''} ${rv?'disabled':''}><span>${'abcdefg'[j]}. ${q.o[k]}</span></label>`).join('')}</fieldset>${rv?`<div class="e">${an===q.a?'<b class="g">Corect.</b>':an==null?'<b class="r">Fără răspuns.</b>':'<b class="r">Greșit.</b>'} ${q.e}<small>${q.p}</small></div>`:''}</article>`}
+function navEx(){const s=D.s,n=s.ids.filter(i=>s.ans[i]!=null).length;$('nav').innerHTML=`<div class="nums">${s.ids.map((i,k)=>`<a href="#q${k+1}" data-k="${k+1}" class="${s.done?(s.ans[i]===M[i].a?'g':'r'):s.ans[i]!=null?'d':''}">${k+1}</a>`).join('')}</div>${s.done?'':`<button class="p" id="send">Trimite (${n}/${s.ids.length})</button>`}`}
+function show(){const s=D.s;$('home').hidden=true;$('quiz').hidden=false;$('qt').textContent=s.title;$('res').innerHTML='';
+if(s.mode=='learn'){const id=s.ids[s.i];if(!id){const ok=s.ids.filter(i=>s.ans[i]===M[i].a).length;$('qs').innerHTML='';$('nav').innerHTML='';$('res').innerHTML=`<div class="res"><strong>${ok}/${s.ids.length}</strong><p>Ai terminat setul. Cele greșite apar primele data viitoare.</p><div class="row"><button data-home>Înapoi la început</button></div></div>`;s.done=true;save();return}
+$('qs').innerHTML=card(id,s.i+1);const a=s.ans[id]!=null;$('nav').innerHTML=`<span class="mut">${s.i+1} din ${s.ids.length} · ${s.ids.filter(i=>s.ans[i]===M[i].a).length} corecte</span><button class="p" id="next" ${a?'':'disabled'}>Următoarea</button>`}
+else{$('qs').innerHTML=s.ids.map((i,k)=>card(i,k+1)).join('');navEx();if(s.done)result()}}
+function result(){const s=D.s,ok=s.ids.filter(i=>s.ans[i]===M[i].a).length,n=s.ids.length,by={};s.ids.forEach(i=>{const c=M[i].c;by[c]=by[c]||[0,0];by[c][1]++;if(s.ans[i]===M[i].a)by[c][0]++});
+$('res').innerHTML=`<div class="res"><strong>${ok}/${n}</strong><div><p>Nota la Moodle: ${(10*ok/n).toFixed(2).replace('.',',')} · ${Math.max(1,Math.round((s.end-s.t)/6e4))} min</p><ul>${Object.keys(by).map(c=>`<li>Cap. ${c}: ${by[c][0]}/${by[c][1]}</li>`).join('')}</ul></div><div class="row">${ok<n?'<button id="ow" aria-pressed="false">Arată doar greșelile</button>':''}<button data-home>Înapoi la început</button></div></div>`}
+function home(){$('quiz').hidden=true;$('home').hidden=false;const s=D.s;$('cont').hidden=!(s&&!s.done);
+const seen=A.filter(q=>last(q.id)).length,w=A.filter(q=>last(q.id)<0).length;
+$('sum').textContent=`Un singur răspuns corect, 60% din nota la examen. ${A.length} de întrebări${seen?`, ${seen} parcurse`:''}.`;$('wrong').textContent=`Repetă greșelile (${w})`;$('wrong').disabled=!w;
+$('caps').innerHTML=Object.keys(CN).map(c=>{const l=A.filter(q=>q.c==c),g=l.filter(q=>last(q.id)>0).length,b=l.filter(q=>last(q.id)<0).length;return `<div class="cap"><div><b>${c}. ${CN[c]}</b><small>${IN[c]?`${IN[c]} din 20 în ian. 2026`:'nicio întrebare în ian. 2026'}</small></div><div class="pr"><div class="bar"><i style="width:${100*g/l.length}%"></i><i style="width:${100*b/l.length}%"></i></div><small>${g} știute, ${b} greșite, din ${l.length}</small></div><button data-c="${c}" aria-label="Învață capitolul ${c}">Învață</button></div>`}).join('')}
+$('real').onclick=()=>start('exam','Testul din 23.01.2026',Q26.map(q=>q.id),true);
+$('sim').onclick=()=>{const w=W[size];start('exam','Simulare de examen',sh(Object.keys(w).flatMap(c=>sh(A.filter(q=>q.c==c)).slice(0,w[c]))).map(q=>q.id))};
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{size=+b.dataset.n;document.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+$('caps').onclick=e=>{const c=e.target.dataset.c;if(c)learn('Capitolul '+c,A.filter(q=>q.c==c))};
+$('all').onclick=()=>learn('Toate capitolele',A);$('wrong').onclick=()=>learn('Greșelile tale',A.filter(q=>last(q.id)<0));
+$('cont').onclick=()=>show();$('back').onclick=()=>{home();scrollTo(0,0)};
+$('reset').onclick=e=>{const b=e.target;if(b.dataset.y){D={s:null,st:{}};save();delete b.dataset.y;b.textContent='Șterge progresul';home()}else{b.dataset.y=1;b.textContent='Sigur? Apasă din nou';setTimeout(()=>{delete b.dataset.y;b.textContent='Șterge progresul'},4000)}};
+$('qs').addEventListener('change',e=>{const s=D.s,id=e.target.name;if(!id||s.done)return;s.ans[id]=+e.target.value;if(s.mode=='learn'){rec(id,s.ans[id]===M[id].a);save();show();$('next').focus({preventScroll:true});document.querySelector('.e').scrollIntoView({block:'nearest'})}else{save();navEx()}});
+$('nav').onclick=e=>{const s=D.s,t=e.target;if(t.id=='next'){s.i++;save();show();scrollTo(0,0)}else if(t.dataset.k){e.preventDefault();const q=$('q'+t.dataset.k);q.hidden=false;q.scrollIntoView()}
+else if(t.id=='send'){const m=s.ids.filter(i=>s.ans[i]==null).length;if(m&&!t.dataset.y){t.dataset.y=1;t.textContent=`${m} fără răspuns. Trimite oricum`;return}s.done=true;s.end=Date.now();s.ids.forEach(i=>rec(i,s.ans[i]===M[i].a));save();show();scrollTo(0,0)}};
+$('res').onclick=e=>{const t=e.target;if('home'in t.dataset){home();scrollTo(0,0)}if(t.id=='ow'){const on=t.getAttribute('aria-pressed')!='true';t.setAttribute('aria-pressed',on);t.textContent=on?'Arată toate întrebările':'Arată doar greșelile';D.s.ids.forEach((i,k)=>$('q'+(k+1)).hidden=on&&D.s.ans[i]===M[i].a)}};
+$('qs').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b){$('zoom').querySelector('img').src=`fig/${b.dataset.z}.png`;$('zoom').showModal()}});$('zx').onclick=()=>$('zoom').close();
+const boot=d=>{if(d&&d.st)D=d;home();self.claude?.hot?.snapshot?.(()=>D)};self.claude?.hot?.ready?self.claude.hot.ready(boot):boot(self.claude?.hot?.data);}
+</script></body></html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ro"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grile RC – toate laboratoarele</title>
+<meta name="claude:search" content="Aplicație de grile pentru testul de laborator la Rețele de Calculatoare: modele OSI/TCP-IP, cablare, adresare IPv4 și subnetare, DNS, e-mail, HTTP, FTP, routere, Wi-Fi, VoIP, proiectare și servicii, plus grilele vechi de Moodle. Alegi capitolele și modul (antrenament cu explicații sau simulare cu timer), răspunzi și primești nota. Include un generator de exerciții de subnetare cu numere noi la fiecare rulare.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5c5c58,#a3a39e);--pl:light-dark(#d8d8d4,#2c2c2a);--pl2:light-dark(#efefec,#232321);--ac:#ffe600;--ok:light-dark(#0f7a3d,#4ade80);--bad:light-dark(#c21d1d,#f87171);--okb:light-dark(#e3f5ea,#14301f);--badb:light-dark(#fbe6e6,#3a1717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:860px;margin:0 auto}.hid{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--pl);padding:22px 16px 18px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--mute)}
+header b{background:var(--ac);color:#111;padding:0 5px}
+</style>
+<header><div class="w"><h1>Grile RC – toate laboratoarele</h1>
+<p>Laboratoarele 2–13, în stilul grilelor de pe GoConqr (5 variante, un singur răspuns corect), plus toate cele 106 întrebări de acolo și un generator de subnetare. <b id="tot">…</b> întrebări, fiecare cu explicație.</p></div></header>
+
+<style>
+main{padding:20px 16px 48px}
+.card{background:var(--pl2);border-radius:10px;padding:20px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.lbl{font-weight:700;font-size:15px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lbl a{font-weight:500;font-size:14px;color:var(--mute);cursor:pointer;text-decoration:underline}
+.ch{min-height:44px;padding:8px 14px;border:2px solid var(--pl);background:var(--bg);border-radius:8px;text-align:left;line-height:1.25}
+.ch small{display:block;font-size:13px;color:var(--mute)}
+.ch[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.ch[aria-pressed=true] small{color:inherit;opacity:.75}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0 18px}
+.go{min-height:48px;padding:10px 24px;border:0;border-radius:8px;background:var(--ac);color:#111;font-weight:700;font-size:17px}
+.go:disabled{opacity:.45;cursor:default}
+.sec{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:8px;background:transparent;font-weight:500}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:8px;flex-wrap:wrap}
+.top b{color:var(--ink)}
+.bar{height:6px;background:var(--pl);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .2s}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--ac);color:#111;padding:1px 8px;border-radius:4px}
+.q{font-size:clamp(18px,2.6vw,21px);font-weight:500;line-height:1.35;margin:10px 0 16px}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;min-height:52px;padding:12px 14px;margin:0 0 10px;border:2px solid var(--pl);border-radius:8px;background:var(--bg);line-height:1.4}
+.op:hover:not(:disabled){border-color:var(--ink)}
+.op span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--pl);display:grid;place-items:center;font-size:13px;font-weight:700}
+.op:disabled{cursor:default}
+.op.sel{border-color:var(--ink)}.op.sel span{background:var(--ink);color:var(--bg)}
+.op.ok{border-color:var(--ok);background:var(--okb)}.op.ok span{background:var(--ok);color:var(--bg)}
+.op.bad{border-color:var(--bad);background:var(--badb)}.op.bad span{background:var(--bad);color:var(--bg)}
+.ex{border-left:4px solid var(--ink);padding:10px 14px;background:var(--bg);border-radius:0 8px 8px 0;margin:6px 0 14px}
+.ex b{display:block;margin-bottom:2px}
+.ex.g b{color:var(--ok)}.ex.r b{color:var(--bad)}
+.ex small{display:block;color:var(--mute);margin-top:4px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.big{font-size:clamp(48px,10vw,76px);font-weight:700;line-height:1}
+.res{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.res div small{display:block;color:var(--mute);font-size:14px}
+.brk{margin:4px 0 16px}
+.brk div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;margin:3px 0}
+.brk i{display:block;height:10px;background:var(--pl);border-radius:5px;overflow:hidden}
+.brk i b{display:block;height:100%;background:var(--ok)}
+.wr{border-top:1px solid var(--pl);padding:12px 0}
+.wr p{margin:2px 0}
+.wr .y{color:var(--bad)}.wr .c{color:var(--ok)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.timer.low{color:var(--bad)}
+</style>
+<main><div class="w">
+<section id="start" class="card">
+<div class="lbl" style="margin-top:0">Întrebări</div>
+<div class="row" id="srcs"></div>
+<div class="lbl">Capitole <a id="all">toate</a><a id="none">niciunul</a></div>
+<div class="labs" id="labs"></div>
+<div class="lbl">Număr de întrebări</div>
+<div class="row" id="nums"></div>
+<div class="lbl">Mod</div>
+<div class="row" id="modes"></div>
+<div class="row" style="margin-bottom:0"><button class="go" id="begin">Începe</button><button class="sec hid" id="saved"></button></div>
+<p class="hint" id="mhint"></p>
+<p class="hint">Întrebările și variantele se amestecă la fiecare încercare, iar exercițiile de subnetare au numere noi de fiecare dată. Pe calculator răspunzi cu tastele 1–5 și treci mai departe cu Enter.</p>
+</section>
+
+<section id="quiz" class="card hid">
+<div class="top"><span id="pos"></span><span><span id="tm" class="timer"></span> <span id="sc"></span></span></div>
+<div class="bar"><i id="pb"></i></div>
+<span class="tag" id="lt"></span>
+<div class="q" id="qt"></div>
+<div id="ops"></div>
+<div id="ex"></div>
+<div class="nav"><button class="sec" id="quit">Termină acum</button><button class="go hid" id="next">Următoarea</button></div>
+</section>
+
+<section id="end" class="card hid">
+<div class="res"><div><small>Nota</small><span class="big" id="nota"></span></div><div><small>Corecte</small><span class="big" id="corr" style="font-size:clamp(28px,6vw,40px)"></span></div></div>
+<div class="brk" id="brk"></div>
+<div class="row"><button class="go" id="again">Test nou, aceleași setări</button><button class="sec" id="redo">Reia doar greșelile</button><button class="sec" id="home">Schimbă setările</button></div>
+<div id="wrong"></div>
+</section>
+</div></main>
+
+<script src="bank.js"></script>
+<script>
+{
+const LAB={2:"Lab 2 · Modele OSI/TCP-IP",3:"Lab 3 · Cablare, medii",4:"Lab 4 · Adresare IPv4",5:"Lab 5 · DNS",6:"Lab 6 · E-mail",7:"Lab 7 · HTTP/HTTPS",8:"Lab 8 · FTP, SFTP, TFTP",9:"Lab 9 · Routere (SOHO + Linux)",10:"Lab 10 · Wi-Fi",11:"Lab 11 · VoIP",12:"Lab 12 · Proiectare",13:"Lab 13 · Servicii, socket-uri",G:"Subnetare – generator"};
+const KEYS=["2","3","4","5","6","7","8","9","10","11","12","13","G"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return "q"+(h>>>0).toString(36)};
+
+/* ---------- generator de subnetare ---------- */
+const ip2s=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join(".");
+const mask=p=>p?((0xFFFFFFFF<<(32-p))>>>0):0;
+const de=n=>(n%100>=20||n%100===0&&n>0)?n+" de":String(n);
+const uniq=(c,ws)=>{const o=[c];for(const w of ws){if(o.length>=4)break;if(!o.includes(w))o.push(w)}return o.length===4?o:null};
+function randIp(){const t=rnd(0,2);if(t==0)return ((10<<24)|(rnd(0,255)<<16)|(rnd(0,255)<<8)|rnd(1,254))>>>0;if(t==1)return ((172<<24)|(rnd(16,31)<<16)|(rnd(0,255)<<8)|rnd(1,254))>>>0;return ((192<<24)|(168<<16)|(rnd(0,255)<<8)|rnd(1,254))>>>0}
+const GEN=[
+()=>{const p=rnd(17,30);return [`Care este masca de rețea pentru prefixul /${p}?`,uniq(ip2s(mask(p)),sh([p-1,p+1,p-2,p+2,p-8]).filter(x=>x>8&&x<32).map(x=>ip2s(mask(x)))),`/${p} = ${p} biți de 1 urmați de ${32-p} biți de 0 → ${ip2s(mask(p))}.`]},
+()=>{const p=rnd(20,30),h=32-p,c=2**h-2;return [`Câte adrese utilizabile pentru gazde are o subrețea /${p}?`,uniq(c.toLocaleString("ro"),[2**h,2**(h-1)-2,2**(h+1)-2,2**h-1].map(x=>x.toLocaleString("ro"))),`Rămân ${h} biți de gazdă: 2^${h} − 2 = ${c.toLocaleString("ro")} (se scad adresa de rețea și cea de broadcast).`]},
+()=>{const p=rnd(19,29),a=randIp(),m=mask(p),n=(a&m)>>>0,b=(n|~m)>>>0,bs=2**(32-p);return [`Care este adresa de rețea pentru ${ip2s(a)}/${p}?`,uniq(ip2s(n),[ip2s((n+bs)>>>0),ip2s((n-bs)>>>0),ip2s(b),ip2s((a&mask(p-1))>>>0),ip2s((a&mask(p+1))>>>0)].filter(x=>x!==ip2s(n))),`AND între adresă și mască (${ip2s(m)}). Blocul are ${de(bs)} adrese: ${ip2s(n)} – ${ip2s(b)}.`]},
+()=>{const p=rnd(19,29),a=randIp(),m=mask(p),n=(a&m)>>>0,b=(n|~m)>>>0,bs=2**(32-p);return [`Care este adresa de broadcast pentru ${ip2s(a)}/${p}?`,uniq(ip2s(b),[ip2s((b-1)>>>0),ip2s((b+bs)>>>0),ip2s(n),ip2s((b+1)>>>0),ip2s((n|~mask(p+1))>>>0)]),`Biții de gazdă devin toți 1. Rețeaua ${ip2s(n)}/${p} are blocul ${ip2s(n)} – ${ip2s(b)}, deci broadcastul e ${ip2s(b)}.`]},
+()=>{const p=rnd(20,29),a=randIp(),m=mask(p),n=(a&m)>>>0,b=(n|~m)>>>0;const f=rnd(0,1);const c=f?ip2s(n+1):ip2s(b-1);return [`Care este ${f?"prima":"ultima"} adresă de gazdă utilizabilă în rețeaua lui ${ip2s(a)}/${p}?`,uniq(c,[f?ip2s(n):ip2s(b),f?ip2s(b-1):ip2s(n+1),f?ip2s(n+2):ip2s(b-2),f?ip2s(b):ip2s(n)]),`Rețeaua: ${ip2s(n)}, broadcast: ${ip2s(b)}. Gazdele sunt între ${ip2s(n+1)} și ${ip2s(b-1)}.`]},
+()=>{const p=rnd(16,26),k=rnd(3,30);let s=1;while(2**s-2<k)s++;let s2=0;while(2**s2<k)s2++;const np=p+s;if(np>30)return null;const net=ip2s((randIp()&mask(p))>>>0);return [`Rețeaua ${net}/${p} trebuie împărțită în cel puțin ${de(k)} subrețele utilizabile, după convenția istorică din Lab 4 (fără prima și ultima). Ce prefix au subrețelele?`,uniq("/"+np,["/"+(p+s2),"/"+(np+1),"/"+(np-1),"/"+(np+2)].filter(x=>x!=="/"+np)),`Cel mai mic s cu 2^s − 2 ≥ ${k} este s = ${s} (2^${s} − 2 = ${2**s-2}). Prefix nou: /${p} + ${s} = /${np}, mască ${ip2s(mask(np))}.${s2!==s?` Fără convenția istorică ar fi ajuns s = ${s2}.`:""}`]},
+()=>{const H=[5,10,12,20,25,30,40,50,60,100,120,200,250,255,300,500,511,1000,1023,2000,2047,4095][rnd(0,21)];let h=1;while(2**h-2<H)h++;const p=32-h;return [`Câți biți de gazdă (și ce prefix) sunt necesari pentru o subrețea cu ${de(H)} gazde?`,uniq(`${h} biți (/${p})`,[`${h-1} biți (/${p+1})`,`${h+1} biți (/${p-1})`,`${h+2} biți (/${p-2})`]),`Trebuie 2^h − 2 ≥ ${H}: 2^${h} − 2 = ${2**h-2} ajunge, dar 2^${h-1} − 2 = ${2**(h-1)-2} nu. Deci h = ${h} și prefixul /${p}.`]},
+()=>{const p=rnd(18,30),m=mask(p),bs=2**(32-p);const o=m&255?3:(m>>>8)&255?2:1;const oct=["","al doilea octet","al treilea octet","ultimul octet"][o];const inc=o==3?bs:o==2?bs/256:bs/65536;return [`Din câte în câte valori (pe ${oct}) pornesc subrețelele /${p}?`,uniq(String(inc),[inc*2,inc/2,256-inc,inc+1].filter(x=>x>=1&&Number.isInteger(x)).map(String)),`Masca ${ip2s(m)}: pasul = 256 − ${256-inc} = ${inc}, pe ${oct}.`]}
+];
+function genQ(){for(let t=0;t<20;t++){const r=GEN[rnd(0,GEN.length-1)]();if(r&&r[1])return {lab:"G",q:r[0],o:r[1],e:r[2],s:"generat",id:null}}return genQ()}
+
+/* ---------- stare ---------- */
+let ALL=[],BANK=[],src=store.get("rc.src","GN"),sel=new Set(store.get("rc.sel",["2","3","4","5","6","7","8","9","10","11","12","13"]).filter(k=>KEYS.includes(k))),num=store.get("rc.num",20),mode=store.get("rc.mode","learn");
+let set=[],i=0,score=0,done=false,cur=null,answers=[],timer=null,left=0,last=null;
+let saved=new Set(store.get("rc.wrong",[]));
+const SRCS=[["GN","Stil GoConqr","106 de acolo + întrebări noi pe toate lab-urile"],["G","Doar GoConqr","exact cele 106 întrebări"],["GND","Toate","+ întrebările detaliate (4 variante)"],["D","Doar detaliate","pe procedurile din laboratoare"]];
+const NUMS=[[10,"10"],[20,"20"],[30,"30"],[50,"50"],[0,"Toate"]];
+const MODES=[["learn","Antrenament","explicație după fiecare răspuns"],["test","Simulare test","fără feedback, cu timer de 1 min/întrebare"]];
+const count=k=>k=="G"?"∞":BANK.filter(q=>q.lab==k).length;
+function drawLabs(){$("labs").innerHTML=KEYS.map(k=>`<button class="ch" aria-pressed="${sel.has(k)}" data-v="${k}">${esc(LAB[k])}<small>${count(k)} întrebări</small></button>`).join("");$("begin").disabled=!sel.size;store.set("rc.sel",[...sel])}
+function chips(el,list,val,fn){el.innerHTML=list.map(([v,t,s])=>`<button class="ch" aria-pressed="${v==val}" data-v="${v}">${t}${s?`<small>${s}</small>`:""}</button>`).join("");el.onclick=e=>{const b=e.target.closest(".ch");if(!b)return;fn(b.dataset.v);chips(el,list,b.dataset.v,fn)}}
+$("labs").onclick=e=>{const b=e.target.closest(".ch");if(!b)return;const k=b.dataset.v;sel.has(k)?sel.delete(k):sel.add(k);drawLabs()};
+$("all").onclick=()=>{sel=new Set(KEYS);drawLabs()};$("none").onclick=()=>{sel=new Set();drawLabs()};
+function drawSaved(){const n=BANK.filter(q=>saved.has(q.id)).length;$("saved").textContent=`Greșelile mele salvate (${n})`;$("saved").classList.toggle("hid",!n)}
+const show=id=>["start","quiz","end"].forEach(s=>$(s).classList.toggle("hid",s!==id));
+
+function build(){const pool=BANK.filter(q=>sel.has(q.lab));let s=sh(pool);let total=num||s.length+(sel.has("G")?15:0);
+ if(sel.has("G")){const share=pool.length?Math.max(1,Math.round(total*(1/(sel.size)))):total;const g=[];for(let k=0;k<Math.min(share,total);k++)g.push(genQ());s=sh(s.slice(0,total-g.length).concat(g))}else s=s.slice(0,total);
+ return s}
+function begin(list){set=list;i=0;score=0;answers=[];last=list;show("quiz");clearInterval(timer);
+ if(mode=="test"){left=set.length*60;tick();timer=setInterval(tick,1000)}else $("tm").textContent="";ask()}
+function tick(){left--;const m=Math.floor(left/60),s=left%60;$("tm").textContent=`⏱ ${m}:${String(s).padStart(2,"0")} ·`;$("tm").classList.toggle("low",left<60);if(left<=0){clearInterval(timer);finish()}}
+function ask(){done=false;const q=set[i];const ord=sh(q.o.map((_,k)=>k));cur={q,ord,pick:null};
+ $("pos").textContent=`Întrebarea ${i+1} din ${set.length}`;$("sc").textContent=mode=="learn"?`${score} corecte`:"";
+ $("pb").style.width=(i/set.length*100)+"%";$("lt").textContent=LAB[q.lab]+(q.k=="G"?" · "+q.s:"");
+ $("qt").textContent=q.q;$("ex").innerHTML="";const nx=$("next");nx.classList.toggle("hid",mode=="learn");nx.disabled=mode=="test";nx.textContent=i==set.length-1?"Vezi rezultatul":"Următoarea";
+ $("ops").innerHTML=ord.map((k,n)=>`<button class="op" data-k="${k}"><span>${n+1}</span><div>${esc(q.o[k])}</div></button>`).join("")}
+function pick(k){const q=cur.q;
+ if(mode=="test"){cur.pick=k;document.querySelectorAll(".op").forEach(b=>b.classList.toggle("sel",+b.dataset.k==k));$("next").disabled=false;return}
+ if(done)return;done=true;cur.pick=k;record();
+ document.querySelectorAll(".op").forEach(b=>{b.disabled=true;const v=+b.dataset.k;if(v==0)b.classList.add("ok");else if(v==k)b.classList.add("bad")});
+ const ok=k==0;$("ex").innerHTML=`<div class="ex ${ok?"g":"r"}"><b>${ok?"Corect!":"Greșit. Răspunsul corect: "+esc(q.o[0])}</b>${esc(q.e)}${q.s&&q.s!="generat"?`<small>Sursa: ${q.k=="G"?esc(q.s)+" (răspunsul de acolo)":esc(LAB[q.lab].split(" · ")[0])+", "+esc(q.s)}</small>`:""}</div>`;
+ $("sc").textContent=`${score} corecte`;const nx=$("next");nx.classList.remove("hid");nx.focus({preventScroll:true})}
+function record(){const q=cur.q,ok=cur.pick===0;if(ok)score++;answers.push({q,pick:cur.pick,ok});
+ if(q.id){ok?saved.delete(q.id):saved.add(q.id);store.set("rc.wrong",[...saved])}}
+function next(){if(mode=="test"){if(cur.pick===null)return;record()}
+ if(i<set.length-1){i++;ask();window.scrollTo({top:$("quiz").offsetTop-10})}else finish()}
+function finish(){clearInterval(timer);const n=answers.length;if(!n){show("start");drawSaved();return}
+ const nota=Math.max(1,Math.round(score/n*10*100)/100);
+ $("nota").textContent=nota.toFixed(2).replace(".",",");$("corr").textContent=`${score} / ${n}`;
+ const by={};answers.forEach(a=>{const k=a.q.lab;by[k]=by[k]||[0,0];by[k][1]++;if(a.ok)by[k][0]++});
+ const ks=KEYS.filter(k=>by[k]);$("brk").innerHTML=ks.length>1?ks.map(k=>`<div><span>${esc(LAB[k].split(" · ")[0]=="Grile Moodle vechi"?"Moodle vechi":LAB[k].split(" · ")[0].replace("Subnetare – generator","Generator"))}</span><i><b style="width:${by[k][0]/by[k][1]*100}%"></b></i><span>${by[k][0]}/${by[k][1]}</span></div>`).join(""):"";
+ const wr=answers.filter(a=>!a.ok);$("redo").classList.toggle("hid",!wr.length);
+ $("wrong").innerHTML=wr.length?`<div class="lbl" style="margin-top:6px">Întrebări greșite (${wr.length})</div>`+wr.map(a=>`<div class="wr"><p><b>${esc(a.q.q)}</b></p>${a.pick!=null?`<p class="y">✗ ${esc(a.q.o[a.pick])}</p>`:""}<p class="c">✓ ${esc(a.q.o[0])}</p><p style="color:var(--mute)">${esc(a.q.e)}</p></div>`).join(""):`<p>Toate răspunsurile au fost corecte. Felicitări!</p>`;
+ if(n<set.length&&mode=="test")$("wrong").insertAdjacentHTML("afterbegin",`<p class="hint">Ai răspuns la ${n} din ${set.length} întrebări; nota e calculată doar pe acestea.</p>`);
+ show("end");window.scrollTo({top:0})}
+$("ops").onclick=e=>{const b=e.target.closest(".op");if(b)pick(+b.dataset.k)};
+$("begin").onclick=()=>begin(build());
+$("saved").onclick=()=>begin(sh(BANK.filter(q=>saved.has(q.id))));
+$("next").onclick=next;$("quit").onclick=finish;
+$("again").onclick=()=>begin(build());
+$("redo").onclick=()=>begin(sh(answers.filter(a=>!a.ok).map(a=>a.q.lab=="G"?genQ():a.q)));
+$("home").onclick=()=>{show("start");drawSaved()};
+document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hid"))return;
+ if(/^[1-5]$/.test(e.key)&&(!done||mode=="test")){const b=document.querySelectorAll(".op")[+e.key-1];if(b)pick(+b.dataset.k)}
+ else if(e.key=="Enter"&&document.activeElement!==$("next")&&!$("next").classList.contains("hid")&&!$("next").disabled){e.preventDefault();next()}});
+chips($("nums"),NUMS,num,v=>{num=+v;store.set("rc.num",num)});
+const mh=()=>$("mhint").textContent=mode=="test"?"Simulare: alegi un răspuns (îl poți schimba) și treci mai departe; corectura și explicațiile apar la final, ca pe Moodle.":"";
+chips($("modes"),MODES,mode,v=>{mode=v;store.set("rc.mode",mode);mh()});mh();
+function applySrc(){BANK=ALL.filter(q=>src.includes(q.k));drawLabs();drawSaved()}
+chips($("srcs"),SRCS,src,v=>{src=v;store.set("rc.src",src);applySrc()});
+Promise.resolve(window.DATE).then(d=>{ALL=d.map(x=>({lab:String(x[0]),q:x[1],o:x[2],e:x[3],s:x[4],k:x[5],id:hash(x[0]+x[1])}));$("tot").textContent=ALL.length;applySrc()}).catch(()=>{$("tot").textContent="0";$("labs").innerHTML="<p>Întrebările nu s-au putut încărca. Reîncarcă pagina.</p>"});
+drawLabs();
+}
+</script>
+</body></html>

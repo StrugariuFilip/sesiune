@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesiune ianuarie–februarie 2027</title>
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header class="coperta">
+  <div>
+    <h1 id="titlu">Sesiunea de iarnă 2027</h1>
+    <p id="urmatoarea"></p>
+    <table class="calendar" id="calendar" aria-label="Calendarul testelor și examenelor"></table>
+    <p class="legenda">
+      <span style="--c:var(--galben)">test</span>
+      <span style="--c:var(--rosu)">examen</span>
+      <span style="--c:var(--verde)">azi</span>
+    </p>
+  </div>
+</header>
+<main class="acasa">
+  <section><h2>Teste în săptămâna 14</h2><div id="teste"></div></section>
+  <section><h2>Examene</h2><div id="examene"></div></section>
+  <section><h2>Fișe de învățat</h2>
+    <p>Bifezi „Știu asta” la fiecare capitol, iar aici vezi cât ai parcurs.</p>
+    <ul class="lista" id="fise"></ul></section>
+  <section><h2>Grile online</h2><ul class="lista" id="grile"></ul></section>
+  <section><h2>PDF-uri</h2><ul class="lista" id="pdfuri"></ul></section>
+</main>
+<script src="site/site.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const link = (id) => { const [t, h] = LINKURI[id]; return `<a href="${h}"${/\.html/.test(h) ? "" : ' target="_blank" rel="noopener"'}>${t}</a>`; };
+
+// Următoarea probă
+const urm = PROBE.find((p) => zilePana(p.data) >= 0);
+if (urm) {
+  const n = zilePana(urm.data);
+  $("titlu").innerHTML = n > 1 ? `Mai ai <span class="zile">${cateZile(n)}</span> până la ${urm.scurt}` : `<span class="zile">${n ? "Mâine" : "Azi"}</span> ai ${urm.scurt}`;
+  $("urmatoarea").textContent = `${urm.nume}, ${dataLunga(urm.data)}${urm.ora ? ", ora " + urm.ora : ""}.`;
+} else {
+  $("titlu").textContent = "Sesiunea s-a terminat";
+}
+
+// Calendarul: 6 săptămâni, de luni 28 decembrie până duminică 7 februarie
+const SAPT = ["12", "13", "14", "S1", "S2", "S3"];
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+let cal = "<colgroup><col><col span=7></colgroup><thead><tr><th scope=col>Săpt.</th>" + ["L", "Ma", "Mi", "J", "V", "S", "D"].map((z) => `<th scope=col>${z}</th>`).join("") + "</tr></thead><tbody>";
+SAPT.forEach((nume, s) => {
+  cal += `<tr><th scope=row>${nume}</th>`;
+  for (let z = 0; z < 7; z++) {
+    const d = new Date(2026, 11, 28 + s * 7 + z), zi = iso(d), aici = PROBE.filter((p) => p.data === zi), n = zilePana(zi);
+    const cls = [aici.length ? [...new Set(aici.map((p) => p.tip))].join(" ") : n < 0 ? "trecut" : "", n === 0 ? "azi" : ""].join(" ").trim();
+    const luna = d.getDate() === 1 || (!s && !z) ? " " + d.toLocaleDateString("ro-RO", { month: "short" }) : "";
+    cal += `<td class="${cls}"><span class=nr>${d.getDate()}${luna}</span>${aici.map((p) => `<a href="#${p.id}">${p.scurt}</a>`).join("")}</td>`;
+  }
+  cal += "</tr>";
+});
+$("calendar").innerHTML = cal + "</tbody>";
+
+// Listele
+const proba = (p) => {
+  const n = zilePana(p.data), unde = [p.ora && "ora " + p.ora, p.sala].filter(Boolean).join(", ");
+  return `<article class="proba${n < 0 ? " trecuta" : ""}" id="${p.id}">
+    <time datetime="${p.data}">${dataLocala(p.data).toLocaleDateString("ro-RO", { day: "numeric", month: "short" })}<small>${p.zi}</small></time>
+    <div><h3>${p.nume}</h3>${unde ? `<p><b>${unde}</b></p>` : ""}${p.prof ? `<p>${p.prof}</p>` : ""}${p.nota ? `<p>${p.nota}</p>` : ""}
+    <p class="legaturi">${p.linkuri.map(link).join("")}</p></div>
+    <span class="raman">${cateZile(n)}</span></article>`;
+};
+$("teste").innerHTML = PROBE.filter((p) => p.tip === "test").map(proba).join("");
+$("examene").innerHTML = PROBE.filter((p) => p.tip === "examen").map(proba).join("");
+
+const DESPRE = {
+  "rc": "Metoda de subnetare pas cu pas și exerciții generate, pentru 12 ianuarie.",
+  "fizica-lab": "Cele 6 lucrări: ce apeși, ce calculezi, ce te poate întreba.",
+  "poo": "Problema cu 3 clase pentru laborator, apoi teoria pentru proba scrisă.",
+  "soc": "Subiectele de la partea scrisă, ca răspunsuri.",
+  "fizica-examen": "Câte o problemă rezolvată din fiecare tip dat la examen.",
+  "g-rc-lab": "Laboratoarele 2–13, cu generator de subnetare. Bun pentru testul din 12 ianuarie.",
+  "g-rc-examen": "Cele 37 de subiecte de la examen, scrise ca fișe, plus bilet tras la întâmplare.",
+  "g-fiz2": "Șase întrebări, câte una din fiecare laborator, ca la test.",
+  "g-soc": "Testul din 23.01.2026, simulare și învățare pe capitole. Moodle e 60% din notă.",
+  "g-ts": "Antrenament și simulare de 30 de întrebări cu cronometru. Are nevoie de internet.",
+  "pdf-poo": "19 pagini.", "pdf-lab": "9 pagini.", "pdf-fiz2": "12 pagini.", "pdf-soc": "11 pagini.",
+};
+const rand = (id, extra = "") => `<li>${link(id)}<br>${DESPRE[id]}${extra}</li>`;
+$("fise").innerHTML = Object.keys(FISE).map((id) => {
+  const { gata = [], total } = citeste(id);
+  return rand(id, total ? ` <b>Capitole știute: ${gata.length} din ${total}.</b>` : "");
+}).join("");
+$("grile").innerHTML = Object.keys(LINKURI).filter((id) => id.startsWith("g-")).map((id) => rand(id)).join("");
+$("pdfuri").innerHTML = Object.keys(LINKURI).filter((id) => id.startsWith("pdf-")).map((id) => rand(id)).join("");
+</script>
+</body>
+</html>

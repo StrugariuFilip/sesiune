@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ro"><head>
+<meta charset="utf-8">
+<title>Grile Fizică 2 – laborator</title>
+<meta name="claude:search" content="Site de grile pentru testul de laborator la Fizică 2: diodă și grafice logaritmice, corp negru, constanta lui Planck, efect Seebeck, rețea de difracție, atenuarea radiației gamma. Dai un test de 6 întrebări, câte una din fiecare laborator, sau te antrenezi pe laboratoare alese, cu explicație după fiecare răspuns. Arată ca un test Moodle: casetă cu starea întrebării, navigare pe numere, corectură la final.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14181d);--ink:light-dark(#1d2125,#e6e9ec);--mut:light-dark(#56616c,#a3adb7);--line:light-dark(#d5dadf,#363e47);--box:light-dark(#f4f6f8,#1d232a);--q:light-dark(#e7f3f5,#17303a);--blue:light-dark(#0f6cbf,#6cb6f5);--btn:light-dark(#0f6cbf,#1a6fb8);--fb:light-dark(#fcefdc,#3a2e1b);--fbi:light-dark(#6f4a12,#f3d6a4);--ok:light-dark(#2f6b22,#8fd57c);--okb:light-dark(#dcefd6,#1f3a1b);--no:light-dark(#b3261e,#ff9a92);--nob:light-dark(#f8dedb,#45201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0;font-weight:700}h2{font-size:21px;line-height:1.25;margin:0 0 12px}
+main,.in{max-width:1080px;margin:auto;padding-inline:16px}
+button{font:inherit;min-height:44px;padding:8px 18px;border-radius:6px;border:1px solid var(--line);background:var(--box);color:var(--ink);cursor:pointer}
+button.p{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+sub,sup{line-height:0;font-size:.75em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{padding:28px 0 0}header p{margin:8px 0 0;color:var(--mut);max-width:62ch}
+.sp{margin:22px 0 0;position:relative;padding:26px 0 44px;font-size:14px;line-height:1.2}
+.bar{height:92px;background:linear-gradient(90deg,#5b00a8,#6a00d8 4%,#1f2bff 16.7%,#00b4ff 26%,#00c853 42%,#4fd000 50%,#ffe600 60%,#ff9500 67%,#ff3b00 78%,#c40000)}
+.sp span{position:absolute;white-space:nowrap}.sp .b{top:124px}.sp .t{top:2px}.sp b{display:block}
+</style>
+<div id="home">
+<header><div class="in"><h1>Grile Fizică 2, laborator</h1>
+<p>Șase întrebări, câte una din fiecare laborator, cu un singur răspuns corect. Ca la test.</p></div>
+<div class="sp" aria-label="Culorile spectrului vizibil și lungimile lor de undă în nanometri">
+<div class="bar"></div>
+<span class="b" style="left:8px"><b>400</b>violet</span><span class="b" style="left:16.7%"><b>450</b>albastru</span><span class="b" style="left:50%;transform:translateX(-50%)"><b>550</b>verde</span><span class="t" style="left:60%;transform:translateX(-50%)"><b style="display:inline">580</b> galben</span><span class="b" style="left:69%;transform:translateX(-50%)"><b>600</b>portocaliu</span><span class="b" style="right:8px;text-align:right"><b>700 nm</b>roșu</span>
+</div></header>
+
+<style>
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 34px}.go .p{font-size:18px;min-height:54px;padding-inline:26px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px;margin-bottom:48px}
+.lab{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.lab input{width:20px;height:20px;accent-color:var(--btn)}.lab small{color:var(--mut);font-size:14px}.lab i{grid-column:2/4;height:5px;background:var(--line);border-radius:3px;overflow:hidden}.lab i::before{content:"";display:block;height:100%;width:var(--w);background:var(--btn)}
+.opt{margin:0 0 18px;padding:0;border:0}.opt legend{font-weight:600;margin-bottom:6px;padding:0}.opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-inline-end:18px}.opt input{width:18px;height:18px;accent-color:var(--btn)}
+.note{color:var(--mut);font-size:15px}
+</style>
+<main>
+<div class="go"><button class="p" id="b-test">Începe testul de 6 întrebări</button><button id="b-bad" hidden>Reia greșelile</button></div>
+<div class="two">
+<section><h2>Antrenament pe laboratoare</h2><div id="labs"></div></section>
+<section><h2>Ce întrebări vrei</h2>
+<fieldset class="opt"><legend>Tipul</legend><label><input type="radio" name="tip" value="a" checked>Toate</label><label><input type="radio" name="tip" value="s">Fără calcule</label><label><input type="radio" name="tip" value="c">Doar calcule</label><label><input type="radio" name="tip" value="t">Apărute în teste vechi</label></fieldset>
+<fieldset class="opt"><legend>Câte, la antrenament</legend><label><input type="radio" name="nr" value="10" checked>10</label><label><input type="radio" name="nr" value="20">20</label><label><input type="radio" name="nr" value="999">Toate</label></fieldset>
+<button class="p" id="b-tr">Începe antrenamentul</button><p id="none" class="note" role="status" hidden>Nu există întrebări de tipul ăsta la laboratoarele bifate. Bifează alt laborator sau alege „Toate”.</p>
+<p class="note">La antrenament vezi explicația imediat după răspuns. La testul de 6 întrebări, corectura apare la final. O parte din probleme primesc numere noi de fiecare dată.</p>
+<p class="note">„Teste vechi” înseamnă întrebările din foile de test ale prof. Ciobanu, transformate în grile. La laboratoarele 1 și 4 nu există astfel de întrebări, așa că testul de 6 pune acolo o problemă de calcul. Am lăsat deoparte întrebările despre feromagnetism, pentru că nu e printre laboratoarele voastre.</p>
+<button id="b-reset">Șterge progresul</button></section>
+</div></main></div>
+
+<style>
+#quiz{padding-top:18px;padding-bottom:60px}
+.top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:start}
+.qq{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;margin-bottom:22px}
+.info{background:var(--box);border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.4;align-self:start}.info b{font-size:19px;display:block}.info button{text-align:start;min-height:44px;padding:0;border:0;background:none;color:var(--blue);font-size:14px}
+.body{background:var(--q);border-radius:4px;padding:16px 18px}.txt{font-size:17px;margin:0 0 12px}
+.body svg{display:block;width:100%;max-width:440px;height:auto;margin:0 0 14px;background:#fff;border-radius:4px}
+.a{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:4px;cursor:pointer;min-height:44px}.a:has(input:enabled):hover{background:light-dark(#d5e9ee,#1f404d)}.a input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:var(--btn)}.a.ok{background:var(--okb);color:var(--ok);font-weight:600}.a.no{background:var(--nob);color:var(--no)}.a em{font-style:normal;margin-inline-start:auto;flex:none;font-weight:600}
+.fb{background:var(--fb);color:var(--fbi);border-radius:4px;padding:12px 18px;margin-top:10px}.fb p{margin:0}.fb p+p{margin-top:6px}
+.nav{background:var(--box);border:1px solid var(--line);border-radius:4px;padding:12px;position:sticky;top:12px}.nav h2{font-size:17px;margin-bottom:10px}
+.nums{display:flex;flex-wrap:wrap;gap:6px}.nums button{width:44px;min-height:44px;padding:0;background:var(--bg);border-bottom:5px solid var(--line);position:relative}.nums .d{border-bottom-color:var(--mut)}.nums .g{border-bottom-color:light-dark(#3f8f2e,#6fbf5b)}.nums .r{border-bottom-color:light-dark(#c9342b,#e0675e)}.nums .cur{outline:3px solid var(--ink);outline-offset:-1px}.nums .fl::after{content:"";position:absolute;top:0;right:0;border:6px solid;border-color:#c9342b #c9342b transparent transparent}
+.nav>button{margin-top:12px;width:100%}.step{display:flex;justify-content:space-between;gap:10px}
+.sum{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;border-block:1px solid var(--line);padding:14px 0;margin-bottom:20px}.sum strong{font-size:44px;line-height:1.05}
+@media(max-width:820px){.lay{grid-template-columns:minmax(0,1fr)}.nav{position:static;order:-1}.nav h2{display:none}}
+@media(max-width:560px){.qq{grid-template-columns:minmax(0,1fr);gap:8px}.info{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center}.info b{font-size:16px}.info button{margin-inline-start:auto}.body{padding:14px 12px}}
+</style>
+<main id="quiz" hidden aria-live="polite"></main>
+
+<script src="intrebari.js"></script>
+<script>
+{
+const LABS=["","Lab 1. Dioda, grafice logaritmice","Lab 2. Corpul negru","Lab 3. Constanta lui Planck","Lab 4. Efectul Seebeck","Lab 5. Rețeaua de difracție","Lab 6. Radiația gamma"];
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const f=(x,d=0)=>x.toFixed(d).replace('.',',');
+// probleme cu numere noi
+const G=[
+()=>{const l=pick([420,480,500,550,580,600,620,680,700,720]),T=2.896e6/l;return[2,`Un filament are maximul de emisie la λ<sub>m</sub> = ${l} nm (b = 0,2896·10⁻² m·K). Temperatura lui este aproximativ:`,[T,T/10,T*1.6,T/2.4].map(x=>f(x)+' K'),`T = b/λ<sub>m</sub> = 0,2896·10⁻²/(${l}·10⁻⁹) ≈ ${f(T)} K.`]},
+()=>{const T=pick([1000,1500,2500,2896,3200,5000]),l=2.896e6/T;return[2,`Un corp negru are temperatura de ${T} K (b = 0,2896·10⁻² m·K). Maximul radianței spectrale este la:`,[l,l*10,l/10,l*2.5].map(x=>f(x)+' nm'),`λ<sub>m</sub> = b/T = 0,2896·10⁻²/${T} ≈ ${f(l)} nm.`]},
+()=>{const k=pick([3,4,5]);return[2,`Temperatura absolută a unui corp negru crește de ${k} ori. Radianța lui crește de:`,[k**4,k,k*k,k**3].map(x=>x+' ori'),`R = σT<sup>4</sup>, deci factorul este ${k}<sup>4</sup> = ${k**4}.`]},
+()=>{const W=pick([1.8,2,2.2,2.5]),E=W+pick([.6,.9,1.4,1.7]);return[3,`Un catod cu energia de extracție ${f(W,1)} eV este iluminat cu fotoni de ${f(E,1)} eV. Tensiunea de frânare este:`,[E-W,E+W,E,W].map(x=>f(x,1)+' V'),`eU<sub>0</sub> = hν − W<sub>e</sub> = ${f(E,1)} − ${f(W,1)} = ${f(E-W,1)} eV, deci U<sub>0</sub> = ${f(E-W,1)} V.`]},
+()=>{const l=pick([400,450,480,600,640,750]),n=3000/l;return[3,`Un filtru lasă să treacă λ = ${l} nm. Frecvența radiației este (c = 3·10⁸ m/s):`,[f(n,2)+'·10¹⁴ Hz',f(n,2)+'·10¹¹ Hz',f(l*.03,2)+'·10¹⁴ Hz',f(10/n,2)+'·10¹⁵ Hz'],`ν = c/λ = 3·10⁸/(${l}·10⁻⁹) = ${f(n,2)}·10¹⁴ Hz.`]},
+()=>{const a=pick([20,35,38,42,45]),d=pick([50,60,70,80]);return[4,`Un termocuplu cu α<sub>AB</sub> = ${a} µV/K are sudura rece la 20 °C și sudura caldă la ${20+d} °C. Tensiunea este:`,[a*d/1e3,a*(d+20)/1e3,a*d/100,a*20/1e3].map(x=>f(x,2)+' mV'),`U = α·(T<sub>2</sub> − T<sub>1</sub>) = ${a}·10⁻⁶·${d} = ${f(a*d/1e3,2)} mV.`]},
+()=>{const k=pick([24,25,26,28]),u=pick([1.5,2.5,3,5]);return[4,`Graficul T<sub>2</sub> = f(U<sub>AB</sub>) are panta ${k} °C/mV, iar sudura rece este la 20 °C. Ce temperatură corespunde la ${f(u,1)} mV?`,[20+k*u,k*u,20+k/u,20+k+u].map(x=>f(x,1)+' °C'),`T<sub>2</sub> = T<sub>1</sub> + k·U = 20 + ${k}·${f(u,1)} = ${f(20+k*u,1)} °C.`]},
+()=>{const l=pick([450,500,550,600,650]),a=pick([100,120,150]),b=pick([28,32,36,40]),N=b/(l*1e-6*a);return[5,`Pentru λ = ${l} nm, ecranul e la a = ${a/10} cm de rețea, iar maximul de ordin 1 la b = ${f(b/10,1)} cm de centru. Rețeaua are:`,[N,1e12*a/(l*b*1e6)/1e3*2.1,N/10,N*2].map(x=>f(x)+' trăsături/mm'),`N = b/(λa) = ${b}/(${l}·10⁻⁶·${a}) ≈ ${f(N)} mm⁻¹ (totul în mm).`]},
+()=>{const N=pick([100,200,250,300,500,600,800]),d=1000/N;return[5,`O rețea are ${N} de trăsături pe milimetru. Constanta rețelei este:`,[d,d/10,N/100*1.5,d*10].map(x=>f(x,2)+' µm'),`d = 1/N = 1/${N} mm = ${f(d,2)} µm.`]},
+()=>{const N=500,b=pick([30,32,33,34]),a=100,l=b/(N*a)*1e6;return[5,`Cu o rețea de 500 trăsături/mm, laserul dă maximul de ordin 1 la b = ${f(b/10,1)} cm, pentru a = 10 cm. Lungimea lui de undă este:`,[l,l/2,l*1.5,l/1.35].map(x=>f(x)+' nm'),`λ = b/(N·a) = ${b}/(500·100) mm = ${f(l)} nm.`]},
+()=>{const m=pick([.05,.08,.1,.12,.16]),p=pick([[50,.6931],[90,2.3026],[99,4.6052]]),x=p[1]/m;return[6,`Un material are μ = ${f(m,2)} mm⁻¹. Ce grosime absoarbe ${p[0]} % din radiația gamma?`,[x,1/m*.105,x*2,p[1]*m*10].map(v=>f(v,1)+' mm'),`Trece ${100-p[0]} %, deci x = ln(${100/(100-p[0])})/μ = ${f(p[1],3)}/${f(m,2)} ≈ ${f(x,1)} mm.`]},
+()=>{const l=pick([.01,.0116,.02,.035,.05]),T=.6931/l;return[6,`Constanta de dezintegrare a unei surse este λ = ${String(l).replace('.',',')} s⁻¹. Timpul de înjumătățire este:`,[T,1/l,T*2,T/10].map(x=>f(x,1)+' s'),`T<sub>1/2</sub> = ln 2/λ = 0,693/${String(l).replace('.',',')} ≈ ${f(T,1)} s.`]},
+()=>{const I=pick([.1,.2,.5]),D=pick([60,100,120]),k=pick([1,2]);return[1,`O diodă are ${D} mV/decadă. La 0,50 V curentul este ${f(I,1)} mA. La ${f(.5+D*k/1e3,2)} V curentul este:`,[I*10**k,I*(k+1),I*10**(k+1),I+k*.1].map(x=>f(x,1)+' mA'),`${D*k} mV înseamnă ${k==1?'o decadă':'două decade'}, deci de ${10**k} ori mai mult.`]},
+()=>{const n=pick([1,1.25,1.6,2]),b=1/(n*.025);return[1,`Dreapta ln(I) = f(V) are panta ${f(b)} V⁻¹, iar V<sub>T</sub> = 0,025 V. Factorul de idealitate este:`,[n,n/2,n*10,1/n+.35].map(x=>f(x,2)),`n = 1/(b·V<sub>T</sub>) = 1/(${f(b)}·0,025) = ${f(n,2)}.`]}
+];
+const gen=l=>{for(let i=0;i<60;i++){const q=pick(G.filter(g=>g.l==l))();if(new Set(q[2]).size==4)return[...q,'cg']}};
+G.forEach(g=>g.l=g()[0]);
+// figuri
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="14" font-family="sans-serif" fill="#222" ${o}>${s}</text>`,P=(d,c,w=2.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`,V=b=>`<svg viewBox="0 0 440 220" role="img" aria-label="Figură pentru întrebare">${b}</svg>`;
+const curve=(fn,a,b)=>{let s='';for(let x=a;x<=b;x+=4)s+=(s?'L':'M')+x+' '+fn(x).toFixed(1);return s};
+const FIG={
+log:()=>{let s=P('M40 120H400','#222');for(let d=0;d<2;d++)for(let i=1;i<10;i++){const x=40+180*(d+Math.log10(i));s+=P(`M${x} ${i==1?100:110}V120`,'#222',i==1?2:1)}s+=P('M400 100V120','#222',2)+T(40,142,'1','text-anchor="middle"')+T(220,142,'10','text-anchor="middle"')+T(400,142,'100','text-anchor="middle"')+T(220,172,'I (mA), scară logaritmică','text-anchor="middle"')+`<circle cx="${40+180*Math.log10(2)}" cy="120" r="7" fill="#c9342b"/>`;return V(s)},
+planck:()=>{const c=(m,h)=>curve(x=>{const l=(x-40)/170+.02,z=4.965*m/l;return 185-h*(m/l)**5*142.3/(Math.exp(Math.min(z,60))-1)},44,410);return V(P('M40 15V185H415','#222')+P(c(.5,155),'#1565c0')+P(c(.57,80),'#c9342b')+P(c(.68,33),'#2e7d32')+T(118,24,'A')+T(129,98,'B')+T(146,146,'C')+T(415,205,'λ','text-anchor="end"')+T(48,28,'r<tspan dy="4" font-size="11">λ</tspan>'))},
+metale:()=>V(P('M50 15V185H415','#222')+[90,150,210,270].map((x,i)=>P(`M${x} 185L${x+130} 45`,['#1565c0','#c9342b','#2e7d32','#8e5a00'][i])+T(x+134,42,['Cs','Zn','Ag','Pb'][i])).join('')+T(412,205,'ν','text-anchor="end"')+T(10,28,'eU₀')),
+iu:()=>V(P('M200 15V200M40 170H415','#222')+P('M60 170H110C150 170 160 60 260 48S360 46 410 46','#1565c0')+`<circle cx="112" cy="170" r="7" fill="#c9342b"/>`+T(106,196,'P')+T(412,192,'U','text-anchor="end"')+T(208,28,'I')),
+retea:()=>V(P('M90 60V160','#1565c0',4)+P('M340 15V205','#222',3)+P('M20 110H340','#ef8e00',2)+P('M90 110L340 40M90 110L340 180','#ef8e00',2)+'<circle cx="340" cy="110" r="6" fill="#c9342b"/><circle cx="340" cy="40" r="5" fill="#c9342b"/><circle cx="340" cy="180" r="5" fill="#c9342b"/>'+P('M362 42V108M356 42H368M356 108H368','#222',1.5)+T(374,80,'X','font-weight="700"')+T(66,180,'rețea')+T(290,212,'ecran')),
+aten:()=>{const c=k=>curve(x=>185-150*Math.exp(-k*(x-50)),50,410);return V(P('M50 15V185H415','#222')+P(c(.0018),'#1565c0')+P(c(.0042),'#2e7d32')+P(c(.011),'#c9342b')+T(385,90,'A')+T(330,122,'B')+T(180,158,'C')+T(415,205,'x','text-anchor="end"')+T(20,28,'I'))}
+};
+// progres
+const KEY='fiz2-grile';let M={};try{M=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}};
+const id=q=>{let h=7;for(const c of q[1])h=h*31+c.charCodeAt(0)|0;return h.toString(36)};
+const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const has=(q,c)=>(q[4]||'').split(' ')[0].includes(c)&&!(q[4]||'').startsWith('f');
+const fit=(q,t)=>t=='a'||(t=='c'?has(q,'c'):t=='s'?!has(q,'c'):has(q,'t'));
+const fig=q=>{const m=/f:(\w+)/.exec(q[4]||'');return m?FIG[m[1]]():''};
+let S=null;
+const item=q=>({q,o:mix([0,1,2,3]),a:null,c:false,f:false});
+function home(){S=null;$('home').hidden=false;$('quiz').hidden=true;
+ const on=JSON.parse($('labs').dataset.on||'null');
+ $('labs').innerHTML=LABS.slice(1).map((n,i)=>{const L=Q.filter(q=>q[0]==i+1),k=L.filter(q=>M[id(q)]>0).length;return`<label class="lab"><input type="checkbox" id="lab${i+1}" ${!on||on.includes(i+1)?'checked':''}><span>${n}</span><small>${k} din ${L.length} știute</small><i style="--w:${100*k/L.length}%"></i></label>`}).join('');
+ const b=Q.filter(q=>M[id(q)]<0).length;$('b-bad').hidden=!b;$('b-bad').textContent=`Reia greșelile (${b})`}
+function start(items,train){$('none').hidden=!!items.length;if(!items.length)return;S={items,train,i:0,done:false,t:Date.now()};show();scrollTo(0,0)}
+$('b-test').onclick=()=>{const t=val('tip');start(mix([1,2,3,4,5,6]).map(l=>{const L=Q.filter(q=>q[0]==l&&fit(q,t));if((t=='a'&&Math.random()<.15)||(t=='c'&&Math.random()<.5)||!L.length&&t!='s')return item(gen(l));return item(pick(L.length?L:Q.filter(q=>q[0]==l)))}),false)};
+$('b-tr').onclick=()=>{const on=[1,2,3,4,5,6].filter(l=>$('lab'+l).checked),t=val('tip'),n=+val('nr');$('labs').dataset.on=JSON.stringify(on);
+ let L=mix(Q.filter(q=>on.includes(q[0])&&fit(q,t))).sort((a,b)=>(M[id(a)]||0)-(M[id(b)]||0)).slice(0,n);
+ if(t=='c'||t=='a')on.forEach(l=>{const g=gen(l);if(L.length<n||t=='c')L.push(g);else if(Math.random()<.35)L[rnd(L.length)]=g});
+ start(mix(L).slice(0,Math.max(n,1)).map(item),true)};
+$('b-bad').onclick=()=>start(mix(Q.filter(q=>M[id(q)]<0)).map(item),true);
+$('b-reset').onclick=e=>{const b=e.target;if(b.dataset.s){M={};save();b.textContent='Progres șters';delete b.dataset.s;home()}else{b.dataset.s=1;b.textContent='Sigur? Apasă încă o dată'}};
+const good=x=>x.a===0;
+const mark=x=>{if(x.c)return;x.c=true;if(!(x.q[4]||'').includes('g')){M[id(x.q)]=good(x)?1:-1;save()}};
+function card(x,n){const c=x.c;return`<article class="qq" id="q${n}"><div class="info"><b>Întrebarea ${n+1}</b>${c?(x.a==null?'Fără răspuns':good(x)?'Corect':'Incorect'):x.a==null?'Nu ați răspuns încă':'Răspuns salvat'}<br>Marcat din 1,00<br><button data-f="${n}">${x.f?'Scoate marcajul':'Marchează întrebarea'}</button></div>
+<div><div class="body"><p class="txt">${x.q[1]}</p>${fig(x.q)}<div role="radiogroup">${x.o.map((k,j)=>`<label class="a ${c&&k==0?'ok':c&&k==x.a?'no':''}"><input type="radio" name="r${n}" id="r${n}-${j}" data-n="${n}" data-k="${k}" ${x.a===k?'checked':''} ${c?'disabled':''}><span>${'abcd'[j]}. ${x.q[2][k]}</span>${c&&k==0?'<em>corect</em>':c&&k==x.a?'<em>ales</em>':''}</label>`).join('')}</div></div>
+${c?`<div class="fb"><p>${x.q[3]}</p><p>${LABS[x.q[0]]}</p></div>`:''}</div></article>`}
+function show(){$('home').hidden=true;const z=$('quiz');z.hidden=false;const N=S.items.length,x=S.items[S.i];let h='';
+ if(S.done){const g=S.items.filter(good).length;h+=`<div class="sum"><strong>${g} din ${N}</strong><span>Nota ${f(10*g/N,2)} din 10,00</span><span>Timp: ${Math.floor(S.s/60)} min ${S.s%60} s</span></div>`}
+ h+=`<div class="top"><h2 style="margin:0">${S.done?'Corectura':S.train?'Antrenament':'Test de laborator'}</h2><button data-x="home">${S.done?'Înapoi la început':'Renunță'}</button></div><div class="lay"><div>${S.done?S.items.map(card).join(''):card(x,S.i)}`;
+ if(!S.done)h+=`<div class="step"><button data-x="prev" ${S.i?'':'disabled'}>Pagina anterioară</button>${S.train&&!x.c?`<button class="p" data-x="check" ${x.a==null?'disabled':''}>Verifică</button>`:S.i<N-1?'<button class="p" data-x="next">Pagina următoare</button>':'<button class="p" data-x="end">Termină încercarea</button>'}</div>`;
+ else h+=`<div class="step"><button data-x="home">Înapoi la început</button><button class="p" data-x="again">${S.train?'Alt antrenament':'Alt test'}</button></div>`;
+ h+=`</div><aside class="nav"><h2>Navigare în test</h2><div class="nums">${S.items.map((y,n)=>`<button data-n="${n}" aria-label="Întrebarea ${n+1}" class="${y.c?good(y)?'g':'r':y.a!=null?'d':''} ${y.f?'fl':''} ${!S.done&&n==S.i?'cur':''}">${n+1}</button>`).join('')}</div>${S.done?'':'<button data-x="end">Termină încercarea</button>'}<p id="ask" class="note" hidden></p></aside></div>`;
+ z.innerHTML=h}
+const end=()=>{S.items.forEach(mark);S.done=true;S.s=Math.round((Date.now()-S.t)/1e3);show();scrollTo(0,0)};
+$('quiz').addEventListener('change',e=>{const d=e.target.dataset;if(d.k){S.items[d.n].a=+d.k;const i=e.target.id;show();$(i)?.focus()}});
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.f){const x=S.items[d.f];x.f=!x.f;show()}
+ else if(d.n){if(S.done)$('q'+d.n).scrollIntoView({behavior:'smooth'});else{S.i=+d.n;show()}}
+ else if(d.x=='home'){home();scrollTo(0,0)}else if(d.x=='prev'){S.i--;show()}else if(d.x=='next'){S.i++;show()}
+ else if(d.x=='check'){mark(S.items[S.i]);show()}
+ else if(d.x=='again'){const t=S.train;home();$(t?'b-tr':'b-test').click()}
+ else if(d.x=='end'){const k=S.items.filter(x=>x.a==null).length;if(k&&!S.ask){S.ask=1;const p=$('ask');p.hidden=false;p.textContent=(k==1?'O întrebare nu are':k+' întrebări nu au')+' răspuns. Apasă încă o dată ca să termini.'}else end()}});
+const boot=d=>{home();if(d?.S){S=d.S;show()}};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>

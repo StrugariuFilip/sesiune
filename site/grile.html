@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="cu-cadru" data-fisa="grile">
+<script src="site.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("g");
+const [adresa, online] = GRILE[id] || GRILE["rc-lab"];
+const nume = (LINKURI["g-" + id] || LINKURI["g-rc-lab"])[0];
+document.title = nume;
+const cadru = document.createElement("iframe");
+cadru.src = adresa;
+cadru.title = nume;
+document.body.append(cadru);
+document.querySelector(".bara div:last-child").insertAdjacentHTML("beforeend", `<a class="online" href="${online}" target="_blank" rel="noopener">Versiunea online</a>`);
+</script>
+</body>
+</html>

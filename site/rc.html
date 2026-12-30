@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnetare</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-fisa="rc">
+<main class="fisa">
+<h1>Subnetare</h1>
+<p>Testul la RC de marți, 12 ianuarie 2027, are două părți: una de subnetare și testul final din grile. Fișa asta e pentru prima parte: metoda, exemple rezolvate și exerciții cu numere noi de câte ori vrei.</p>
+<p>Metoda de aici e cea standard, nu un material de la profesor. Pentru grile folosește <a href="grile.html?g=rc-lab">grilele din toate laboratoarele</a>, iar pentru examenul de marți, 2 februarie 2027, ora 12.00, Amf. DH, <a href="grile.html?g=rc-examen">fișele pentru examen</a>.</p>
+
+<section id="tabel">
+<h2>Tabelul de bază</h2>
+<p>O adresă IPv4 are 32 de biți. Prefixul spune câți sunt de rețea; ce rămâne sunt biții de gazdă, notați aici cu <i>h</i>.</p>
+<div class="formula"><math display="block"><mrow><mi>h</mi><mo>=</mo><mn>32</mn><mo>−</mo><mtext>prefix</mtext></mrow></math><math display="block"><mrow><mtext>gazde utilizabile</mtext><mo>=</mo><msup><mn>2</mn><mi>h</mi></msup><mo>−</mo><mn>2</mn></mrow></math></div>
+<p>Se scad două adrese: prima din bloc este adresa rețelei, ultima este broadcastul.</p>
+<div class="lat"><table class="baza">
+<tr><th>Prefix</th><th>Mască</th><th>Biți de gazdă</th><th>Gazde utilizabile</th><th>Pas (octetul 4)</th><th>Wildcard</th></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>8</td><td>254</td><td>256</td><td>0.0.0.255</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>7</td><td>126</td><td>128</td><td>0.0.0.127</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>6</td><td>62</td><td>64</td><td>0.0.0.63</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>5</td><td>30</td><td>32</td><td>0.0.0.31</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>4</td><td>14</td><td>16</td><td>0.0.0.15</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>3</td><td>6</td><td>8</td><td>0.0.0.7</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>2</td><td>4</td><td>0.0.0.3</td></tr>
+</table></div>
+<p>Între /16 și /23 sunt aceleași valori, mutate în octetul 3. Adaugi 8 la prefix și citești pasul din tabelul de sus: /20 are pasul lui /28, adică 16, dar în octetul 3.</p>
+<div class="lat"><table class="baza">
+<tr><th>Prefix</th><th>Mască</th><th>Biți de gazdă</th><th>Gazde utilizabile</th><th>Pas (octetul 3)</th><th>Wildcard</th></tr>
+<tr><td>/16</td><td>255.255.0.0</td><td>16</td><td>65534</td><td>256</td><td>0.0.255.255</td></tr>
+<tr><td>/17</td><td>255.255.128.0</td><td>15</td><td>32766</td><td>128</td><td>0.0.127.255</td></tr>
+<tr><td>/18</td><td>255.255.192.0</td><td>14</td><td>16382</td><td>64</td><td>0.0.63.255</td></tr>
+<tr><td>/19</td><td>255.255.224.0</td><td>13</td><td>8190</td><td>32</td><td>0.0.31.255</td></tr>
+<tr><td>/20</td><td>255.255.240.0</td><td>12</td><td>4094</td><td>16</td><td>0.0.15.255</td></tr>
+<tr><td>/21</td><td>255.255.248.0</td><td>11</td><td>2046</td><td>8</td><td>0.0.7.255</td></tr>
+<tr><td>/22</td><td>255.255.252.0</td><td>10</td><td>1022</td><td>4</td><td>0.0.3.255</td></tr>
+<tr><td>/23</td><td>255.255.254.0</td><td>9</td><td>510</td><td>2</td><td>0.0.1.255</td></tr>
+</table></div>
+<p>Pasul 256 la /24 și /16 înseamnă că blocul ocupă tot octetul: următoarea rețea crește cu 1 octetul din stânga.</p>
+<div class="retine"><p>Un octet de mască poate fi numai 0, 128, 192, 224, 240, 248, 252, 254 sau 255. Pasul este 256 minus octetul măștii, iar wildcardul este 255 minus fiecare octet al măștii.</p></div>
+<details><summary>Ce prefix are masca 255.255.255.240?</summary><p>/28: trei octeți de 255 dau 24 de biți, iar 240 este 11110000, adică încă 4.</p></details>
+<details><summary>Ce wildcard are /21?</summary><p>Masca este 255.255.248.0, deci wildcardul este 0.0.7.255.</p></details>
+</section>
+
+<section id="metoda">
+<h2>Metoda pentru o adresă dată</h2>
+<p>Primești o adresă cu prefix și ți se cer rețeaua, broadcastul, prima și ultima gazdă și numărul de gazde.</p>
+<ol>
+<li>Scrie masca și găsește octetul în care se termină biții de 1. Îi zicem octetul de lucru: 4 pentru /25–/32, 3 pentru /17–/24, 2 pentru /9–/16.</li>
+<li>Calculează pasul: 256 minus valoarea măștii din octetul de lucru.</li>
+<li>Rețeaua: în octetul de lucru pui cel mai mare multiplu al pasului care nu depășește valoarea din adresă. Octeții din stânga rămân, cei din dreapta devin 0.</li>
+<li>Broadcastul: în octetul de lucru pui valoarea rețelei plus pasul minus 1. Octeții din dreapta devin 255.</li>
+<li>Prima gazdă este rețeaua plus 1, ultima este broadcastul minus 1.</li>
+<li>Numărul de gazde este 2<sup>h</sup> − 2.</li>
+</ol>
+
+<h3>Exemplu: 192.168.10.77/26</h3>
+<p>Masca este 255.255.255.192, deci lucrezi în octetul 4, cu pasul 256 − 192 = 64. Multiplii sunt 0, 64, 128, 192, iar 77 cade între 64 și 128.</p>
+<svg role="img" aria-label="Octetul 4 împărțit în blocuri de 64: 0, 64, 128, 192. Adresa 77 este în blocul 64–127." viewBox="0 0 400 96" width="560">
+<rect x="104" y="34" width="96" height="30" style="fill:var(--marker)"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="34" width="384" height="30"/><path d="M104 34v30M200 34v30M296 34v30"/></g>
+<path d="M123.5 22v42" style="stroke:var(--rosu)" stroke-width="2.5"/>
+<g fill="currentColor" font-size="13"><text x="8" y="82">0</text><text x="104" y="82">64</text><text x="200" y="82">128</text><text x="296" y="82">192</text><text x="392" y="82" text-anchor="end">255</text><text x="123.5" y="16" text-anchor="middle">77</text><text x="162" y="54" text-anchor="middle">64–127</text></g>
+</svg>
+<div class="lat"><table data-adresa="192.168.10.77/26">
+<tr><th>Rețea</th><td>192.168.10.64</td></tr>
+<tr><th>Mască</th><td>255.255.255.192</td></tr>
+<tr><th>Broadcast</th><td>192.168.10.127</td></tr>
+<tr><th>Prima gazdă</th><td>192.168.10.65</td></tr>
+<tr><th>Ultima gazdă</th><td>192.168.10.126</td></tr>
+<tr><th>Gazde</th><td>62</td></tr>
+</table></div>
+
+<h3>Exemplu cu prefix sub /24: 172.16.77.200/20</h3>
+<p>Masca este 255.255.240.0, deci lucrezi în octetul 3, cu pasul 256 − 240 = 16. Multiplii sunt 0, 16, 32, 48, 64, 80 și așa mai departe; 77 cade între 64 și 80. Valoarea 200 din octetul 4 nu contează: devine 0 la rețea și 255 la broadcast.</p>
+<div class="lat"><table data-adresa="172.16.77.200/20">
+<tr><th>Rețea</th><td>172.16.64.0</td></tr>
+<tr><th>Mască</th><td>255.255.240.0</td></tr>
+<tr><th>Broadcast</th><td>172.16.79.255</td></tr>
+<tr><th>Prima gazdă</th><td>172.16.64.1</td></tr>
+<tr><th>Ultima gazdă</th><td>172.16.79.254</td></tr>
+<tr><th>Gazde</th><td>4094</td></tr>
+</table></div>
+<p>Verificarea în binar, pe octetul 3: 77 este 0100 1101, masca 240 este 1111 0000, iar ȘI pe biți dă 0100 0000, adică 64.</p>
+<div class="retine"><p>Rețeaua următoare începe imediat după broadcast. Dacă rețea + pas nu dă broadcast + 1, ai greșit undeva.</p></div>
+<details><summary>Sunt 10.0.5.130/25 și 10.0.5.120/25 în aceeași rețea?</summary><p>Nu. Pasul este 128, deci prima e în 10.0.5.128/25, iar a doua în 10.0.5.0/25. Au nevoie de un router ca să comunice.</p></details>
+<details><summary>Poți da unei stații adresa 192.168.1.95/27?</summary><p>Nu. Pasul este 32, rețeaua este 192.168.1.64, iar 192.168.1.95 este chiar broadcastul ei.</p></details>
+</section>
+
+<section id="egale">
+<h2>Împărțire în subrețele egale</h2>
+<p>Împrumuți <i>s</i> biți din partea de gazdă. Prefixul crește cu <i>s</i>, iar fiecare subrețea rămâne cu mai puține gazde.</p>
+<div class="formula"><math display="block"><mrow><mtext>subrețele</mtext><mo>=</mo><msup><mn>2</mn><mi>s</mi></msup></mrow></math><math display="block"><mrow><mtext>prefix nou</mtext><mo>=</mo><mtext>prefix vechi</mtext><mo>+</mo><mi>s</mi></mrow></math></div>
+<ul>
+<li>Dacă ți se dă numărul de subrețele, cauți cel mai mic <i>s</i> cu 2<sup>s</sup> cel puțin cât numărul cerut.</li>
+<li>Dacă ți se dă numărul de gazde, cauți cel mai mic <i>h</i> cu 2<sup>h</sup> − 2 cel puțin cât numărul cerut. Prefixul nou este 32 − <i>h</i>.</li>
+</ul>
+
+<h3>Exemplu: 192.168.5.0/24 în cel puțin 5 subrețele</h3>
+<p>2<sup>2</sup> = 4 nu ajunge, 2<sup>3</sup> = 8 ajunge, deci <i>s</i> = 3. Prefixul nou este /27, cu masca 255.255.255.224, pasul 32 și 30 de gazde în fiecare. Folosești 5 dintre ele, 3 rămân libere.</p>
+<div class="lat"><table data-egale="192.168.5.0/24" data-prefix="27">
+<tr><th>Nr.</th><th>Rețea</th><th>Prima gazdă</th><th>Ultima gazdă</th><th>Broadcast</th></tr>
+<tr><td>1</td><td>192.168.5.0</td><td>192.168.5.1</td><td>192.168.5.30</td><td>192.168.5.31</td></tr>
+<tr><td>2</td><td>192.168.5.32</td><td>192.168.5.33</td><td>192.168.5.62</td><td>192.168.5.63</td></tr>
+<tr><td>3</td><td>192.168.5.64</td><td>192.168.5.65</td><td>192.168.5.94</td><td>192.168.5.95</td></tr>
+<tr><td>4</td><td>192.168.5.96</td><td>192.168.5.97</td><td>192.168.5.126</td><td>192.168.5.127</td></tr>
+<tr><td>5</td><td>192.168.5.128</td><td>192.168.5.129</td><td>192.168.5.158</td><td>192.168.5.159</td></tr>
+<tr><td>6</td><td>192.168.5.160</td><td>192.168.5.161</td><td>192.168.5.190</td><td>192.168.5.191</td></tr>
+<tr><td>7</td><td>192.168.5.192</td><td>192.168.5.193</td><td>192.168.5.222</td><td>192.168.5.223</td></tr>
+<tr><td>8</td><td>192.168.5.224</td><td>192.168.5.225</td><td>192.168.5.254</td><td>192.168.5.255</td></tr>
+</table></div>
+
+<h3>Exemplu: 10.20.0.0/16 în subrețele de câte 500 de gazde</h3>
+<p>2<sup>8</sup> − 2 = 254 nu ajunge, 2<sup>9</sup> − 2 = 510 ajunge, deci <i>h</i> = 9 și prefixul nou este /23. Ai împrumutat 23 − 16 = 7 biți, adică 2<sup>7</sup> = 128 de subrețele. Pasul este 2 în octetul 3: 10.20.0.0, 10.20.2.0, 10.20.4.0, până la 10.20.254.0.</p>
+<p>Ca să sari direct la subrețeaua numărul <i>n</i>, aduni (<i>n</i> − 1) pași. A zecea începe la 9 · 2 = 18, adică 10.20.18.0/23.</p>
+
+<div class="greseala"><p><b>Atenție la convenția din laborator.</b> Generatorul din site-ul tău de grile are o întrebare „după convenția istorică din Lab 4”, în care prima și ultima subrețea nu se folosesc. Atunci condiția este 2<sup>s</sup> − 2 cel puțin cât numărul cerut. Pentru 7 subrețele, regula de azi dă <i>s</i> = 3, iar convenția istorică dă <i>s</i> = 4. Exercițiile din fișa asta folosesc regula de azi. Dacă enunțul de la test nu spune care se aplică, întreabă.</p></div>
+<details><summary>Împarți 172.20.0.0/22 în 4 subrețele egale. Ce prefix, câte gazde și care e ultima?</summary><p>/24, cu 254 de gazde în fiecare. Ultima este 172.20.3.0/24.</p></details>
+</section>
+
+<section id="vlsm">
+<h2>VLSM: subrețele de mărimi diferite</h2>
+<p>Fiecare subrețea primește prefixul potrivit pentru câte gazde are, ca să nu irosești adrese.</p>
+<ol>
+<li>Ordonează cerințele descrescător după numărul de gazde. Legăturile între routere au 2 gazde și vin la urmă, cu /30.</li>
+<li>Pentru fiecare, găsește cel mai mic <i>h</i> cu 2<sup>h</sup> − 2 cel puțin cât numărul de gazde. Prefixul este 32 − <i>h</i>, iar blocul are 2<sup>h</sup> adrese.</li>
+<li>Adună blocurile și compară cu mărimea rețelei date. Dacă suma e mai mare, nu încap.</li>
+<li>Pune prima subrețea la începutul rețelei date. Fiecare dintre următoarele începe la broadcastul precedentei plus 1.</li>
+</ol>
+
+<h3>Exemplu: 192.168.20.0/24</h3>
+<p>Ai de acoperit LAN A cu 25 de gazde, LAN B cu 100, LAN C cu 50 și două legături între routere, WAN 1 și WAN 2.</p>
+<p>Ordinea de lucru este B, C, A, WAN 1, WAN 2. Blocurile au 128 + 64 + 32 + 4 + 4 = 232 de adrese, deci încap în cele 256 ale unui /24.</p>
+<div class="lat"><table data-vlsm="192.168.20.0/24">
+<tr><th>Subrețea</th><th>Gazde</th><th>Rețea</th><th>Prima gazdă</th><th>Ultima gazdă</th><th>Broadcast</th></tr>
+<tr><td>LAN B</td><td>100</td><td>192.168.20.0/25</td><td>192.168.20.1</td><td>192.168.20.126</td><td>192.168.20.127</td></tr>
+<tr><td>LAN C</td><td>50</td><td>192.168.20.128/26</td><td>192.168.20.129</td><td>192.168.20.190</td><td>192.168.20.191</td></tr>
+<tr><td>LAN A</td><td>25</td><td>192.168.20.192/27</td><td>192.168.20.193</td><td>192.168.20.222</td><td>192.168.20.223</td></tr>
+<tr><td>WAN 1</td><td>2</td><td>192.168.20.224/30</td><td>192.168.20.225</td><td>192.168.20.226</td><td>192.168.20.227</td></tr>
+<tr><td>WAN 2</td><td>2</td><td>192.168.20.228/30</td><td>192.168.20.229</td><td>192.168.20.230</td><td>192.168.20.231</td></tr>
+</table></div>
+<svg role="img" aria-label="Octetul 4 al rețelei 192.168.20.0/24: LAN B de la 0, LAN C de la 128, LAN A de la 192, legăturile WAN de la 224, liber de la 232 la 255." viewBox="0 0 400 86" width="560">
+<rect x="344" y="24" width="12" height="30" style="fill:var(--marker)"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="24" width="384" height="30"/><path d="M200 24v30M296 24v30M344 24v30M350 24v30M356 24v30"/></g>
+<g fill="currentColor" font-size="13"><text x="104" y="44" text-anchor="middle">B /25</text><text x="248" y="44" text-anchor="middle">C /26</text><text x="320" y="44" text-anchor="middle">A /27</text><text x="350" y="16" text-anchor="middle">WAN /30</text><text x="8" y="72">0</text><text x="200" y="72">128</text><text x="296" y="72">192</text><text x="336" y="72">224</text><text x="392" y="72" text-anchor="end">255</text></g>
+</svg>
+<p>Rămân libere adresele de la 192.168.20.232 la 192.168.20.255.</p>
+<div class="retine"><p>Ordinea descrescătoare te scapă de verificarea alinierii: fiecare bloc cade singur pe un multiplu al mărimii lui.</p></div>
+<details><summary>De ce nu merge 192.168.20.32/26?</summary><p>Pentru /26 pasul este 64, deci rețelele încep numai la 0, 64, 128 și 192. Adresa 192.168.20.32 este o gazdă din 192.168.20.0/26.</p></details>
+<details><summary>Încap în 10.1.1.0/25 trei subrețele cu 60, 30 și 30 de gazde?</summary><p>Da, exact: 64 + 32 + 32 = 128. Iese 10.1.1.0/26, 10.1.1.64/27 și 10.1.1.96/27, fără nicio adresă liberă.</p></details>
+</section>
+
+<section id="greseli">
+<h2>Greșeli frecvente</h2>
+<div class="greseala"><p><b>Uiți de „− 2”.</b> 64 de gazde nu încap în /26, care are 64 de adrese, dar numai 62 utilizabile. Îți trebuie /25.</p></div>
+<div class="greseala"><p><b>Uiți interfața routerului.</b> Dacă enunțul spune „30 de calculatoare”, gateway-ul are și el nevoie de o adresă: 31 de gazde, deci /26 în loc de /27. Dacă spune „30 de gazde” sau „30 de adrese utilizabile”, ajunge /27.</p></div>
+<div class="greseala"><p><b>Lucrezi în octetul 4 la prefixe sub /24.</b> La 172.16.77.200/20 broadcastul este 172.16.79.255, nu 172.16.77.255.</p></div>
+<div class="greseala"><p><b>Confunzi masca cu wildcardul.</b> Pentru /26 masca se termină în 192, iar wildcardul în 63.</p></div>
+<div class="greseala"><p><b>Începi VLSM cu subrețeaua cea mică.</b> După un /30 pus la 0, un /25 nu poate începe la 4. Trebuie să sari la 128 și pierzi tot ce e între ele.</p></div>
+<div class="greseala"><p><b>Crezi că .0 și .255 sunt mereu interzise.</b> În 10.0.4.0/22, adresele 10.0.5.0 și 10.0.5.255 sunt gazde valide. Contează capetele blocului, nu ultimul octet.</p></div>
+<p>La /31 și /32 formula 2<sup>h</sup> − 2 nu se aplică: /31 se folosește pe legături punct la punct, cu ambele adrese date gazdelor, iar /32 înseamnă o singură adresă. În exerciții, pentru legături se cere /30.</p>
+</section>
+
+<section id="exerseaza">
+<h2>Exersează</h2>
+<p>Rezolvă întâi pe hârtie, apoi completează aici. Rezolvarea folosește pașii din fișă.</p>
+
+<h3>O adresă, șase răspunsuri</h3>
+<form id="ex-adresa">
+<p class="enunt" aria-live="polite"></p>
+<div class="lat"><table class="campuri"></table></div>
+<p><button>Verifică</button> <button type="button" class="arata">Arată rezolvarea</button> <button type="button" class="alt">Alt exercițiu</button></p>
+<p class="rezultat" role="status" aria-live="polite"></p>
+<div class="rezolvare"></div>
+</form>
+
+<h3>VLSM</h3>
+<form id="ex-vlsm">
+<p class="enunt" aria-live="polite"></p>
+<p>Scrie rețeaua cu prefix, de exemplu 10.0.0.0/26. E bună orice așezare corectă, cu cel mai mic bloc care ajunge pentru fiecare, nu numai cea din rezolvare.</p>
+<div class="lat"><table class="campuri"></table></div>
+<p><button>Verifică</button> <button type="button" class="arata">Arată rezolvarea</button> <button type="button" class="alt">Alt exercițiu</button></p>
+<p class="rezultat" role="status" aria-live="polite"></p>
+<div class="rezolvare"></div>
+</form>
+</section>
+</main>
+
+<script id="calcul">
+// Funcții pure, verificate de test-subnetare.js. Adresele sunt întregi fără semn pe 32 de biți.
+const masca = (p) => p ? (0xFFFFFFFF << (32 - p)) >>> 0 : 0; // << 32 nu deplasează nimic în JS
+const retea = (ip, p) => (ip & masca(p)) >>> 0;
+const inText = (n) => [24, 16, 8, 0].map((b) => (n >>> b) & 255).join(".");
+const marime = (p) => 2 ** (32 - p);
+
+function dinText(s) {
+  const o = s.trim().replaceAll(",", ".").split("."); // tastatura numerică românească are virgulă
+  if (o.length !== 4 || !o.every((x) => /^\d{1,3}$/.test(x) && x < 256)) return null;
+  return o.reduce((n, x) => (n << 8 | x) >>> 0, 0);
+}
+
+function subretea(s) {
+  const [adresa, prefix, ...rest] = s.split("/");
+  const ip = dinText(adresa);
+  if (ip === null || rest.length || !/^\s*\d{1,2}\s*$/.test(prefix) || prefix > 32) return null;
+  return { ip, prefix: Number(prefix) };
+}
+
+function calcul(ip, p) {
+  const r = retea(ip, p), broadcast = r + marime(p) - 1;
+  return { retea: r, masca: masca(p), broadcast, prima: r + 1, ultima: broadcast - 1, gazde: marime(p) - 2 };
+}
+
+function prefixPentru(gazde) {
+  let h = 2;
+  while (2 ** h - 2 < gazde) h++;
+  return 32 - h;
+}
+
+// Subrețelele în ordine descrescătoare, lipite de la începutul rețelei; null dacă nu încap.
+function vlsm(baza, p, cerinte) {
+  let liber = baza;
+  const rez = [...cerinte].sort((a, b) => b.gazde - a.gazde).map((c) => {
+    const prefix = prefixPentru(c.gazde), s = { ...c, prefix, ...calcul(liber, prefix), cerute: c.gazde };
+    liber += marime(prefix);
+    return s;
+  });
+  return liber <= baza + marime(p) ? rez : null;
+}
+
+// Verificările întorc câte un mesaj pentru fiecare câmp; "" înseamnă corect.
+function verificaAdresa(ip, p, raspunsuri) {
+  const c = calcul(ip, p);
+  return [c.retea, c.masca, c.broadcast, c.prima, c.ultima, c.gazde].map((bun, i) => {
+    const s = raspunsuri[i].trim();
+    if (!s) return "necompletat";
+    const dat = i < 5 ? dinText(s) : /^[\d\s.]+$/.test(s) ? Number(s.replace(/[\s.]/g, "")) : null;
+    if (dat === null) return i < 5 ? "nu e o adresă validă: patru numere de la 0 la 255" : "scrie un număr";
+    return dat === bun ? "" : "altă valoare";
+  });
+}
+
+function verificaVlsm(baza, p, cerinte, raspunsuri) {
+  const date = raspunsuri.map(subretea);
+  const sfarsit = (s) => s.ip + marime(s.prefix);
+  return cerinte.map(({ gazde }, i) => {
+    const s = date[i], bun = prefixPentru(gazde);
+    if (!raspunsuri[i].trim()) return "necompletat";
+    if (!s) return "scrie rețeaua cu prefix, de exemplu 10.0.0.0/26";
+    if (s.prefix > bun) return `un /${s.prefix} e prea mic pentru câte gazde se cer`;
+    if (s.prefix < bun) return `un /${s.prefix} e prea mare, ajunge un bloc mai mic`;
+    if (retea(s.ip, s.prefix) !== s.ip) return `un /${s.prefix} nu poate începe la adresa asta`;
+    if (s.ip < baza || sfarsit(s) > baza + marime(p)) return "iese din rețeaua dată";
+    const j = date.findIndex((t, k) => k !== i && t && s.ip < sfarsit(t) && t.ip < sfarsit(s));
+    return j < 0 ? "" : `se suprapune cu ${cerinte[j].nume}`;
+  });
+}
+
+const intre = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const adresaPrivata = () => dinText([`10.${intre(0, 255)}`, `172.${intre(16, 31)}`, "192.168"][intre(0, 2)] + `.${intre(0, 255)}.${intre(0, 255)}`);
+const exercitiuAdresa = () => ({ ip: adresaPrivata(), prefix: intre(16, 30) });
+
+function exercitiuVlsm() {
+  for (;;) {
+    const prefix = intre(21, 25), n = intre(3, 5), legaturi = n === 3 ? 1 : intre(1, 2);
+    const cuBiti = (h) => intre(2 ** (h - 1) - 1, 2 ** h - 2);
+    const lan = Array.from({ length: n - legaturi - 1 }, () => cuBiti(intre(3, 31 - prefix)));
+    lan.splice(intre(0, lan.length), 0, cuBiti(31 - prefix)); // una ocupă jumătate, ca exercițiul să nu fie banal
+    const cerinte = [
+      ...lan.map((gazde, i) => ({ nume: "LAN " + "ABCD"[i], gazde })),
+      ...Array.from({ length: legaturi }, (_, i) => ({ nume: "WAN " + (i + 1), gazde: 2 })),
+    ];
+    const baza = retea(adresaPrivata(), prefix);
+    if (vlsm(baza, prefix, cerinte)) return { baza, prefix, cerinte };
+  }
+}
+</script>
+<script>
+{
+  const cate = (n, ce) => `${n}${n % 100 >= 20 || n % 100 === 0 ? " de" : ""} ${ce}`;
+  const tabel = (cap, randuri) => `<div class="lat"><table><tr>${cap.map((c) => `<th>${c}</th>`).join("")}</tr>${randuri.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+
+  function pasiAdresa({ ip, prefix: p }) {
+    const c = calcul(ip, p), k = Math.ceil(p / 8), h = 32 - p; // k: octetul de lucru
+    const octet = (n) => (n >>> (32 - 8 * k)) & 255;
+    const m = octet(c.masca), pas = 256 - m;
+    return `<ol>
+<li>/${p} înseamnă ${cate(p, "biți")} de rețea și ${cate(h, "biți")} de gazdă. Masca este ${inText(c.masca)}.</li>
+<li>Octetul de lucru este ${k}, unde masca are ${m}. Pasul este 256 − ${m} = ${pas}.</li>
+<li>În adresă, octetul ${k} este ${octet(ip)}. Cel mai mare multiplu de ${pas} care nu îl depășește este ${octet(c.retea)}, deci rețeaua este ${inText(c.retea)}.</li>
+<li>La broadcast, octetul ${k} este ${octet(c.retea)} + ${pas} − 1 = ${octet(c.broadcast)}${k < 4 ? ", iar ce e la dreapta devine 255" : ""}: ${inText(c.broadcast)}.</li>
+<li>Prima gazdă este ${inText(c.prima)}, ultima este ${inText(c.ultima)}.</li>
+<li>Numărul de gazde este 2<sup>${h}</sup> − 2 = ${c.gazde}.</li></ol>`;
+  }
+
+  function pasiVlsm({ baza, prefix, cerinte }) {
+    const rez = vlsm(baza, prefix, cerinte), blocuri = rez.map((s) => marime(s.prefix));
+    return `<ol>
+<li>Ordinea descrescătoare: ${rez.map((s) => `${s.nume} (${s.cerute})`).join(", ")}.</li>
+<li>Pentru fiecare, cel mai mic h cu 2<sup>h</sup> − 2 cel puțin cât numărul de gazde: ${rez.map((s) => `${s.nume}: h = ${32 - s.prefix}, 2<sup>${32 - s.prefix}</sup> − 2 = ${s.gazde}, deci /${s.prefix}`).join("; ")}.</li>
+<li>Blocurile: ${blocuri.join(" + ")} = ${cate(blocuri.reduce((a, b) => a + b), "adrese")}, din ${marime(prefix)}. Încap.</li>
+<li>Prima începe la ${inText(baza)}, fiecare dintre următoarele la broadcastul precedentei plus 1.</li></ol>`
+      + tabel(["Subrețea", "Rețea", "Prima gazdă", "Ultima gazdă", "Broadcast"],
+        rez.map((s) => [s.nume, `${inText(s.retea)}/${s.prefix}`, inText(s.prima), inText(s.ultima), inText(s.broadcast)]));
+  }
+
+  function porneste(form, { nou, enunt, campuri, verifica, pasi }) {
+    const $ = (s) => form.querySelector(s);
+    let ex;
+    const alt = () => {
+      ex = nou();
+      $(".enunt").textContent = enunt(ex);
+      $(".campuri").innerHTML = campuri(ex).map((c, i) => {
+        const id = `${form.id}-${i}`;
+        return `<tr><th><label for="${id}">${c}</label></th><td><input id="${id}" size="20" autocomplete="off" spellcheck="false" aria-describedby="${id}-r"><div id="${id}-r"></div></td></tr>`;
+      }).join("");
+      $(".rezultat").textContent = $(".rezolvare").innerHTML = "";
+    };
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const intrari = [...form.querySelectorAll("input")];
+      const mesaje = verifica(ex, intrari.map((x) => x.value));
+      intrari.forEach((x, i) => {
+        const r = document.getElementById(x.id + "-r");
+        x.setAttribute("aria-invalid", Boolean(mesaje[i]));
+        r.textContent = mesaje[i] ? "Greșit: " + mesaje[i] : "Corect";
+        r.style.color = mesaje[i] ? "var(--rosu)" : "var(--verde)";
+      });
+      const bune = mesaje.filter((m) => !m).length;
+      $(".rezultat").textContent = bune === mesaje.length ? "Toate sunt corecte."
+        : `Corecte: ${bune} din ${mesaje.length}. De refăcut: ${campuri(ex).filter((_, i) => mesaje[i]).join(", ")}.`;
+    };
+    $(".arata").onclick = () => {
+      $(".rezolvare").innerHTML = pasi(ex);
+      $(".rezultat").textContent = "Rezolvarea este mai jos.";
+    };
+    $(".alt").onclick = alt;
+    alt();
+  }
+
+  porneste(document.getElementById("ex-adresa"), {
+    nou: exercitiuAdresa,
+    enunt: (ex) => `Se dă adresa ${inText(ex.ip)}/${ex.prefix}. Completează datele rețelei din care face parte.`,
+    campuri: () => ["Rețea", "Mască", "Broadcast", "Prima gazdă", "Ultima gazdă", "Număr de gazde"],
+    verifica: (ex, r) => verificaAdresa(ex.ip, ex.prefix, r),
+    pasi: pasiAdresa,
+  });
+  porneste(document.getElementById("ex-vlsm"), {
+    nou: exercitiuVlsm,
+    enunt: (ex) => `Împarte rețeaua ${inText(ex.baza)}/${ex.prefix} pentru: ${ex.cerinte.map((c) => `${c.nume} cu ${cate(c.gazde, "gazde")}`).join(", ")}.`,
+    campuri: (ex) => ex.cerinte.map((c) => c.nume),
+    verifica: (ex, r) => verificaVlsm(ex.baza, ex.prefix, ex.cerinte, r),
+    pasi: pasiVlsm,
+  });
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>
