@@ -13,7 +13,7 @@ const PROBE = [
   { id: "ts", tip: "examen", scurt: "TS", nume: "Teoria sistemelor", data: "2027-01-25", zi: "luni", ora: "15.00", sala: "C101",
     prof: "Turcu Corneliu Octavian, Buzduga Corneliu", linkuri: ["g-ts"] },
   { id: "deea", tip: "examen", scurt: "DEEA I", nume: "Dispozitive electronice și electronică analogică I", data: "2027-01-29", zi: "vineri", ora: "9.00", sala: "Amf. RR",
-    prof: "Graur Adrian, Pohoață Sorin", nota: "Un subiect de teorie și probleme practice.", linkuri: ["pdf-deea-pr", "pdf-deea-t"] },
+    prof: "Graur Adrian, Pohoață Sorin", nota: "Un subiect de teorie și probleme practice.", linkuri: ["deea", "pdf-deea-pr", "pdf-deea-t"] },
   { id: "rc", tip: "examen", scurt: "RC", nume: "Rețele de calculatoare", data: "2027-02-02", zi: "marți", ora: "12.00", sala: "Amf. DH",
     prof: "Potorac Dan Alin, Beguni Cătălin", linkuri: ["g-rc-examen", "g-rc-lab", "rc"] },
   { id: "soc", tip: "examen", scurt: "SOC", nume: "Structura și organizarea calculatoarelor", data: "2027-02-05", zi: "vineri", ora: "9.00", sala: "D205",
@@ -33,6 +33,7 @@ const LINKURI = {
   "pdf-fiz2": ["PDF probleme Fizică II", "Fizica2_tipuri_probleme_examen.pdf"],
   "pdf-poo": ["PDF teorie POO", "POO_teorie_examen.pdf"],
   "pdf-soc": ["PDF SOC, partea scrisă", "SOC_partea_scrisa.pdf"],
+  "deea": ["Fișă DEEA", "site/deea.html"],
   "pdf-deea-pr": ["PDF probleme DEEA", "DEEA1_probleme_rezolvate.pdf"],
   "pdf-deea-t": ["PDF teorie DEEA", "DEEA1_teorie_60_subiecte.pdf"],
   "g-soc": ["Grile SOC", "site/grile.html?g=soc"],
@@ -51,7 +52,7 @@ const GRILE = {
   "ts": ["https://boghianpavel.github.io/grile-ts/", "https://boghianpavel.github.io/grile-ts/"],
 };
 
-const FISE = { "rc": "Subnetare", "fizica-lab": "Fizică lab", "poo": "POO", "soc": "SOC", "fizica-examen": "Fizică II" };
+const FISE = { "rc": "Subnetare", "fizica-lab": "Fizică lab", "poo": "POO", "deea": "DEEA", "soc": "SOC", "fizica-examen": "Fizică II" };
 
 const dataLocala = (s) => { const [a, l, z] = s.split("-"); return new Date(a, l - 1, z); };
 const azi = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
